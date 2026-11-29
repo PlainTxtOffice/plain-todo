@@ -1,10 +1,11 @@
 ---
-last_updated: 2026-11-24
-version: 6.0.0
+last_updated: 2026-11-27
+version: 6.0.1
 product_versions:
   windows: "1.0.0"
-  ios: "1.3.0"
-  android: "1.0.3"
+  ios: "1.3.1"
+  android: "1.3.0"
+  mac_os: "1.0.0"
 generated_from: "dev-docs/specs/USER_MANUAL_SPEC.instructions.md"
 ---
 
@@ -23,8 +24,9 @@ interface.
 | --- | --- |
 | Android | Released on Google Play. |
 | Windows (in development) | In development. No public download yet. |
-| iPhone | Released on the App Store as **Plain Todo Text**, version 1.3.0. |
-<!-- Verified from: platform/android/app/build.gradle.kts; https://play.google.com/store/apps/details?id=com.plaintxtoffice.plaintodo; https://apps.apple.com/app/id6837185055 -->
+| iPhone | Released on the App Store as **Plain Todo Text**, version 1.3.1. |
+| Mac (in development) | In development. No public download yet. |
+<!-- Verified from: platform/android/app/build.gradle.kts; https://play.google.com/store/apps/details?id=com.plaintxtoffice.plaintodo; https://apps.apple.com/app/id6837185055; platform/mac_os/plain_todo.xcodeproj/project.xcproj -->
 
 The Windows instructions in this manual describe that app as it is being
 built. Details can change before it is released.
@@ -32,10 +34,11 @@ built. Details can change before it is released.
 Every app can keep its tasks on the device or connect directly to Dropbox.
 Android also opens a file you choose with the system file picker. The Windows
 app (in development) works with a local file. iPhone supports app storage, a
-file imported through Files, or the app's iCloud Drive location. Windows (in
-development) notes are separate local data; they do not travel with your
-ordinary task file.
-<!-- Verified from: platform/android/app/src/main/kotlin/com/plaintxtoffice/plaintodo/storage/TodoStorage.kt; platform/android/app/src/main/kotlin/com/plaintxtoffice/plaintodo/storage/TodoFileStore.kt; platform/windows/plain_todo/bootstrap.py; platform/windows/plain_todo/config/path_handler.py; platform/ios/plain_todo/Storage/TodoFileStore.swift; platform/ios/plain_todo/Storage/TodoStorage.swift -->
+file imported through Files, or the app's iCloud Drive location. The Mac app
+(in development) opens a file you choose or the same iCloud Drive file as
+iPhone. Windows (in development) notes are separate local data; they do not
+travel with your ordinary task file.
+<!-- Verified from: platform/android/app/src/main/kotlin/com/plaintxtoffice/plaintodo/storage/TodoStorage.kt; platform/android/app/src/main/kotlin/com/plaintxtoffice/plaintodo/storage/TodoFileStore.kt; platform/windows/plain_todo/bootstrap.py; platform/windows/plain_todo/config/path_handler.py; platform/ios/plain_todo/Storage/TodoFileStore.swift; platform/ios/plain_todo/Storage/TodoStorage.swift; platform/mac_os/plain_todo/Storage/StorageController.swift -->
 
 ## Installation and Setup
 
@@ -46,8 +49,9 @@ ordinary task file.
 | Android | Android 8.0 or later. |
 | Windows (in development) | A writable data location. A minimum Windows version has not been set. |
 | iPhone | iOS 18.5 or later. The app target is configured for iPhone. |
+| Mac (in development) | macOS 26.0 or later. |
 | Direct Dropbox on any platform | Internet access, a Dropbox account, and an existing task file in Dropbox. Plain Todo includes its app identity. |
-<!-- Verified from: platform/android/app/build.gradle.kts [minSdk]; platform/windows/plain_todo/config/path_handler.py; platform/ios/plain_todo.xcodeproj/project.pbxproj; docs/DROPBOX.md -->
+<!-- Verified from: platform/android/app/build.gradle.kts [minSdk]; platform/windows/plain_todo/config/path_handler.py; platform/ios/plain_todo.xcodeproj/project.pbxproj; platform/mac_os/plain_todo.xcodeproj/project.xcproj [MACOSX_DEPLOYMENT_TARGET]; docs/DROPBOX.md -->
 
 ### Install on Android
 
@@ -120,7 +124,7 @@ root. A missing local file triggers a prompt to locate it.
 
 Import selects the working file; later changes are saved directly to it. If you
 skip linking an external archive, completed tasks use an archive in app storage.
-<!-- Verified from: platform/ios/plain_todo/Views/Sheets.swift [FirstLaunchSheet]; platform/ios/plain_todo/ContentView.swift; platform/ios/plain_todo/Storage/TodoFileStore.swift [archiveURL] -->
+<!-- Verified from: platform/ios/plain_todo/Views/FirstLaunchSheet.swift; platform/ios/plain_todo/ContentView.swift; platform/ios/plain_todo/Storage/TodoFileStore.swift [archiveURL] -->
 
 ### Connect directly to Dropbox
 
@@ -194,7 +198,7 @@ uncertain, the app reloads the latest list; review it and reapply the intended
 change if it is still missing. A save that never reached Dropbox leaves the
 list unchanged. There is no offline queue or local mirror of the remote task
 file.
-<!-- Verified from: platform/ios/plain_todo/Views/DropboxConnectionSheet.swift; platform/ios/plain_todo/Storage/Dropbox/DropboxCredentials.swift; platform/ios/plain_todo/Storage/Dropbox/DropboxTaskStore.swift; platform/ios/plain_todo/ViewModels/TodoListViewModel.swift [save]; platform/ios/plain_todo/Views/Sheets.swift; platform/ios/plain_todo/ContentView.swift -->
+<!-- Verified from: platform/ios/plain_todo/Views/DropboxConnectionSheet.swift; platform/ios/plain_todo/Storage/Dropbox/DropboxCredentials.swift; platform/ios/plain_todo/Storage/Dropbox/DropboxTaskStore.swift; platform/ios/plain_todo/ViewModels/TodoListViewModel.swift [save]; platform/ios/plain_todo/Views/SettingsSheet.swift; platform/ios/plain_todo/ContentView.swift -->
 
 Local-file and iCloud selection controls are disabled while directly connected.
 To return, choose **Disconnect and use previous file** in the connection screen.
@@ -215,7 +219,7 @@ This selects the app's iCloud `todo.txt`, creating an empty file if it does not
 exist. It does not copy your current task list into that file. Turning the
 setting off returns to the app's local file. If enabling fails, the previous
 file remains selected.
-<!-- Verified from: platform/ios/plain_todo/ContentView.swift [setICloudSync]; platform/ios/plain_todo/Storage/TodoFileStore.swift [configureICloudTodoFile]; platform/ios/plain_todo/Views/Sheets.swift -->
+<!-- Verified from: platform/ios/plain_todo/ContentView.swift [setICloudSync]; platform/ios/plain_todo/Storage/TodoFileStore.swift [configureICloudTodoFile]; platform/ios/plain_todo/Views/SettingsSheet.swift -->
 
 ## Starting the Program
 
@@ -241,25 +245,39 @@ window open; **Discard** abandons the editor changes.
 
 Tap the installed app icon. The list reloads when the app becomes active.
 Task actions save as they occur; the edit sheet uses **Save** and **Cancel**.
-<!-- Verified from: platform/ios/plain_todo/ContentView.swift; platform/ios/plain_todo/Views/Sheets.swift -->
+<!-- Verified from: platform/ios/plain_todo/ContentView.swift; platform/ios/plain_todo/Views/SettingsSheet.swift -->
 
 ## Getting Around
 
 | Area | Android | Windows (in development) | iPhone |
 | --- | --- | --- | --- |
-| Task list | Tap a row to view the task; use its checkbox to toggle completion. The three-dot button, or a long press, opens **Complete** or **Uncomplete**, **View**, **Edit**, and **Delete**. | Select a row to edit; use its checkbox to toggle completion. | Long-press a row for **Complete** or **Uncomplete**, **View**, **Edit**, and **Delete**. |
+| Task list | Tap a row to view the task; use its checkbox to toggle completion. The three-dot button, or a long press, opens **Complete** or **Uncomplete**, **View**, **Edit**, and **Delete**. | Select a row to edit; use its checkbox to toggle completion. | Tap a row to view the task; use its checkbox to toggle completion. A long press opens **Complete** or **Uncomplete**, **View**, **Edit**, and **Delete**. |
 | Add tasks | Type into the box at the bottom and tap the plus button. | **+ Add Task** or **Edit > Add Task...** opens a separate dialog. | Type into the bottom input and tap the plus button. |
 | Organization | **Sort** and **Group** buttons above the list. | **View > Sort By** and **View > Group By**. | **Sort** and **Group** menus above the list. |
-| File location | The line under the add box shows the file name and task counts; **Settings** shows the full location. | The editor shows **File Path**; the window title identifies Dropbox mode. | The footer shows the file name and task counts; **Settings** shows the full path and location. |
-| Help | **Settings > User Guide** explains task syntax; **Privacy** opens the privacy policy; **Send feedback** starts an email to the developer; **Open contact form** opens the website contact form. | **Help > Send Feedback...** drafts a bug report or feature request email, or opens the website contact form; **Help > About** identifies the app. | **Settings > User Guide** explains task syntax; **Privacy** opens the privacy policy; **Send Feedback** drafts a bug report or feature request email, or opens the website contact form. |
-<!-- Verified from: platform/android/app/src/main/kotlin/com/plaintxtoffice/plaintodo/ui/TodoAppScreen.kt; platform/android/app/src/main/kotlin/com/plaintxtoffice/plaintodo/ui/components/TaskRow.kt; platform/android/app/src/main/kotlin/com/plaintxtoffice/plaintodo/ui/sheets/SettingsDialog.kt; platform/windows/plain_todo/ui/gui/views/menu_bar/main_menu.py; platform/windows/plain_todo/ui/gui/feedback.py; platform/windows/plain_todo/ui/gui/views/menu_bar/view_menu.py; platform/windows/plain_todo/ui/gui/views/root_window/panes/task_editor.py; platform/ios/plain_todo/ContentView.swift; platform/ios/plain_todo/Views/Sheets.swift -->
+| File location | The line under the add box shows the file name and task counts; **Settings** shows the file name and its location. | The editor shows **File Path**; the window title identifies Dropbox mode. | The footer shows the file name and task counts; **Settings** shows the full path and location. |
+| Help | **Settings > User Guide** explains task syntax; **Privacy** opens the privacy policy; **Report a bug** or **Request a feature** drafts an email to the developer; **Open contact form** opens the website contact form. | **Help > Send Feedback...** drafts a bug report or feature request email, or opens the website contact form; **Help > About** identifies the app. | **Settings > User Guide** explains task syntax; **Privacy** opens the privacy policy; **Send Feedback** drafts a bug report or feature request email, or opens the website contact form. |
+<!-- Verified from: platform/android/app/src/main/kotlin/com/plaintxtoffice/plaintodo/ui/TodoAppScreen.kt; platform/android/app/src/main/kotlin/com/plaintxtoffice/plaintodo/ui/components/TaskRow.kt; platform/android/app/src/main/kotlin/com/plaintxtoffice/plaintodo/ui/sheets/SettingsDialog.kt; platform/windows/plain_todo/ui/gui/views/menu_bar/main_menu.py; platform/windows/plain_todo/ui/gui/feedback.py; platform/windows/plain_todo/ui/gui/views/menu_bar/view_menu.py; platform/windows/plain_todo/ui/gui/views/root_window/panes/task_editor.py; platform/ios/plain_todo/ContentView.swift; platform/ios/plain_todo/Views/TaskRowView.swift; platform/ios/plain_todo/Views/SettingsSheet.swift; platform/ios/plain_todo/Views/TodoTxtGuideSheet.swift -->
 
 On Android, open the gear button at the top right for **Settings**. Each row
 shows the task exactly as it is written in the file, with color as a reading
 aid: priorities and `key:value` tags in orange, projects in blue, contexts in
-purple, and a due date of today or earlier in red. Completed tasks are gray and
-struck through.
-<!-- Verified from: platform/android/app/src/main/kotlin/com/plaintxtoffice/plaintodo/ui/TodoAppScreen.kt; platform/android/app/src/main/kotlin/com/plaintxtoffice/plaintodo/ui/components/TaskRow.kt [buildColoredTaskAnnotatedString] -->
+purple, and creation dates in gray. A due date of today or earlier is red and
+bold with an exclamation mark, so it does not depend on color alone. Completed
+tasks are gray and struck through. TalkBack reads each task's priority, words,
+projects, contexts, and due date instead of its todo.txt symbols, and offers
+**Complete** or **Uncomplete**, **Edit**, and **Delete** as actions on the
+task. When saving or loading takes more than a moment, a progress message
+appears over the list.
+<!-- Verified from: platform/android/app/src/main/kotlin/com/plaintxtoffice/plaintodo/ui/TodoAppScreen.kt [BUSY_INDICATOR_DELAY_MILLIS]; platform/android/app/src/main/kotlin/com/plaintxtoffice/plaintodo/ui/components/TaskRow.kt [buildColoredTaskAnnotatedString]; platform/android/app/src/main/kotlin/com/plaintxtoffice/plaintodo/ui/components/TaskAccessibility.kt -->
+
+On iPhone, each row also shows the task as written in the file, with a checkbox
+before it. Priorities and `key:value` tags are orange, projects blue, contexts
+purple, and creation dates gray. A due date of today or earlier is red and bold
+with an exclamation mark, so it does not depend on color alone. Completed tasks
+are gray. VoiceOver reads each task's priority, words, projects, contexts, and
+due date instead of its todo.txt symbols. When saving or loading takes more than
+a moment, a progress message appears over the list.
+<!-- Verified from: platform/ios/plain_todo/Views/TaskRowView.swift; platform/ios/plain_todo/ContentView.swift -->
 
 ## Everyday Tasks
 
@@ -274,7 +292,9 @@ struck through.
 
 With the default settings the app adds today's creation date and no priority.
 A priority or creation date already in your text is kept. If the line cannot
-be saved, a **Notice** explains why and your text stays in the box.
+be saved, a **Notice** explains why and your text stays in the box. While a
+task is being saved, pressing the done key again does nothing, and anything you
+type meanwhile stays in the box.
 <!-- Verified from: platform/android/app/src/main/kotlin/com/plaintxtoffice/plaintodo/ui/TodoAppScreen.kt [AddTaskBar]; platform/android/app/src/main/kotlin/com/plaintxtoffice/plaintodo/ui/components/SuggestionBar.kt; platform/android/app/src/main/kotlin/com/plaintxtoffice/plaintodo/viewmodel/TodoListViewModel.kt [addWithSettings] -->
 
 #### Add a task on Windows (in development)
@@ -298,7 +318,11 @@ or chosen from the known-projects dropdown. Notes stay in local app data.
 
 The default settings add today's creation date but no priority. A priority or
 creation date already in your text is retained.
-<!-- Verified from: platform/ios/plain_todo/ContentView.swift [AddTaskView, SuggestionBarView] -->
+
+When the file has no tasks, the list shows **No Tasks** with a reminder to type
+a task below or, unless Dropbox is connected, to import a todo.txt file in
+**Settings**.
+<!-- Verified from: platform/ios/plain_todo/Views/AddTaskView.swift; platform/ios/plain_todo/Views/SuggestionBarView.swift; platform/ios/plain_todo/Views/TaskListView.swift [EmptyTaskListHint] -->
 
 ### Edit a task
 
@@ -307,8 +331,10 @@ creation date already in your text is retained.
 1. Tap the three-dot button on the task, or long-press the task, and choose
    **Edit**.
 1. Change the **Task description**, the **Priority** (**None** or A to E), the
-   **Projects**, or the **Due** and **Threshold** dates. To add a project that
-   is not listed, type it in **New project name** and tap **Add**.
+   **Projects**, the **Contexts**, or the **Due** and **Threshold** dates. Tap a
+   project or context chip to add or remove it. To add one that is not listed,
+   type it in **New project name** or **New context name** and tap **Add**. A
+   priority from F to Z already in the task stays selectable.
 1. Tap **Save**. The close button at the top left abandons the edit.
 
 Tapping **Due** or **Threshold** opens a calendar. **Today** shows the current
@@ -324,13 +350,13 @@ stay in place.
 | --- | --- |
 | Windows (in development) | Select a task, change its fields, then click **Save Changes**. Leaving unsaved edits prompts you to save, discard, or cancel. |
 | iPhone | Swipe from the leading edge and choose **Edit**, or long-press and choose **Edit**. Update the text, priority, projects, contexts, due date, or threshold date, then tap **Save**. Tap a project or context chip to add or remove it. **Cancel** abandons the edit. |
-<!-- Verified from: platform/windows/plain_todo/ui/gui/views/root_window/panes/task_view.py; platform/windows/plain_todo/ui/gui/views/root_window/panes/task_editor.py; platform/ios/plain_todo/ContentView.swift; platform/ios/plain_todo/Views/Sheets.swift [EditTaskSheet] -->
+<!-- Verified from: platform/windows/plain_todo/ui/gui/views/root_window/panes/task_view.py; platform/windows/plain_todo/ui/gui/views/root_window/panes/task_editor.py; platform/ios/plain_todo/ContentView.swift; platform/ios/plain_todo/Views/EditTaskSheet.swift -->
 
 In the Windows (in development) due-date calendar, **Today** sets the due date
 to today and closes the calendar, the same as clicking today's date. On iPhone,
 **Today** shows the current month and selects today's date, **Done** accepts the
 selection, **Clear** removes a date, and **Cancel** leaves it unchanged.
-<!-- Verified from: platform/windows/plain_todo/ui/gui/views/root_window/task_fields.py [_build_due_calendar]; platform/ios/plain_todo/Views/Sheets.swift [DateSelectionSheet, DueDateCalendar] -->
+<!-- Verified from: platform/windows/plain_todo/ui/gui/views/root_window/task_fields.py [_build_due_calendar]; platform/ios/plain_todo/Views/DateSelectionSheet.swift -->
 
 ### View task details
 
@@ -353,16 +379,26 @@ A completed task with a creation date also shows how many days it took.
 | --- | --- |
 | Android | Tap the task's checkbox, or open the task's menu and choose **Complete** or **Uncomplete**. |
 | Windows (in development) | Click the task checkbox, or select the task and choose **Edit > Toggle Complete**. |
-| iPhone | Long-press the task and choose **Complete** or **Uncomplete**. |
-<!-- Verified from: platform/android/app/src/main/kotlin/com/plaintxtoffice/plaintodo/ui/components/TaskRow.kt; platform/windows/plain_todo/ui/gui/views/menu_bar/main_menu.py; platform/windows/plain_todo/ui/gui/views/root_window/panes/task_view.py; platform/ios/plain_todo/ContentView.swift [TaskRowView] -->
+| iPhone | Tap the task's checkbox, or long-press the task and choose **Complete** or **Uncomplete**. VoiceOver offers both as actions on the task. |
+<!-- Verified from: platform/android/app/src/main/kotlin/com/plaintxtoffice/plaintodo/ui/components/TaskRow.kt; platform/windows/plain_todo/ui/gui/views/menu_bar/main_menu.py; platform/windows/plain_todo/ui/gui/views/root_window/panes/task_view.py; platform/ios/plain_todo/Views/TaskRowView.swift -->
 
 Completed tasks remain in the task file until archived or deleted, except when
 automatic archiving is enabled on Android or iPhone.
 
 On Android, completing a task records today's date as its completion date and
-removes its priority letter. Reopening the task removes the completion date
-but does not bring the priority back; edit the task to set it again.
-<!-- Verified from: platform/android/app/src/main/kotlin/com/plaintxtoffice/plaintodo/viewmodel/TodoListViewModel.kt [toggle] -->
+moves its priority letter into a `pri:` tag at the end of the line, as the
+todo.txt format suggests, so `done.txt` still records it. For example,
+`(A) Pay rent` becomes `x 2026-11-27 Pay rent pri:A`. Reopening the task
+removes the completion date and turns a one-letter `pri:` tag back into the
+priority. Versions before 1.3.0 removed the priority letter on completion.
+<!-- Verified from: platform/android/app/src/main/kotlin/com/plaintxtoffice/plaintodo/domain/TaskCompletion.kt; platform/android/app/src/main/kotlin/com/plaintxtoffice/plaintodo/viewmodel/TodoListViewModel.kt [toggle] -->
+
+On iPhone, completing a task records today's date as its completion date and
+moves its priority letter into a `pri:` tag at the end of the line, as the
+todo.txt format suggests, so `done.txt` still records it. For example,
+`(A) Pay rent` becomes `x 2026-11-27 Pay rent pri:A`. Reopening the task removes
+the completion date and turns a one-letter `pri:` tag back into the priority.
+<!-- Verified from: platform/ios/plain_todo/Domain/TaskCompletion.swift; platform/ios/plain_todo/ViewModels/TodoListViewModel.swift [toggle] -->
 
 ### Delete a task
 
@@ -378,6 +414,22 @@ from the working file; use completion and archiving if you want to keep it in
 `done.txt`.
 <!-- Verified from: platform/android/app/src/main/kotlin/com/plaintxtoffice/plaintodo/ui/TodoAppScreen.kt; platform/windows/plain_todo/ui/gui/views/root_window/panes/task_view.py [delete_selected]; platform/ios/plain_todo/ContentView.swift -->
 
+### Recover earlier task text on Windows (in development)
+
+In **Edit > Settings**, select **Keep task text history on this PC** and save.
+Recording starts off. Once enabled, editing, deleting, completing or reopening
+a task in the Windows app keeps its previous task line on this computer.
+This also applies to a directly connected Dropbox task file. Each local file
+path or Dropbox connection and path has its own history.
+
+Open **File > Task History**, search for the old wording, select an entry and
+choose **Recover as Copy**. The app adds that one line to your current task
+list. A recovered edit can sit beside its newer wording. History covers the
+text in the task line. Windows notes are stored separately. Use `done.txt` to
+find archived tasks. Turning recording off stops new entries. You can still
+recover previously recorded text.
+<!-- Verified from: platform/windows/plain_todo/ui/gui/views/settings/settings_dialog.py; platform/windows/plain_todo/ui/gui/controllers/tasks.py; platform/windows/plain_todo/adapters/history.py; platform/windows/plain_todo/ui/gui/views/history/dialog.py -->
+
 ### Arrange your task list
 
 | Platform | Sort choices | Group choices |
@@ -385,7 +437,7 @@ from the working file; use completion and archiving if you want to keep it in
 | Android | Priority; Due; Priority, then Due; Due, then Priority | None, Priority, Due, Project, Context |
 | Windows (in development) | Completion, Due Date, Priority, Created Date, Alphabetical, Project, Context | None, Completion, Due Date, Priority, Project, Context |
 | iPhone | Priority, Due, Priority then Due, Due then Priority | None, Priority, Due, Project, Context |
-<!-- Verified from: platform/android/app/src/main/kotlin/com/plaintxtoffice/plaintodo/viewmodel/TodoListViewModel.kt [Sort, Grouping]; platform/windows/plain_todo/ui/gui/views/menu_bar/view_menu.py; platform/ios/plain_todo/ContentView.swift -->
+<!-- Verified from: platform/android/app/src/main/kotlin/com/plaintxtoffice/plaintodo/viewmodel/TodoListViewModel.kt [Sort, Grouping]; platform/windows/plain_todo/ui/gui/views/menu_bar/view_menu.py; platform/ios/plain_todo/Views/TaskListView.swift [TaskListControls] -->
 
 Android and iPhone start with **Priority** sorting and no grouping; their sort
 and group choices last until the app is closed. Windows (in development) starts
@@ -394,9 +446,10 @@ these choices are saved.
 <!-- Verified from: platform/android/app/src/main/kotlin/com/plaintxtoffice/plaintodo/viewmodel/TodoListViewModel.kt [TodoListUiState]; platform/windows/plain_todo/config/settings.py; platform/windows/plain_todo/ui/gui/views/root_window/panes/task_view.py; platform/ios/plain_todo/ViewModels/TodoListViewModel.swift -->
 
 On Android, every sort except **Due** lists open tasks before completed ones.
-When grouping by project or context, a task with several tags appears under
-each of them, and tasks without one are collected under **No Project** or
-**No Context**.
+Grouping by priority lists (A) to (Z), then **No Priority**, then
+**Completed**. When grouping by project or context, a task with several tags
+appears under each of them, once even if it repeats a tag, and tasks without
+one are collected under **No Project** or **No Context**.
 <!-- Verified from: platform/android/app/src/main/kotlin/com/plaintxtoffice/plaintodo/viewmodel/TodoListViewModel.kt [recomputeDerived, computeGroups] -->
 
 On Windows (in development), task rows highlight priorities in gold, `+projects`
@@ -458,7 +511,7 @@ To archive automatically after completing a task, enable
 tasks. App-local and iCloud files use a neighboring `done.txt`; an imported
 external file uses the separately linked archive or app storage if none is
 linked.
-<!-- Verified from: platform/ios/plain_todo/Views/Sheets.swift; platform/ios/plain_todo/ContentView.swift [handleToggle]; platform/ios/plain_todo/Storage/TodoFileStore.swift [archiveURL] -->
+<!-- Verified from: platform/ios/plain_todo/Views/SettingsSheet.swift; platform/ios/plain_todo/ContentView.swift [handleToggle]; platform/ios/plain_todo/Storage/TodoFileStore.swift [archiveURL] -->
 
 With a direct Dropbox connection on iPhone, the archive path comes from
 **Dropbox Connection…**. Archiving writes the archive first, then removes the
@@ -502,7 +555,7 @@ In direct Dropbox mode, a conflicting or uncertain save also reloads the
 latest list from Dropbox. Review it before trying the edit again. Use
 **Settings > Reload Tasks** to fetch changes at any time; returning to the app
 also requests a reload when no storage operation is running.
-<!-- Verified from: platform/ios/plain_todo/ContentView.swift; platform/ios/plain_todo/Views/Sheets.swift; platform/ios/plain_todo/ViewModels/TodoListViewModel.swift [save]; platform/ios/plain_todo/Storage/Dropbox/DropboxTaskStore.swift -->
+<!-- Verified from: platform/ios/plain_todo/ContentView.swift; platform/ios/plain_todo/Views/SettingsSheet.swift; platform/ios/plain_todo/ViewModels/TodoListViewModel.swift [save]; platform/ios/plain_todo/Storage/Dropbox/DropboxTaskStore.swift -->
 
 ### Recurring tasks on Windows (premium, in development)
 
@@ -552,8 +605,9 @@ the **Tasks** screen and are not kept.
 | **Dropbox Connection…** | Disconnected | Browser sign-in and two different Dropbox paths. Takes effect as soon as the task file has been checked. |
 <!-- Verified from: platform/android/app/src/main/kotlin/com/plaintxtoffice/plaintodo/ui/sheets/SettingsDialog.kt; platform/android/app/src/main/kotlin/com/plaintxtoffice/plaintodo/data/TodoPreferences.kt [TodoSettingsState]; platform/android/app/src/main/kotlin/com/plaintxtoffice/plaintodo/viewmodel/TodoListViewModel.kt [applyDefaultPriorityIfNeeded, applyCreationDateIfNeeded] -->
 
-The **File** section of **Settings** shows where the working file is and its
-**Location**: **App Storage**, **External File**, or **Dropbox API**. Its
+The **File** section of **Settings** shows the working file's name, or its
+Dropbox path, and its **Location**: **App Storage**, **External File**, or
+**Dropbox API**. Its
 buttons are described under [Importing and Exporting](#importing-and-exporting).
 <!-- Verified from: platform/android/app/src/main/kotlin/com/plaintxtoffice/plaintodo/ui/sheets/SettingsDialog.kt; platform/android/app/src/main/kotlin/com/plaintxtoffice/plaintodo/storage/TodoFileStore.kt [storageTypeLabel]; platform/android/app/src/main/kotlin/com/plaintxtoffice/plaintodo/storage/TodoStorage.kt [storageTypeLabel] -->
 
@@ -609,7 +663,7 @@ credentials remain associated correctly.
 
 Open the gear-shaped **Settings** button. Preferences below persist between
 launches; sort and group choices are separate session controls.
-<!-- Verified from: platform/ios/plain_todo/Views/Sheets.swift [SettingsSheet]; platform/ios/plain_todo/ViewModels/TodoListViewModel.swift -->
+<!-- Verified from: platform/ios/plain_todo/Views/SettingsSheet.swift [SettingsSheet]; platform/ios/plain_todo/ViewModels/TodoListViewModel.swift -->
 
 | Setting | Default | Effect |
 | --- | --- | --- |
@@ -619,14 +673,14 @@ launches; sort and group choices are separate session controls.
 | **Auto Archive on Complete** | Off | Archives completed tasks after marking a task complete. |
 | **Sync with iCloud Drive** | Off | Selects the app's iCloud file; disabling returns to local app storage. |
 | **Dropbox Connection…** | Disconnected | Browser sign-in and two distinct Dropbox paths; authorization is saved in Keychain. Takes effect immediately after validation and persists between launches. |
-| **Notifications** | Current system permission | **Enable Alerts and Badges** requests permission; otherwise **Open Notification Settings** opens the system controls. |
+| **Notifications** | Not enabled | **Enable App Badge** asks for permission to show a badge on the app icon only. The status then reads **Badge enabled** or **Turned off in Settings**, and **Open Notification Settings** opens the system controls. |
 | **Send Feedback** | Not applicable | Opens the feedback screen described under [Send feedback on iPhone](#send-feedback-on-iphone). |
-<!-- Verified from: platform/ios/plain_todo/Views/Sheets.swift; platform/ios/plain_todo/ContentView.swift; platform/ios/plain_todo/Views/DropboxConnectionSheet.swift; platform/ios/plain_todo/Storage/Dropbox/DropboxCredentials.swift -->
+<!-- Verified from: platform/ios/plain_todo/Views/SettingsSheet.swift; platform/ios/plain_todo/ContentView.swift; platform/ios/plain_todo/Views/DropboxConnectionSheet.swift; platform/ios/plain_todo/Storage/Dropbox/DropboxCredentials.swift -->
 
-The app updates its badge count for incomplete tasks due today or earlier.
-The permission button's reference to alerts is not a promise of scheduled
-task reminders.
-<!-- Verified from: platform/ios/plain_todo/ViewModels/TodoListViewModel.swift [updateBadgeCount]; platform/ios/plain_todo/Views/Sheets.swift -->
+The app icon badge shows the number of incomplete tasks due today or earlier.
+It updates when you open the app, not in the background. The app asks only for
+badge permission and shows no notification alerts or reminders.
+<!-- Verified from: platform/ios/plain_todo/ViewModels/TodoListViewModel+Presentation.swift [updateBadgeCount]; platform/ios/plain_todo/Views/SettingsSheet.swift -->
 
 ## Importing and Exporting
 
@@ -637,7 +691,7 @@ task reminders.
 | Android | Open **Settings** and tap **Import a TODO.txt File**, then select a text file in the system file picker. |
 | Windows (in development) | Select the file through **Edit > Settings...** and restart. |
 | iPhone | Use **Settings > Import a TODO.txt File**. |
-<!-- Verified from: platform/android/app/src/main/kotlin/com/plaintxtoffice/plaintodo/ui/sheets/SettingsDialog.kt; platform/android/app/src/main/kotlin/com/plaintxtoffice/plaintodo/ui/TodoAppScreen.kt; platform/windows/plain_todo/ui/gui/views/settings/settings_dialog.py; platform/ios/plain_todo/Views/Sheets.swift -->
+<!-- Verified from: platform/android/app/src/main/kotlin/com/plaintxtoffice/plaintodo/ui/sheets/SettingsDialog.kt; platform/android/app/src/main/kotlin/com/plaintxtoffice/plaintodo/ui/TodoAppScreen.kt; platform/windows/plain_todo/ui/gui/views/settings/settings_dialog.py; platform/ios/plain_todo/Views/SettingsSheet.swift -->
 
 Importing selects the working file. It does not merge the file's tasks into
 the list you were using, and later changes are saved directly to the selected
@@ -645,7 +699,7 @@ file. On Android and iPhone, **Create New TODO.txt File** returns to the app's
 own file; the list already stored there is kept, and on Android the file you
 imported earlier is not deleted. Both buttons are unavailable on Android while
 a direct Dropbox connection is active.
-<!-- Verified from: platform/android/app/src/main/kotlin/com/plaintxtoffice/plaintodo/ui/sheets/SettingsDialog.kt; platform/android/app/src/main/kotlin/com/plaintxtoffice/plaintodo/viewmodel/TodoListViewModel.kt [setExternalUri, clearExternalUri]; platform/android/app/src/main/kotlin/com/plaintxtoffice/plaintodo/ui/sheets/PrivacyPolicyDialog.kt; platform/ios/plain_todo/Views/Sheets.swift; platform/ios/plain_todo/Storage/TodoFileStore.swift [setExternalURL, ensureFileExists] -->
+<!-- Verified from: platform/android/app/src/main/kotlin/com/plaintxtoffice/plaintodo/ui/sheets/SettingsDialog.kt; platform/android/app/src/main/kotlin/com/plaintxtoffice/plaintodo/viewmodel/TodoListViewModel.kt [setExternalUri, clearExternalUri]; platform/android/app/src/main/kotlin/com/plaintxtoffice/plaintodo/ui/sheets/PrivacyPolicyDialog.kt; platform/ios/plain_todo/Views/SettingsSheet.swift; platform/ios/plain_todo/Storage/TodoFileStore.swift [setExternalURL, ensureFileExists] -->
 
 ### Export a plain-text copy
 
@@ -709,9 +763,12 @@ backup and transfer, so connect to Dropbox again after a restore.
 <!-- Verified from: platform/android/app/src/main/AndroidManifest.xml [allowBackup, dataExtractionRules, fullBackupContent]; platform/android/app/src/main/res/xml/backup_rules.xml; platform/android/app/src/main/res/xml/data_extraction_rules.xml; platform/android/app/src/main/kotlin/com/plaintxtoffice/plaintodo/storage/TodoFileStore.kt [filesDir, getSharedPreferences]; platform/android/app/src/main/kotlin/com/plaintxtoffice/plaintodo/data/TodoPreferences.kt; platform/android/app/src/main/kotlin/com/plaintxtoffice/plaintodo/storage/dropbox/DropboxCredentials.kt [encryptedFile] -->
 
 When the Android app saves, it changes only the lines of the tasks you
-changed. Lines it does not recognize as tasks, and the file's existing line
-endings, are left as they were.
-<!-- Verified from: platform/android/app/src/main/kotlin/com/plaintxtoffice/plaintodo/storage/TodoFileStore.kt [load, save] -->
+changed. Blank lines and the file's existing line endings are left as they
+were. Lines another app or device added or changed meanwhile are kept and
+appear in the list right away, and lines it deleted are not written back. If
+the line you changed was also changed elsewhere, your change is not saved and
+the list reloads.
+<!-- Verified from: platform/android/app/src/main/kotlin/com/plaintxtoffice/plaintodo/storage/TodoFileStore.kt [load, save]; platform/android/app/src/main/kotlin/com/plaintxtoffice/plaintodo/viewmodel/TodoListViewModel.kt [saveInternal] -->
 
 #### Locate your data on Windows (in development)
 
@@ -740,7 +797,7 @@ Local tasks and archives are in the app's Documents storage.
 selected provider location; permissions are remembered between launches.
 An external archive needs separate permission. Preferences use the app's
 persistent settings.
-<!-- Verified from: platform/ios/plain_todo/Storage/TodoFileStore.swift; platform/ios/plain_todo/Storage/BookmarkStore.swift; platform/ios/plain_todo/Views/Sheets.swift -->
+<!-- Verified from: platform/ios/plain_todo/Storage/TodoFileStore.swift; platform/ios/plain_todo/Storage/BookmarkStore.swift; platform/ios/plain_todo/Views/SettingsSheet.swift -->
 
 In direct Dropbox mode, tasks and archives remain at their configured Dropbox
 paths. The app key, paths, and refresh credential are saved together in a
@@ -767,7 +824,7 @@ x 2026-10-27 2026-10-26 Buy envelopes +Home
 | `t:2026-11-01` | Threshold/start-date metadata; Android and iPhone have a dedicated editor field. |
 | `x 2026-10-27` | Completed-task prefix and completion date. A following date is the creation date. |
 | `key:value` | Additional metadata in a single token. |
-<!-- Verified from: docs/todo_txt_format.md; platform/android/app/src/main/kotlin/com/plaintxtoffice/plaintodo/domain/TodoParser.kt; platform/android/app/src/main/kotlin/com/plaintxtoffice/plaintodo/ui/sheets/EditTaskDialog.kt; platform/windows/plain_todo/domains/tasks/models.py; platform/ios/plain_todo/Domain/TodoParser.swift; platform/ios/plain_todo/Views/Sheets.swift -->
+<!-- Verified from: docs/todo_txt_format.md; platform/android/app/src/main/kotlin/com/plaintxtoffice/plaintodo/domain/TodoParser.kt; platform/android/app/src/main/kotlin/com/plaintxtoffice/plaintodo/ui/sheets/EditTaskDialog.kt; platform/windows/plain_todo/domains/tasks/models.py; platform/ios/plain_todo/Domain/TodoParser.swift; platform/ios/plain_todo/Views/EditTaskSheet.swift -->
 
 This diagram shows where each part sits in a task line. The
 [todo.txt format guide](todo_txt_format.md) explains the rules in more detail.
@@ -780,7 +837,17 @@ controls; other uppercase priority letters can be typed in a task line. Priority
 selection on Windows (in development) follows the configured range. Formatting
 features in the file do not necessarily have dedicated controls on every
 platform.
-<!-- Verified from: platform/android/app/src/main/kotlin/com/plaintxtoffice/plaintodo/ui/sheets/EditTaskDialog.kt; platform/android/app/src/main/kotlin/com/plaintxtoffice/plaintodo/ui/sheets/SettingsDialog.kt; platform/windows/plain_todo/ui/gui/views/root_window/task_fields.py; platform/ios/plain_todo/Views/Sheets.swift; platform/ios/plain_todo/Domain/TodoParser.swift -->
+<!-- Verified from: platform/android/app/src/main/kotlin/com/plaintxtoffice/plaintodo/ui/sheets/EditTaskDialog.kt; platform/android/app/src/main/kotlin/com/plaintxtoffice/plaintodo/ui/sheets/SettingsDialog.kt; platform/windows/plain_todo/ui/gui/views/root_window/task_fields.py; platform/ios/plain_todo/Views/SettingsSheet.swift; platform/ios/plain_todo/Views/EditTaskSheet.swift; platform/ios/plain_todo/Domain/TodoParser.swift -->
+
+On Android and iPhone, a line that does not follow the format exactly still
+appears in the list, such as `x Call Mom` without a completion date or a date
+that does not exist like `2026-02-30`. Whatever cannot be read as a date is
+shown as part of the text, and the line is written back unchanged unless you
+edit it. Saving an edit, or completing or reopening the task, writes it in the
+standard format. Tasks you type must follow the format; the app explains what
+to fix. Android versions before 1.3.0 hid such lines from the list but kept
+them in the file.
+<!-- Verified from: platform/ios/plain_todo/Domain/TodoParser.swift [parseLenient]; platform/ios/plain_todo/Storage/TodoFileStore.swift [load]; platform/ios/plain_todo/ViewModels/TodoListViewModel.swift [add, update]; platform/android/app/src/main/kotlin/com/plaintxtoffice/plaintodo/domain/TodoParser.kt [parseLenient]; platform/android/app/src/main/kotlin/com/plaintxtoffice/plaintodo/storage/TodoFileStore.kt [load]; platform/android/app/src/main/kotlin/com/plaintxtoffice/plaintodo/storage/dropbox/DropboxSnapshot.kt -->
 
 ### Understand synchronization and conflicts
 
@@ -800,6 +867,15 @@ requires reviewing both `todo.txt` and `done.txt` before restarting and
 trying again.
 <!-- Verified from: docs/DROPBOX.md -->
 
+On iPhone, saving a task file from the Files picker, app storage, or iCloud
+applies only your change to the file as it is at that moment. Lines another app
+or device added or changed meanwhile are kept and appear in the list right
+away, and lines it deleted are not written back. If the line you changed was
+also changed elsewhere, your change is not saved and the list reloads. Reading
+and saving happen in the background, so a file still downloading from iCloud
+does not freeze the app.
+<!-- Verified from: platform/ios/plain_todo/Storage/TodoFileStore.swift [save]; platform/ios/plain_todo/ViewModels/TodoListViewModel.swift [save] -->
+
 Windows (in development) notes are associated with the task's creation date and
 title. Renaming a task outside the app can leave an old note without its task.
 <!-- Verified from: platform/windows/plain_todo/adapters/storage/notes.py -->
@@ -815,7 +891,7 @@ title. Renaming a task outside the app can leave an old note without its task.
 | Android cannot contact Dropbox | Check the internet connection and try again. A direct connection does not work offline. |
 | Android cannot read or save the Dropbox connection | Unlock the device and try again. |
 | Android says no email app is available for feedback | Tap **Open contact form** in **Settings**, or write to `feedback@plaintxtoffice.com` from any email account. |
-| Android says no browser is available for the contact form | Tap **Send feedback** to use email, or write to `feedback@plaintxtoffice.com` from any email account. |
+| Android says no browser is available for the contact form | Tap **Report a bug** or **Request a feature** to use email, or write to `feedback@plaintxtoffice.com` from any email account. |
 | A Dropbox file changed since loading | Reload, review the current list, and repeat only the edits still needed. |
 | A Dropbox write has an uncertain result | Reload before retrying; check whether the intended change is already present. |
 | Archiving reports a partial or uncertain result | Review both task and archive files before restarting and retrying to avoid duplicate archive entries. |
@@ -907,15 +983,16 @@ drafts the email for you.
 | Android | Open **Settings** and scroll to **Feedback**. |
 | Windows (in development) | Choose **Help > Send Feedback...**. |
 | iPhone | Open **Settings** and tap **Send Feedback** in the **Feedback** section. |
-<!-- Verified from: platform/android/app/src/main/kotlin/com/plaintxtoffice/plaintodo/ui/sheets/Feedback.kt; platform/android/app/src/main/kotlin/com/plaintxtoffice/plaintodo/ui/sheets/SettingsDialog.kt; platform/windows/plain_todo/ui/gui/feedback.py [add_feedback_action]; platform/windows/plain_todo/ui/gui/views/menu_bar/main_menu.py [_build_help_menu]; platform/ios/plain_todo/Feedback.swift; platform/ios/plain_todo/Views/Sheets.swift [SettingsSheet] -->
+<!-- Verified from: platform/android/app/src/main/kotlin/com/plaintxtoffice/plaintodo/ui/sheets/Feedback.kt; platform/android/app/src/main/kotlin/com/plaintxtoffice/plaintodo/ui/sheets/SettingsDialog.kt; platform/windows/plain_todo/ui/gui/feedback.py [add_feedback_action]; platform/windows/plain_todo/ui/gui/views/menu_bar/main_menu.py [_build_help_menu]; platform/ios/plain_todo/Feedback.swift; platform/ios/plain_todo/Views/SettingsSheet.swift [SettingsSheet] -->
 
 ### Send feedback on Android
 
 1. On Android, open **Settings** and scroll to **Feedback**.
-1. Tap **Send feedback**. Your email app opens a draft addressed to
-   `feedback@plaintxtoffice.com` that already contains the app version, the
-   Android version, and the device model. Versions 1.0.2 and 1.0.3 address it to
-   `support@plaintxtoffice.com`.
+1. Tap **Report a bug** or **Request a feature**. Your email app opens a draft
+   addressed to `feedback@plaintxtoffice.com` that already contains the app
+   version, the Android version, and the device model. Your tasks are not
+   included. Versions 1.0.2 and 1.0.3 have a single **Send feedback** button
+   and address the draft to `support@plaintxtoffice.com`.
 1. Describe what happened or what you would like, review the draft, and send
    it. Nothing is sent until you send the email.
 1. To use the website instead, tap **Open contact form**. Your browser opens
@@ -956,7 +1033,7 @@ write to `feedback@plaintxtoffice.com` from any email account.
 
 If no email app is set up, the screen says so; use **Open contact form** or
 write to `feedback@plaintxtoffice.com` from any email account.
-<!-- Verified from: platform/ios/plain_todo/Feedback.swift; platform/ios/plain_todo/Views/Sheets.swift [SettingsSheet] -->
+<!-- Verified from: platform/ios/plain_todo/Feedback.swift; platform/ios/plain_todo/Views/SettingsSheet.swift [SettingsSheet] -->
 
 ## Glossary
 
@@ -972,4 +1049,4 @@ write to `feedback@plaintxtoffice.com` from any email account.
 | App Storage | On Android, the app's private folder, removed from the device when the app is uninstalled. |
 | External File | On Android, a task file you chose with the system file picker. |
 | Dropbox revision | The remote file version used to detect changes before a save. |
-<!-- Verified from: docs/todo_txt_format.md; platform/android/app/src/main/kotlin/com/plaintxtoffice/plaintodo/storage/TodoFileStore.kt; platform/ios/plain_todo/Views/Sheets.swift; docs/DROPBOX.md -->
+<!-- Verified from: docs/todo_txt_format.md; platform/android/app/src/main/kotlin/com/plaintxtoffice/plaintodo/storage/TodoFileStore.kt; platform/ios/plain_todo/Views/SettingsSheet.swift; docs/DROPBOX.md -->

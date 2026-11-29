@@ -1,4 +1,4 @@
-<!-- last_updated: 2026-11-24 -->
+<!-- last_updated: 2026-11-27 -->
 
 <!-- Authoring guidance: dev-docs/specs/README_SPEC.instructions.md -->
 <!-- rumdl-disable MD033 MD041 -->
@@ -97,7 +97,7 @@ account to create and no advertising.
 | Platform | Download | Notes |
 | --- | --- | --- |
 | Android | [Google Play](https://play.google.com/store/apps/details?id=com.plaintxtoffice.plaintodo) | Requires Android 8.0 or later. |
-| iPhone | [App Store](https://apps.apple.com/app/id6837185055) | Listed as **Plain Todo Text**. Version 1.3.0. Requires iOS 18.5 or later. |
+| iPhone | [App Store](https://apps.apple.com/app/id6837185055) | Listed as **Plain Todo Text**. Version 1.3.1. Requires iOS 18.5 or later. |
 
 A Windows download will be listed here when that app is released.
 
