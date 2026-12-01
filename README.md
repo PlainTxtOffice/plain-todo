@@ -1,4 +1,4 @@
-<!-- last_updated: 2026-11-27 -->
+<!-- last_updated: 2026-12-01 -->
 
 <!-- Authoring guidance: dev-docs/specs/README_SPEC.instructions.md -->
 <!-- rumdl-disable MD033 MD041 -->
@@ -13,19 +13,13 @@
   <a href="LICENSE"><img src="https://img.shields.io/badge/license-Proprietary-blue" alt="License: Proprietary"></a>
   <a href="https://play.google.com/store/apps/details?id=com.plaintxtoffice.plaintodo"><img src="https://img.shields.io/badge/platform-Android-3DDC84" alt="Platform: Android"></a>
   <a href="https://apps.apple.com/app/id6837185055"><img src="https://img.shields.io/badge/platform-iOS-555555" alt="Platform: iOS"></a>
+  <a href="https://apps.apple.com/app/id6837185055"><img src="https://img.shields.io/badge/platform-macOS-555555" alt="Platform: macOS"></a>
 </p>
 <!-- rumdl-enable MD033 MD041 -->
 
 ---
 
 ## About
-
-**Development status:** The Android app is available on
-[Google Play](https://play.google.com/store/apps/details?id=com.plaintxtoffice.plaintodo),
-and the iPhone app on the
-[App Store](https://apps.apple.com/app/id6837185055), where it is listed as
-**Plain Todo Text**. The Windows version is still in development and has no
-public download yet.
 
 Plain Todo keeps your tasks in plain text that you can read and edit with other
 todo.txt applications. Add priorities, projects, contexts, and due dates, then
@@ -39,12 +33,9 @@ complete tasks or move them into a separate archive.
 </p>
 <!-- rumdl-enable MD033 -->
 
-Your list stays in a file you control. Every app can keep it on the device or
-connect directly to Dropbox. Android also opens a file you choose with the
-system file picker, the Windows version (in development) works with a local
-file, and iPhone supports Files and iCloud Drive. Each platform provides its
-own controls for working with the same readable task format. There is no
-account to create and no advertising.
+Your list stays in a file you control, kept on the device or in your Dropbox.
+Each version of the app provides its own controls for working with the same
+readable task format.
 
 ## Features
 
@@ -53,22 +44,21 @@ account to create and no advertising.
 - **Everyday editing:** Add, edit, complete, reopen, and delete tasks, with a
   confirmation before deletion.
 - **Flexible organization:** Sort tasks by priority or due date, and group
-  them by priority, due date, project, or context. The Windows version (in
-  development) also sorts by project or context.
+  them by priority, due date, project, or context.
 - **Archives and exports:** Move completed tasks to `done.txt` and export a
   plain-text copy of your task list.
 - **Direct Dropbox access:** Connect each device to the same file, with
   server revision checks that stop conflicting saves.
-- **Your own file (Android and iPhone):** Open an existing todo.txt through
-  the system file picker, or keep the list in the app.
-- **Task details and date editing (Android and iPhone):** View a task's dates
-  and related tasks, and set due and threshold dates with calendar controls.
-- **Notes (Windows, in development):** Keep optional task notes locally
-  alongside the app's data.
-- **iCloud Drive (iPhone):** Use the app's iCloud Drive location.
-- **Recurring tasks (Windows, premium, in development):** Weekly, monthly, and
-  quarterly routines kept in Markdown templates, for a paid premium edition.
-  Paid-subscription activation is not currently available.
+- **Your own file (Android, iPhone, and Mac):** Open an existing todo.txt
+  through the system file picker. Android and iPhone can also keep the list in
+  the app.
+- **Task details and date editing (Android, iPhone, and Mac):** View a task's
+  dates and related tasks, and set due and threshold dates with calendar
+  controls.
+- **iCloud Drive (iPhone and Mac):** Use the app's iCloud Drive location, the
+  same file on both.
+- **Made for the Mac (Mac):** A sidebar of filters, search, menu commands with
+  keyboard shortcuts, and saves that change only the lines you edited.
 
 ## App Screenshot
 
@@ -82,24 +72,13 @@ account to create and no advertising.
 </p>
 <!-- rumdl-enable MD033 -->
 
-### Windows (in development)
-
-<!-- rumdl-disable MD033 -->
-<p align="center">
-  <a href="platform/windows/assets/screenshots/windows-task-list.png">
-    <img src="platform/windows/assets/screenshots/windows-task-list.png" alt="Plain Todo on Windows showing sample tasks and the task editor" width="640">
-  </a>
-</p>
-<!-- rumdl-enable MD033 -->
-
 ## Download
 
 | Platform | Download | Notes |
 | --- | --- | --- |
 | Android | [Google Play](https://play.google.com/store/apps/details?id=com.plaintxtoffice.plaintodo) | Requires Android 8.0 or later. |
 | iPhone | [App Store](https://apps.apple.com/app/id6837185055) | Listed as **Plain Todo Text**. Version 1.3.1. Requires iOS 18.5 or later. |
-
-A Windows download will be listed here when that app is released.
+| Mac | [App Store](https://apps.apple.com/app/id6837185055) | Listed as **Plain Todo Text**. Version 1.0.0. Requires macOS 26.0 or later. |
 
 ## User Manual
 
@@ -114,8 +93,8 @@ Send bug reports and feature requests to
 [contact page](https://plaintxtoffice.com/contact/). In the Android app, open
 **Settings** and tap **Send feedback**. In the iPhone app, open **Settings** and
 tap **Send Feedback**, then choose **Report a bug**, **Request a feature**, or
-**Open contact form**. Android 1.0.2 and 1.0.3 and iOS 1.3.0 address the email
-to `support@plaintxtoffice.com`.
+**Open contact form**. In the Mac app, choose **Help > Send Feedback**. Android
+1.0.2 and 1.0.3 and iOS 1.3.0 address the email to `support@plaintxtoffice.com`.
 
 ## Source and License
 

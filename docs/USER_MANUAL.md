@@ -1,5 +1,5 @@
 ---
-last_updated: 2026-11-27
+last_updated: 2026-11-28
 version: 6.0.1
 product_versions:
   windows: "1.0.0"
@@ -18,14 +18,14 @@ edit as UTF-8 plain text. Each task occupies one line of a todo.txt file. Every
 Plain Todo app adds, edits, completes, deletes, sorts, groups, archives, and
 exports tasks through a graphical interface. There is no command-line
 interface.
-<!-- Verified from: platform/android/app/src/main/kotlin/com/plaintxtoffice/plaintodo/ui/TodoAppScreen.kt; platform/windows/plain_todo/ui/gui/views/menu_bar/main_menu.py; platform/ios/plain_todo/ContentView.swift -->
+<!-- Verified from: platform/android/app/src/main/kotlin/com/plaintxtoffice/plaintodo/ui/TodoAppScreen.kt; platform/windows/plain_todo/ui/gui/views/menu_bar/main_menu.py; platform/ios/plain_todo/ContentView.swift; platform/mac_os/plain_todo/Views/MainWindow.swift -->
 
 | Platform | Status |
 | --- | --- |
 | Android | Released on Google Play. |
 | Windows (in development) | In development. No public download yet. |
 | iPhone | Released on the App Store as **Plain Todo Text**, version 1.3.1. |
-| Mac (in development) | In development. No public download yet. |
+| Mac | Released on the App Store as **Plain Todo Text**, version 1.0.0. |
 <!-- Verified from: platform/android/app/build.gradle.kts; https://play.google.com/store/apps/details?id=com.plaintxtoffice.plaintodo; https://apps.apple.com/app/id6837185055; platform/mac_os/plain_todo.xcodeproj/project.xcproj -->
 
 The Windows instructions in this manual describe that app as it is being
@@ -35,9 +35,9 @@ Every app can keep its tasks on the device or connect directly to Dropbox.
 Android also opens a file you choose with the system file picker. The Windows
 app (in development) works with a local file. iPhone supports app storage, a
 file imported through Files, or the app's iCloud Drive location. The Mac app
-(in development) opens a file you choose or the same iCloud Drive file as
-iPhone. Windows (in development) notes are separate local data; they do not
-travel with your ordinary task file.
+opens a file you choose or the same iCloud Drive file as iPhone. Windows (in
+development) notes are separate local data; they do not travel with your
+ordinary task file.
 <!-- Verified from: platform/android/app/src/main/kotlin/com/plaintxtoffice/plaintodo/storage/TodoStorage.kt; platform/android/app/src/main/kotlin/com/plaintxtoffice/plaintodo/storage/TodoFileStore.kt; platform/windows/plain_todo/bootstrap.py; platform/windows/plain_todo/config/path_handler.py; platform/ios/plain_todo/Storage/TodoFileStore.swift; platform/ios/plain_todo/Storage/TodoStorage.swift; platform/mac_os/plain_todo/Storage/StorageController.swift -->
 
 ## Installation and Setup
@@ -49,7 +49,7 @@ travel with your ordinary task file.
 | Android | Android 8.0 or later. |
 | Windows (in development) | A writable data location. A minimum Windows version has not been set. |
 | iPhone | iOS 18.5 or later. The app target is configured for iPhone. |
-| Mac (in development) | macOS 26.0 or later. |
+| Mac | macOS 26.0 or later. |
 | Direct Dropbox on any platform | Internet access, a Dropbox account, and an existing task file in Dropbox. Plain Todo includes its app identity. |
 <!-- Verified from: platform/android/app/build.gradle.kts [minSdk]; platform/windows/plain_todo/config/path_handler.py; platform/ios/plain_todo.xcodeproj/project.pbxproj; platform/mac_os/plain_todo.xcodeproj/project.xcproj [MACOSX_DEPLOYMENT_TARGET]; docs/DROPBOX.md -->
 
@@ -77,6 +77,20 @@ internet access, which is used only for an optional Dropbox connection.
 
 The app asks for no account.
 <!-- Verified from: https://apps.apple.com/app/id6837185055; dev-docs/store_listings/app_store.md -->
+
+### Install on Mac
+
+1. Open
+   [Plain Todo on the App Store](https://apps.apple.com/app/id6837185055) on
+   your Mac. The App Store lists it as **Plain Todo Text**. If you already have
+   the iPhone app, the Mac app is the same App Store item.
+1. Click **Get**.
+1. Open the app and choose a task file, as described under
+   [Choose a file on Mac](#choose-a-file-on-mac).
+
+The app asks for no account. It can open only the files you choose and its own
+folder in iCloud Drive.
+<!-- Verified from: https://apps.apple.com/app/id6837185055; dev-docs/store_listings/mac_app_store.md; platform/mac_os/plain_todo.entitlements -->
 
 ### Check Windows availability (in development)
 
@@ -125,6 +139,25 @@ root. A missing local file triggers a prompt to locate it.
 Import selects the working file; later changes are saved directly to it. If you
 skip linking an external archive, completed tasks use an archive in app storage.
 <!-- Verified from: platform/ios/plain_todo/Views/FirstLaunchSheet.swift; platform/ios/plain_todo/ContentView.swift; platform/ios/plain_todo/Storage/TodoFileStore.swift [archiveURL] -->
+
+#### Choose a file on Mac
+
+1. On first launch, read **Choose Your Task File**.
+1. Click **Open an Existing todo.txt…** and choose your file, or click
+   **Create a New todo.txt…** and choose where to keep it. Creating never
+   replaces a file that is already there; an existing file is opened as it is.
+1. When asked **Link a done.txt for completed tasks?**, click
+   **Choose done.txt…** to pick or create the archive, or **Skip**.
+
+The Mac app keeps no task list of its own: your tasks are always in the file
+you chose, in iCloud Drive, or in Dropbox. The other two buttons, **Use iCloud
+Drive** and **Connect to Dropbox…**, are described under
+[Select iCloud storage on Mac](#select-icloud-storage-on-mac) and
+[Connect Mac to Dropbox](#connect-mac-to-dropbox). macOS asks about `done.txt`
+separately because the app may open only the files you pick. If you skip it,
+archived tasks go to a `done.txt` in the app's own storage, and you can link
+one later with **File > Link done.txt…**.
+<!-- Verified from: platform/mac_os/plain_todo/Views/WelcomeView.swift; platform/mac_os/plain_todo/Views/FilePanels.swift [FileActions]; platform/mac_os/plain_todo/ViewModels/TodoListModel.swift [createFile]; platform/mac_os/plain_todo/Storage/StorageController.swift -->
 
 ### Connect directly to Dropbox
 
@@ -209,6 +242,27 @@ can survive app removal; disconnect before uninstalling to remove the saved
 connection.
 <!-- Verified from: platform/ios/plain_todo/Views/DropboxConnectionSheet.swift; platform/ios/plain_todo/Storage/TodoStorage.swift; platform/ios/plain_todo/PrivacyPolicyView.swift -->
 
+#### Connect Mac to Dropbox
+
+1. Choose **File > Dropbox Connection…**, or open **Settings** and click
+   **Dropbox**.
+1. Enter the **Dropbox todo file** and **Dropbox archive file**, using the same
+   paths on every device that shares the list. They start as
+   `/documents/todo/todo.txt` and `/documents/todo/done.txt`.
+1. Click **Connect Dropbox…** and approve access in the sign-in window. It
+   returns to the app automatically. The app checks the existing task file,
+   then opens it without moving or uploading your previous list.
+1. To correct or change the paths after signing in, click **Save File Paths**.
+
+The connection is saved in this Mac's Keychain. There is no offline queue: a
+direct connection needs internet access, and if another device changed the
+file, a save stops and the list reloads so you can review it. While connected,
+the file commands for this Mac and iCloud Drive are unavailable. To go back,
+click **Disconnect and Use Previous File**. This removes the saved connection,
+asks Dropbox to revoke its access, and returns to your previous file without
+deleting anything in Dropbox.
+<!-- Verified from: platform/mac_os/plain_todo/Views/DropboxSettings.swift; platform/mac_os/plain_todo/Views/TaskCommands.swift; platform/mac_os/plain_todo/Views/SettingsView.swift [StorageSettings]; platform/mac_os/plain_todo/Dropbox/DropboxClient.swift; docs/DROPBOX.md -->
+
 ### Select iCloud storage on iPhone
 
 1. Open **Settings** with the gear button.
@@ -220,6 +274,19 @@ exist. It does not copy your current task list into that file. Turning the
 setting off returns to the app's local file. If enabling fails, the previous
 file remains selected.
 <!-- Verified from: platform/ios/plain_todo/ContentView.swift [setICloudSync]; platform/ios/plain_todo/Storage/TodoFileStore.swift [configureICloudTodoFile]; platform/ios/plain_todo/Views/SettingsSheet.swift -->
+
+### Select iCloud storage on Mac
+
+1. Choose **File > Use iCloud Drive**, or click **Use iCloud Drive** on the
+   first-launch screen or in **Settings > Storage**.
+1. Check that the window's subtitle reads **iCloud Drive**.
+
+This opens `todo.txt` in the app's Plain Todo folder in iCloud Drive, the same
+file the iPhone app uses, creating an empty file if it does not exist. It does
+not copy your current task list into that file. Archived tasks go to `done.txt`
+in the same folder. If iCloud Drive is not available, the app says so and
+keeps the file you were using.
+<!-- Verified from: platform/mac_os/plain_todo/Storage/StorageController.swift [useICloud, ICloudContainer]; platform/mac_os/plain_todo/Views/TaskCommands.swift; platform/mac_os/plain_todo/Storage/TaskStore.swift [TaskStoreError] -->
 
 ## Starting the Program
 
@@ -246,6 +313,15 @@ window open; **Discard** abandons the editor changes.
 Tap the installed app icon. The list reloads when the app becomes active.
 Task actions save as they occur; the edit sheet uses **Save** and **Cancel**.
 <!-- Verified from: platform/ios/plain_todo/ContentView.swift; platform/ios/plain_todo/Views/SettingsSheet.swift -->
+
+### Open and quit the Mac app
+
+Open **Plain Todo** from the Applications folder or with Spotlight. The app
+reopens the task file you used last. The list reloads when another app saves the
+file and each time you return to Plain Todo. Every action saves as it occurs;
+the edit sheet uses **Save** and **Cancel**. Choose
+**Plain Todo > Quit Plain Todo** to quit.
+<!-- Verified from: platform/mac_os/plain_todo/PlainTodoApp.swift; platform/mac_os/plain_todo/ViewModels/TodoListModel.swift [start, fileChangedElsewhere]; platform/mac_os/plain_todo/Views/MainWindow.swift -->
 
 ## Getting Around
 
@@ -278,6 +354,26 @@ are gray. VoiceOver reads each task's priority, words, projects, contexts, and
 due date instead of its todo.txt symbols. When saving or loading takes more than
 a moment, a progress message appears over the list.
 <!-- Verified from: platform/ios/plain_todo/Views/TaskRowView.swift; platform/ios/plain_todo/ContentView.swift -->
+
+The Mac app has one main window:
+
+| Area on Mac | What it does |
+| --- | --- |
+| Sidebar | Filters the list: **All Tasks**, **Open**, **Due Today** (open tasks due today or earlier), **Completed**, and each project and context, with a count beside each. |
+| Task list | Click a row to select it; use its checkbox to complete or reopen the task. Double-click a row to edit it. Control-click for **Complete** or **Reopen**, **Edit Task…**, **Copy**, and **Delete…**. |
+| Add field | Type a task line in the field under the list and press Return. |
+| Status line | Shows the file name and how many tasks are listed out of the total. |
+| Toolbar | **New Task**, **View Options** for sorting and grouping, **Archive Completed**, **Task Details**, and the **Search Tasks** field, which matches any part of a task line. |
+| Title | The window title is the file name; the subtitle reads **On This Mac**, **iCloud Drive**, or **Dropbox**. |
+| Help | **Help > todo.txt Format Guide** explains task syntax and lists the shortcuts; **Help > Send Feedback…** drafts a bug report or feature request email, or opens the website contact form; **Help > Privacy Policy** opens the privacy policy. |
+<!-- Verified from: platform/mac_os/plain_todo/Views/MainWindow.swift; platform/mac_os/plain_todo/Views/SidebarView.swift; platform/mac_os/plain_todo/Views/TaskListView.swift; platform/mac_os/plain_todo/Views/TaskCommands.swift; platform/mac_os/plain_todo/Views/HelpViews.swift; platform/mac_os/plain_todo/Storage/StorageController.swift [locationLabel]; platform/mac_os/plain_todo/Domain/TaskArrangement.swift [visibleTasks] -->
+
+On Mac, each row shows the task as written in the file. Priorities and
+`key:value` tags are orange, projects blue, contexts purple, and creation dates
+gray. A due date of today or earlier is red. Completed tasks are gray and
+struck through. You can select several rows to complete, reopen, copy, or
+delete them together.
+<!-- Verified from: platform/mac_os/plain_todo/Views/TaskListView.swift [TaskLineStyle, TaskActions] -->
 
 ## Everyday Tasks
 
@@ -324,6 +420,20 @@ a task below or, unless Dropbox is connected, to import a todo.txt file in
 **Settings**.
 <!-- Verified from: platform/ios/plain_todo/Views/AddTaskView.swift; platform/ios/plain_todo/Views/SuggestionBarView.swift; platform/ios/plain_todo/Views/TaskListView.swift [EmptyTaskListHint] -->
 
+#### Add a task on Mac
+
+1. Click the field under the list, or press **Command-N**, and type a task
+   line, for example: `Call dentist +Health @phone due:2026-11-20`.
+1. While you type a `+` or `@` tag, click a suggestion above the field if one
+   is useful.
+1. Press Return, or click the plus button.
+
+With the default settings the app adds today's creation date and no priority.
+A priority or creation date already in your text is kept. If the line cannot
+be saved, a message explains why and your text stays in the field. When the
+file has no tasks, the list shows **No Tasks**.
+<!-- Verified from: platform/mac_os/plain_todo/Views/TaskListView.swift [AddTaskBar, SuggestionBar]; platform/mac_os/plain_todo/ViewModels/TodoListModel.swift [add]; platform/mac_os/plain_todo/Domain/TaskEditing.swift [applyingDefaults] -->
+
 ### Edit a task
 
 #### Edit a task on Android
@@ -358,9 +468,27 @@ to today and closes the calendar, the same as clicking today's date. On iPhone,
 selection, **Clear** removes a date, and **Cancel** leaves it unchanged.
 <!-- Verified from: platform/windows/plain_todo/ui/gui/views/root_window/task_fields.py [_build_due_calendar]; platform/ios/plain_todo/Views/DateSelectionSheet.swift -->
 
+#### Edit a task on Mac
+
+1. Double-click the task, or select it and press Return or **Command-E**. You
+   can also choose **Task > Edit Task…**.
+1. Change the text, the **Priority** (**None** or A to E), the **Projects**,
+   the **Contexts**, or the **Due** and **Threshold** dates. Click a project or
+   context button to add or remove it. To add one that is not listed, type it
+   in **New project** or **New context** and click **Add**. A priority from F
+   to Z already in the task stays selectable.
+1. Check **Task Line**, which shows the exact line that will be saved.
+1. Click **Save**. **Cancel** abandons the edit.
+
+To set a date, select **Due** or **Threshold**, then type the date or click
+**Today**. Clear the checkbox to remove the date. A completed task has no
+priority control. If a save fails, the reason appears in the sheet and your
+changes stay in place.
+<!-- Verified from: platform/mac_os/plain_todo/Views/EditTaskSheet.swift; platform/mac_os/plain_todo/Domain/TaskEditing.swift [TaskDraft]; platform/mac_os/plain_todo/Views/TaskCommands.swift; platform/mac_os/plain_todo/Views/TaskListView.swift -->
+
 ### View task details
 
-Android and iPhone have a read-only task view.
+Android, iPhone, and Mac have a read-only task view.
 
 1. On Android or iPhone, tap the task. On iPhone you can also long-press the
    task and choose **View**.
@@ -373,6 +501,16 @@ On Android the view shows the full task line, whether the task is **Open** or
 A completed task with a creation date also shows how many days it took.
 <!-- Verified from: platform/android/app/src/main/kotlin/com/plaintxtoffice/plaintodo/ui/sheets/TaskDetailDialog.kt; platform/android/app/src/main/kotlin/com/plaintxtoffice/plaintodo/ui/components/TaskRow.kt; platform/ios/plain_todo/ContentView.swift; platform/ios/plain_todo/Views/TaskDetailSheet.swift -->
 
+On Mac, the details are a pane at the side of the window. Click **Task
+Details** in the toolbar, choose **View > Show Task Details**, or press
+**Option-Command-I**, then select one task. The pane shows the full task line,
+whether the task is **Open** or **Completed**, its priority, and its due,
+start, created, and completed dates with how far away each is. A completed task
+with a creation date also shows how long it took. Other `key:value` tags are
+listed under **Tags**, and each project and context lists its other tasks;
+click one to select it.
+<!-- Verified from: platform/mac_os/plain_todo/Views/TaskInspector.swift; platform/mac_os/plain_todo/Views/MainWindow.swift; platform/mac_os/plain_todo/Views/TaskCommands.swift -->
+
 ### Complete or reopen a task
 
 | Platform | Procedure |
@@ -380,10 +518,11 @@ A completed task with a creation date also shows how many days it took.
 | Android | Tap the task's checkbox, or open the task's menu and choose **Complete** or **Uncomplete**. |
 | Windows (in development) | Click the task checkbox, or select the task and choose **Edit > Toggle Complete**. |
 | iPhone | Tap the task's checkbox, or long-press the task and choose **Complete** or **Uncomplete**. VoiceOver offers both as actions on the task. |
+| Mac | Click the task's checkbox, or select one or more tasks and press **Command-Return** or choose **Task > Complete Task** or **Reopen Task**. |
 <!-- Verified from: platform/android/app/src/main/kotlin/com/plaintxtoffice/plaintodo/ui/components/TaskRow.kt; platform/windows/plain_todo/ui/gui/views/menu_bar/main_menu.py; platform/windows/plain_todo/ui/gui/views/root_window/panes/task_view.py; platform/ios/plain_todo/Views/TaskRowView.swift -->
 
 Completed tasks remain in the task file until archived or deleted, except when
-automatic archiving is enabled on Android or iPhone.
+automatic archiving is enabled on Android, iPhone, or Mac.
 
 On Android, completing a task records today's date as its completion date and
 moves its priority letter into a `pri:` tag at the end of the line, as the
@@ -400,19 +539,30 @@ todo.txt format suggests, so `done.txt` still records it. For example,
 the completion date and turns a one-letter `pri:` tag back into the priority.
 <!-- Verified from: platform/ios/plain_todo/Domain/TaskCompletion.swift; platform/ios/plain_todo/ViewModels/TodoListViewModel.swift [toggle] -->
 
+On Mac, completing a task records today's date as its completion date and
+moves its priority letter into a `pri:` tag at the end of the line, as the
+todo.txt format suggests, so `done.txt` still records it. For example,
+`(A) Pay rent` becomes `x 2026-11-27 Pay rent pri:A`. Reopening the task removes
+the completion date and turns a one-letter `pri:` tag back into the priority.
+When several tasks are selected, the open ones are completed; if all of them
+are already completed, they are reopened.
+<!-- Verified from: platform/mac_os/plain_todo/Domain/TaskEditing.swift [completed, reopened]; platform/mac_os/plain_todo/ViewModels/TodoListModel.swift [toggleCompletion] -->
+
 ### Delete a task
 
 1. On Android, open the task's menu and choose **Delete**. On Windows (in
    development), select the task and choose **Edit > Delete Task**. On iPhone,
-   swipe left on the row and choose **Delete**.
+   swipe left on the row and choose **Delete**. On Mac, select one or more
+   tasks and press Delete or **Command-Delete**, or choose
+   **Task > Delete Task…**.
 1. Review the confirmation.
 1. Confirm deletion, or choose **Cancel** to keep the task.
 
-Android and iPhone show the task text in the confirmation. Windows (in
+Android, iPhone, and Mac show the task text in the confirmation. Windows (in
 development) defaults the confirmation to **Cancel**. Deleting removes the task
 from the working file; use completion and archiving if you want to keep it in
 `done.txt`.
-<!-- Verified from: platform/android/app/src/main/kotlin/com/plaintxtoffice/plaintodo/ui/TodoAppScreen.kt; platform/windows/plain_todo/ui/gui/views/root_window/panes/task_view.py [delete_selected]; platform/ios/plain_todo/ContentView.swift -->
+<!-- Verified from: platform/android/app/src/main/kotlin/com/plaintxtoffice/plaintodo/ui/TodoAppScreen.kt; platform/windows/plain_todo/ui/gui/views/root_window/panes/task_view.py [delete_selected]; platform/ios/plain_todo/ContentView.swift; platform/mac_os/plain_todo/Views/MainWindow.swift; platform/mac_os/plain_todo/Views/TaskCommands.swift; platform/mac_os/plain_todo/Views/TaskListView.swift -->
 
 ### Recover earlier task text on Windows (in development)
 
@@ -437,6 +587,7 @@ recover previously recorded text.
 | Android | Priority; Due; Priority, then Due; Due, then Priority | None, Priority, Due, Project, Context |
 | Windows (in development) | Completion, Due Date, Priority, Created Date, Alphabetical, Project, Context | None, Completion, Due Date, Priority, Project, Context |
 | iPhone | Priority, Due, Priority then Due, Due then Priority | None, Priority, Due, Project, Context |
+| Mac | Priority; Due Date; Priority, Then Due Date; Due Date, Then Priority; Creation Date; File Order | None, Priority, Due Date, Project, Context |
 <!-- Verified from: platform/android/app/src/main/kotlin/com/plaintxtoffice/plaintodo/viewmodel/TodoListViewModel.kt [Sort, Grouping]; platform/windows/plain_todo/ui/gui/views/menu_bar/view_menu.py; platform/ios/plain_todo/Views/TaskListView.swift [TaskListControls] -->
 
 Android and iPhone start with **Priority** sorting and no grouping; their sort
@@ -451,6 +602,17 @@ Grouping by priority lists (A) to (Z), then **No Priority**, then
 appears under each of them, once even if it repeats a tag, and tasks without
 one are collected under **No Project** or **No Context**.
 <!-- Verified from: platform/android/app/src/main/kotlin/com/plaintxtoffice/plaintodo/viewmodel/TodoListViewModel.kt [recomputeDerived, computeGroups] -->
+
+On Mac, choose **View > Sort By** and **View > Group By**, or use **View
+Options** in the toolbar. The app starts with **Priority** sorting and no
+grouping, and keeps your choices between launches. Every sort except **Due
+Date** and **File Order** lists open tasks before completed ones. Grouping by
+priority puts completed tasks under **Completed** and tasks without a priority
+under **No Priority**; tasks without a due date, project, or context are
+collected under **No Due Date**, **No Project**, or **No Context**. A task with
+several projects or contexts appears under each of them. The sidebar and the
+search field narrow the list before it is sorted and grouped.
+<!-- Verified from: platform/mac_os/plain_todo/Views/MainWindow.swift [SortPicker, GroupPicker]; platform/mac_os/plain_todo/Domain/TaskArrangement.swift; platform/mac_os/plain_todo/ViewModels/TodoListModel.swift -->
 
 On Windows (in development), task rows highlight priorities in gold, `+projects`
 in green, `@contexts` in blue, and due dates in coral. Other dates use gray.
@@ -522,6 +684,25 @@ both files before reconnecting or restarting and trying again. Reloading alone
 does not clear the archive block.
 <!-- Verified from: platform/ios/plain_todo/Storage/Dropbox/DropboxTaskStore.swift [archive] -->
 
+#### Archive tasks on Mac
+
+1. Choose **File > Archive Completed Tasks**, press **Shift-Command-A**, or
+   click **Archive Completed** in the toolbar. **Archive Now** in
+   **Settings > General** does the same.
+1. Read the message that reports how many tasks were moved, or that there was
+   nothing to archive.
+
+To archive automatically each time you complete a task, turn on **Archive
+automatically when a task is completed** in **Settings > General**. That
+action archives all tasks that are completed at that moment.
+
+| Working file on Mac | Archive location |
+| --- | --- |
+| A file on this Mac | The `done.txt` you linked. Use **File > Link done.txt…** to choose one. Without a link, a `done.txt` in the app's own storage is used. |
+| iCloud Drive | `done.txt` beside `todo.txt` in the app's iCloud Drive folder. |
+| Direct Dropbox connection | The **Dropbox archive file** path in **Settings > Dropbox**. |
+<!-- Verified from: platform/mac_os/plain_todo/Views/TaskCommands.swift; platform/mac_os/plain_todo/Views/MainWindow.swift; platform/mac_os/plain_todo/Views/SettingsView.swift [GeneralSettings, StorageSettings]; platform/mac_os/plain_todo/ViewModels/TodoListModel.swift [archiveCompleted, toggleCompletion]; platform/mac_os/plain_todo/Storage/StorageController.swift [archivePathDescription] -->
+
 ### Reload changes from another app
 
 #### Reload on Android
@@ -556,6 +737,18 @@ latest list from Dropbox. Review it before trying the edit again. Use
 **Settings > Reload Tasks** to fetch changes at any time; returning to the app
 also requests a reload when no storage operation is running.
 <!-- Verified from: platform/ios/plain_todo/ContentView.swift; platform/ios/plain_todo/Views/SettingsSheet.swift; platform/ios/plain_todo/ViewModels/TodoListViewModel.swift [save]; platform/ios/plain_todo/Storage/Dropbox/DropboxTaskStore.swift -->
+
+#### Reload on Mac
+
+The list reloads by itself when another app saves the file and each time you
+return to Plain Todo. To reload at any other time, choose **File > Reload
+Tasks** or press **Command-R**. A direct Dropbox connection is checked only
+when you return to the app, reload, or save.
+
+If another app changed the same task while you were editing it, Plain Todo
+does not save your change. It reloads the list and tells you so. Review the
+current task before making the edit again.
+<!-- Verified from: platform/mac_os/plain_todo/ViewModels/TodoListModel.swift [reload, fileChangedElsewhere, commit]; platform/mac_os/plain_todo/Views/MainWindow.swift; platform/mac_os/plain_todo/Views/TaskCommands.swift; platform/mac_os/plain_todo/Storage/TaskStore.swift [TaskStoreError] -->
 
 ### Recurring tasks on Windows (premium, in development)
 
@@ -682,6 +875,30 @@ It updates when you open the app, not in the background. The app asks only for
 badge permission and shows no notification alerts or reminders.
 <!-- Verified from: platform/ios/plain_todo/ViewModels/TodoListViewModel+Presentation.swift [updateBadgeCount]; platform/ios/plain_todo/Views/SettingsSheet.swift -->
 
+### Adjust Mac preferences
+
+Choose **Plain Todo > Settings…** or press **Command-Comma**. Each change takes
+effect immediately and is kept between launches. Sort and group choices are
+in the **View** menu and are also kept.
+<!-- Verified from: platform/mac_os/plain_todo/PlainTodoApp.swift; platform/mac_os/plain_todo/Views/SettingsView.swift; platform/mac_os/plain_todo/ViewModels/TodoListModel.swift -->
+
+| Setting | Default | Effect |
+| --- | --- | --- |
+| **General > Default priority** | None | **None** or A to E. Added to new tasks that do not already have a priority. |
+| **General > Add creation date automatically** | On | Adds today's date to new tasks that do not already have a creation date. |
+| **General > Archive completed tasks to done.txt** | On | Makes **Archive Now** and automatic archiving in this pane available. |
+| **General > Archive automatically when a task is completed** | Off | Archives all completed tasks each time you complete a task. |
+| **General > Show the number of tasks due today or earlier on the Dock icon** | On | Shows a count on the Dock icon. It needs no permission. |
+| **Dropbox** | Disconnected | Browser sign-in and two different Dropbox paths. Takes effect as soon as the task file has been checked. |
+<!-- Verified from: platform/mac_os/plain_todo/Views/SettingsView.swift [GeneralSettings]; platform/mac_os/plain_todo/Views/DropboxSettings.swift; platform/mac_os/plain_todo/Views/MainWindow.swift [DockBadge]; platform/mac_os/plain_todo/Domain/TaskEditing.swift [applyingDefaults] -->
+
+**Settings > Storage** shows the **Location** (**On This Mac**, **iCloud
+Drive**, or **Dropbox**), the **Task file**, and the **Archive**. Its buttons
+open or create a task file, switch to iCloud Drive, link a `done.txt`, show the
+task file in Finder, reload, and export a copy. They are unavailable while a
+direct Dropbox connection is active.
+<!-- Verified from: platform/mac_os/plain_todo/Views/SettingsView.swift [StorageSettings] -->
+
 ## Importing and Exporting
 
 ### Open another working list
@@ -691,6 +908,7 @@ badge permission and shows no notification alerts or reminders.
 | Android | Open **Settings** and tap **Import a TODO.txt File**, then select a text file in the system file picker. |
 | Windows (in development) | Select the file through **Edit > Settings...** and restart. |
 | iPhone | Use **Settings > Import a TODO.txt File**. |
+| Mac | Choose **File > Open todo.txt…** (**Command-O**) to open an existing file, or **File > New todo.txt File…** (**Shift-Command-N**) to create one. |
 <!-- Verified from: platform/android/app/src/main/kotlin/com/plaintxtoffice/plaintodo/ui/sheets/SettingsDialog.kt; platform/android/app/src/main/kotlin/com/plaintxtoffice/plaintodo/ui/TodoAppScreen.kt; platform/windows/plain_todo/ui/gui/views/settings/settings_dialog.py; platform/ios/plain_todo/Views/SettingsSheet.swift -->
 
 Importing selects the working file. It does not merge the file's tasks into
@@ -701,10 +919,16 @@ imported earlier is not deleted. Both buttons are unavailable on Android while
 a direct Dropbox connection is active.
 <!-- Verified from: platform/android/app/src/main/kotlin/com/plaintxtoffice/plaintodo/ui/sheets/SettingsDialog.kt; platform/android/app/src/main/kotlin/com/plaintxtoffice/plaintodo/viewmodel/TodoListViewModel.kt [setExternalUri, clearExternalUri]; platform/android/app/src/main/kotlin/com/plaintxtoffice/plaintodo/ui/sheets/PrivacyPolicyDialog.kt; platform/ios/plain_todo/Views/SettingsSheet.swift; platform/ios/plain_todo/Storage/TodoFileStore.swift [setExternalURL, ensureFileExists] -->
 
+On Mac, opening another file leaves your current list in its own file, and the
+app asks again about linking a `done.txt`. Both commands are unavailable while
+a direct Dropbox connection is active.
+<!-- Verified from: platform/mac_os/plain_todo/Views/TaskCommands.swift; platform/mac_os/plain_todo/Views/FilePanels.swift [FileActions]; platform/mac_os/plain_todo/Views/SettingsView.swift [StorageSettings] -->
+
 ### Export a plain-text copy
 
 1. On Android or iPhone, choose **Settings > Export TODO.txt Copy**. On
-   Windows (in development), choose **File > Export...**.
+   Windows (in development), choose **File > Export...**. On Mac, choose
+   **File > Export Copy…** or press **Shift-Command-E**.
 1. Choose the destination and file name. Android suggests `todo.txt`.
 1. Finish the save dialog.
 
@@ -712,7 +936,7 @@ Export produces a plain-text copy of the working task file. It does not change
 the working file. Windows (in development) local notes are not included. On
 Windows, the selected output file is replaced rather than merged; choose a new
 filename to keep an existing export.
-<!-- Verified from: platform/android/app/src/main/kotlin/com/plaintxtoffice/plaintodo/ui/TodoAppScreen.kt [exportTodoLauncher]; platform/android/app/src/main/kotlin/com/plaintxtoffice/plaintodo/storage/TodoFileStore.kt [exportText]; platform/windows/plain_todo/ui/gui/views/root_window/panes/task_view.py [export_tasks]; platform/ios/plain_todo/ContentView.swift [exportCurrentFile] -->
+<!-- Verified from: platform/android/app/src/main/kotlin/com/plaintxtoffice/plaintodo/ui/TodoAppScreen.kt [exportTodoLauncher]; platform/android/app/src/main/kotlin/com/plaintxtoffice/plaintodo/storage/TodoFileStore.kt [exportText]; platform/windows/plain_todo/ui/gui/views/root_window/panes/task_view.py [export_tasks]; platform/ios/plain_todo/ContentView.swift [exportCurrentFile]; platform/mac_os/plain_todo/Views/FilePanels.swift [export]; platform/mac_os/plain_todo/Views/TaskCommands.swift -->
 
 ## Commands and Shortcuts
 
@@ -727,6 +951,23 @@ filename to keep an existing export.
 | Settings | Ctrl+, |
 | Exit | Ctrl+Q |
 <!-- Verified from: platform/windows/plain_todo/ui/gui/views/menu_bar/main_menu.py -->
+
+| Mac action | Shortcut |
+| --- | --- |
+| New task (moves to the add field) | Command-N |
+| New todo.txt file | Shift-Command-N |
+| Open todo.txt | Command-O |
+| Reload tasks | Command-R |
+| Archive completed tasks | Shift-Command-A |
+| Export a copy | Shift-Command-E |
+| Edit the selected task | Command-E, or Return |
+| Complete or reopen the selected tasks | Command-Return |
+| Delete the selected tasks, with confirmation | Command-Delete, or Delete |
+| Copy the selected task lines | Command-C |
+| Search tasks | Command-F |
+| Show or hide task details | Option-Command-I |
+| Settings | Command-Comma |
+<!-- Verified from: platform/mac_os/plain_todo/Views/TaskCommands.swift; platform/mac_os/plain_todo/Views/TaskListView.swift; platform/mac_os/plain_todo/Views/HelpViews.swift [FormatGuideView]; platform/mac_os/plain_todo/Views/MainWindow.swift -->
 
 Android and iPhone have no keyboard shortcuts. On both, submit the add box
 with the keyboard's done or submit key, or tap the plus button. On Android,
@@ -804,6 +1045,22 @@ paths. The app key, paths, and refresh credential are saved together in a
 device-only Keychain item. They are not written into task files or exports.
 <!-- Verified from: platform/ios/plain_todo/Storage/Dropbox/DropboxCredentials.swift; platform/ios/plain_todo/Storage/TodoStorage.swift -->
 
+#### Locate your data on Mac
+
+| Location shown in Settings | Where the tasks are |
+| --- | --- |
+| **On This Mac** | The file you chose, wherever you keep it. The app remembers its permission to that file between launches. A linked `done.txt` needs its own permission; without one, archived tasks go to `done.txt` in the app's own storage. |
+| **iCloud Drive** | `todo.txt` and `done.txt` in the app's Plain Todo folder in iCloud Drive, shared with the iPhone app. |
+| **Dropbox** | The task and archive paths you entered in **Settings > Dropbox**. |
+<!-- Verified from: platform/mac_os/plain_todo/Storage/StorageController.swift; platform/mac_os/plain_todo/Views/SettingsView.swift [StorageSettings] -->
+
+**Settings > Storage** shows the full path of the task file and the archive,
+and **Show in Finder** reveals the task file. In direct Dropbox mode, the app
+key, paths, and refresh credential are saved together in this Mac's Keychain.
+They are not written into task files or exports. Removing the app removes its
+settings; your task files stay where they are.
+<!-- Verified from: platform/mac_os/plain_todo/Views/SettingsView.swift [StorageSettings]; platform/mac_os/plain_todo/Dropbox/DropboxClient.swift; platform/mac_os/plain_todo/Views/HelpViews.swift [PrivacyPolicyView] -->
+
 ### Read and write task lines
 
 Use UTF-8 text, one task per line, and dates in `YYYY-MM-DD` form:
@@ -821,7 +1078,7 @@ x 2026-10-27 2026-10-26 Buy envelopes +Home
 | `+Health` | Project tag; use one token without spaces per project. |
 | `@phone` | Context tag describing a place or situation. |
 | `due:2026-11-02` | Due-date metadata. |
-| `t:2026-11-01` | Threshold/start-date metadata; Android and iPhone have a dedicated editor field. |
+| `t:2026-11-01` | Threshold/start-date metadata; Android, iPhone, and Mac have a dedicated editor field. |
 | `x 2026-10-27` | Completed-task prefix and completion date. A following date is the creation date. |
 | `key:value` | Additional metadata in a single token. |
 <!-- Verified from: docs/todo_txt_format.md; platform/android/app/src/main/kotlin/com/plaintxtoffice/plaintodo/domain/TodoParser.kt; platform/android/app/src/main/kotlin/com/plaintxtoffice/plaintodo/ui/sheets/EditTaskDialog.kt; platform/windows/plain_todo/domains/tasks/models.py; platform/ios/plain_todo/Domain/TodoParser.swift; platform/ios/plain_todo/Views/EditTaskSheet.swift -->
@@ -832,11 +1089,11 @@ This diagram shows where each part sits in a task line. The
 ![A completed todo.txt task line with its completion mark, priority, completion date, creation date, description, project tag, context tag, and key:value tag labeled](../assets/description.svg)
 <!-- Verified from: assets/description.svg; docs/todo_txt_format.md -->
 
-Keep a meaningful title. Android and iPhone offer None and A–E in their priority
-controls; other uppercase priority letters can be typed in a task line. Priority
-selection on Windows (in development) follows the configured range. Formatting
-features in the file do not necessarily have dedicated controls on every
-platform.
+Keep a meaningful title. Android, iPhone, and Mac offer None and A–E in their
+priority controls; other uppercase priority letters can be typed in a task line.
+Priority selection on Windows (in development) follows the configured range.
+Formatting features in the file do not necessarily have dedicated controls on
+every platform.
 <!-- Verified from: platform/android/app/src/main/kotlin/com/plaintxtoffice/plaintodo/ui/sheets/EditTaskDialog.kt; platform/android/app/src/main/kotlin/com/plaintxtoffice/plaintodo/ui/sheets/SettingsDialog.kt; platform/windows/plain_todo/ui/gui/views/root_window/task_fields.py; platform/ios/plain_todo/Views/SettingsSheet.swift; platform/ios/plain_todo/Views/EditTaskSheet.swift; platform/ios/plain_todo/Domain/TodoParser.swift -->
 
 On Android and iPhone, a line that does not follow the format exactly still
@@ -876,6 +1133,15 @@ and saving happen in the background, so a file still downloading from iCloud
 does not freeze the app.
 <!-- Verified from: platform/ios/plain_todo/Storage/TodoFileStore.swift [save]; platform/ios/plain_todo/ViewModels/TodoListViewModel.swift [save] -->
 
+On Mac, saving a file on this Mac or in iCloud Drive changes only the lines of
+the tasks you changed. Blank lines, the file's line endings, and every other
+line stay exactly as they were. Lines another app added or changed meanwhile
+are kept and appear in the list, and the list reloads when another app saves
+the file. If the line you changed was also changed elsewhere, your change is
+not saved and the list reloads. On Mac, any line with text is listed as a
+task, and a line you do not edit is written back unchanged.
+<!-- Verified from: platform/mac_os/plain_todo/Domain/TodoDocument.swift; platform/mac_os/plain_todo/Storage/LocalTaskStore.swift; platform/mac_os/plain_todo/Storage/FileCoordination.swift; platform/mac_os/plain_todo/Domain/TodoParser.swift; platform/mac_os/plain_todo/ViewModels/TodoListModel.swift [commit] -->
+
 Windows (in development) notes are associated with the task's creation date and
 title. Renaming a task outside the app can leave an old note without its task.
 <!-- Verified from: platform/windows/plain_todo/adapters/storage/notes.py -->
@@ -902,23 +1168,30 @@ title. Renaming a task outside the app can leave an old note without its task.
 | iPhone says access to the selected file was lost | Re-import the intended file in **Settings** to grant access again. |
 | iCloud cannot be enabled | Keep using the previous location; availability depends on the account and the app's iCloud configuration. |
 | iPhone archive is not beside an imported task file | Link the intended `done.txt`; without separate permission the archive uses app storage. |
-<!-- Verified from: platform/android/app/src/main/kotlin/com/plaintxtoffice/plaintodo/storage/TodoFileStore.kt [StoreException]; platform/android/app/src/main/kotlin/com/plaintxtoffice/plaintodo/api/dropbox/DropboxError.kt; platform/android/app/src/main/res/values/strings.xml; platform/windows/plain_todo/ui/gui/app.py; platform/windows/plain_todo/ui/gui/views/root_window/window.py; platform/windows/plain_todo/config/settings.py; docs/DROPBOX.md; platform/ios/plain_todo/Storage/TodoFileStore.swift -->
+| Mac says it can no longer open the selected task file | Choose **File > Open todo.txt…** and select the file again. |
+| Mac says another app changed the task | Review the reloaded list; the conflicting edit was not saved. Make the edit again if it is still needed. |
+| Mac says iCloud Drive is not available | Sign in to iCloud and turn on iCloud Drive in System Settings, then choose **File > Use iCloud Drive** again. |
+| Mac archive is not beside the task file | Choose **File > Link done.txt…** and pick or create `done.txt` in that folder. |
+| Mac says the Dropbox file was not found | Check both paths in **Settings > Dropbox**. The task file must already exist in Dropbox. |
+| Mac says no email app is set up for feedback | Click **Open Contact Form**, or write to `feedback@plaintxtoffice.com` from any email account. |
+<!-- Verified from: platform/android/app/src/main/kotlin/com/plaintxtoffice/plaintodo/storage/TodoFileStore.kt [StoreException]; platform/android/app/src/main/kotlin/com/plaintxtoffice/plaintodo/api/dropbox/DropboxError.kt; platform/android/app/src/main/res/values/strings.xml; platform/windows/plain_todo/ui/gui/app.py; platform/windows/plain_todo/ui/gui/views/root_window/window.py; platform/windows/plain_todo/config/settings.py; docs/DROPBOX.md; platform/ios/plain_todo/Storage/TodoFileStore.swift; platform/mac_os/plain_todo/Storage/TaskStore.swift [TaskStoreError]; platform/mac_os/plain_todo/Dropbox/DropboxModels.swift [DropboxError]; platform/mac_os/plain_todo/Views/FeedbackView.swift -->
 
 ## FAQ
 
 ### Which Plain Todo apps can I download today?
 
-The Android app, from Google Play, and the iPhone app, from the App Store,
-where it is listed as **Plain Todo Text**. The Windows app is still in
-development.
+The Android app, from Google Play, and the iPhone and Mac apps, from the App
+Store, where they are listed as **Plain Todo Text**. The Windows app is still
+in development.
 <!-- Verified from: https://play.google.com/store/apps/details?id=com.plaintxtoffice.plaintodo; https://apps.apple.com/app/id6837185055; README.md -->
 
 ### Do I need Dropbox?
 
 No. Android and iPhone can keep the list in app storage or in a file you choose.
-The Windows app (in development) accepts a readable and writable local file.
+The Mac app opens a file you choose anywhere on your Mac. The Windows app (in
+development) accepts a readable and writable local file.
 Dropbox and iCloud are optional file-location choices.
-<!-- Verified from: platform/android/app/src/main/kotlin/com/plaintxtoffice/plaintodo/storage/TodoFileStore.kt; platform/windows/plain_todo/config/settings.py; platform/ios/plain_todo/Storage/TodoFileStore.swift -->
+<!-- Verified from: platform/android/app/src/main/kotlin/com/plaintxtoffice/plaintodo/storage/TodoFileStore.kt; platform/windows/plain_todo/config/settings.py; platform/ios/plain_todo/Storage/TodoFileStore.swift; platform/mac_os/plain_todo/Storage/StorageController.swift -->
 
 ### Do I need an account?
 
@@ -959,9 +1232,16 @@ Ordinary exports and the direct Dropbox connection do not sync those notes.
 
 ### Does switching to iCloud move my current tasks?
 
-No. It selects the app's iCloud file and creates an empty file if needed.
-Export your current list first if you need a separate copy.
-<!-- Verified from: platform/ios/plain_todo/Storage/TodoFileStore.swift [configureICloudTodoFile]; platform/ios/plain_todo/ContentView.swift [exportCurrentFile] -->
+No. On iPhone and Mac it selects the app's iCloud file and creates an empty
+file if needed. Export your current list first if you need a separate copy.
+<!-- Verified from: platform/ios/plain_todo/Storage/TodoFileStore.swift [configureICloudTodoFile]; platform/ios/plain_todo/ContentView.swift [exportCurrentFile]; platform/mac_os/plain_todo/Storage/StorageController.swift [useICloud] -->
+
+### Do iPhone and Mac share one list?
+
+Yes, if both use iCloud Drive or the same Dropbox paths. With iCloud Drive
+selected on each, both apps open the same `todo.txt` in the app's Plain Todo
+folder, and Apple keeps it in step between your devices.
+<!-- Verified from: platform/mac_os/plain_todo/Storage/StorageController.swift [ICloudContainer]; platform/ios/plain_todo/Storage/TodoFileStore.swift [configureICloudTodoFile] -->
 
 ### How do I return Windows to a local file?
 
@@ -974,16 +1254,17 @@ settings are retained.
 
 Send bug reports and feature requests to
 [feedback@plaintxtoffice.com](mailto:feedback@plaintxtoffice.com) or through the
-[contact page](https://plaintxtoffice.com/contact/). The Android and iPhone
-apps, and the Windows app (in development), also have a feedback screen that
-drafts the email for you.
+[contact page](https://plaintxtoffice.com/contact/). The Android, iPhone, and
+Mac apps, and the Windows app (in development), also have a feedback screen
+that drafts the email for you.
 
 | Platform | How to open feedback |
 | --- | --- |
 | Android | Open **Settings** and scroll to **Feedback**. |
 | Windows (in development) | Choose **Help > Send Feedback...**. |
 | iPhone | Open **Settings** and tap **Send Feedback** in the **Feedback** section. |
-<!-- Verified from: platform/android/app/src/main/kotlin/com/plaintxtoffice/plaintodo/ui/sheets/Feedback.kt; platform/android/app/src/main/kotlin/com/plaintxtoffice/plaintodo/ui/sheets/SettingsDialog.kt; platform/windows/plain_todo/ui/gui/feedback.py [add_feedback_action]; platform/windows/plain_todo/ui/gui/views/menu_bar/main_menu.py [_build_help_menu]; platform/ios/plain_todo/Feedback.swift; platform/ios/plain_todo/Views/SettingsSheet.swift [SettingsSheet] -->
+| Mac | Choose **Help > Send Feedback…**. |
+<!-- Verified from: platform/android/app/src/main/kotlin/com/plaintxtoffice/plaintodo/ui/sheets/Feedback.kt; platform/android/app/src/main/kotlin/com/plaintxtoffice/plaintodo/ui/sheets/SettingsDialog.kt; platform/windows/plain_todo/ui/gui/feedback.py [add_feedback_action]; platform/windows/plain_todo/ui/gui/views/menu_bar/main_menu.py [_build_help_menu]; platform/ios/plain_todo/Feedback.swift; platform/ios/plain_todo/Views/SettingsSheet.swift [SettingsSheet]; platform/mac_os/plain_todo/Views/FeedbackView.swift; platform/mac_os/plain_todo/Views/TaskCommands.swift -->
 
 ### Send feedback on Android
 
@@ -1034,6 +1315,21 @@ write to `feedback@plaintxtoffice.com` from any email account.
 If no email app is set up, the screen says so; use **Open contact form** or
 write to `feedback@plaintxtoffice.com` from any email account.
 <!-- Verified from: platform/ios/plain_todo/Feedback.swift; platform/ios/plain_todo/Views/SettingsSheet.swift [SettingsSheet] -->
+
+### Send feedback on Mac
+
+1. Choose **Help > Send Feedback…**.
+1. Click **Report a Bug** or **Request a Feature**. Your email app opens a
+   draft addressed to `feedback@plaintxtoffice.com` that already contains the
+   app version and build number, the macOS version, and the Mac model. Your
+   tasks are not included.
+1. Describe what happened or what you would like, review the draft, and send
+   it. Nothing is sent until you send the email.
+1. To use the website instead, click **Open Contact Form**.
+
+If no email app is set up, the window says so; use **Open Contact Form** or
+write to `feedback@plaintxtoffice.com` from any email account.
+<!-- Verified from: platform/mac_os/plain_todo/Views/FeedbackView.swift -->
 
 ## Glossary
 
