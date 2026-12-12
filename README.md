@@ -3,9 +3,9 @@
 <!-- Authoring guidance: dev-docs/specs/README_SPEC.instructions.md -->
 <!-- rumdl-disable MD033 MD041 -->
 <p align="center">
-  <img src="assets/icons/icon-github-readme.svg" alt="Plain Todo icon" width="96">
+  <img src="assets/icons/icon-github-readme.svg" alt="PlainTodo icon" width="96">
 </p>
-<h1 align="center">Plain Todo</h1>
+<h1 align="center">PlainTodo</h1>
 <p align="center">
   Manage everyday tasks in readable todo.txt files.
 </p>
@@ -21,7 +21,7 @@
 
 ## About
 
-Plain Todo keeps your tasks in plain text that you can read and edit with other
+PlainTodo keeps your tasks in plain text that you can read and edit with other
 todo.txt applications. Add priorities, projects, contexts, and due dates, then
 complete tasks or move them into a separate archive.
 
@@ -67,7 +67,7 @@ readable task format.
 <!-- rumdl-disable MD033 -->
 <p align="center">
   <a href="platform/android/assets/screenshots/android-task-list.png">
-    <img src="platform/android/assets/screenshots/android-task-list.png" alt="Plain Todo on Android showing sample tasks sorted by priority" width="280">
+    <img src="platform/android/assets/screenshots/android-task-list.png" alt="PlainTodo on Android showing sample tasks sorted by priority" width="280">
   </a>
 </p>
 <!-- rumdl-enable MD033 -->
@@ -90,14 +90,13 @@ troubleshooting.
 
 Send bug reports and feature requests to
 [feedback@plaintxtoffice.com](mailto:feedback@plaintxtoffice.com) or through the
-[contact page](https://plaintxtoffice.com/contact/). In the Android app, open
-**Settings** and tap **Send feedback**. In the iPhone app, open **Settings** and
-tap **Send Feedback**, then choose **Report a bug**, **Request a feature**, or
-**Open contact form**. In the Mac app, choose **Help > Send Feedback**. Android
-1.0.2 and 1.0.3 and iOS 1.3.0 address the email to `support@plaintxtoffice.com`.
+[feedback web form](https://plaintxtoffice.com/feedback/). In every app, tap or
+click **Send Feedback** on the main screen, in **Settings**, or on the
+**About** screen, then choose **Report a Bug**, **Request a Feature**, or
+**Use the Web Form**.
 
 ## Source and License
 
-Plain Todo is proprietary software owned by Plain Text Office LLC. Source
+PlainTodo is proprietary software owned by Plain Text Office LLC. Source
 code is maintained privately and is not published. See [LICENSE](LICENSE) for
 the applicable terms. Third-party components retain their own licenses.

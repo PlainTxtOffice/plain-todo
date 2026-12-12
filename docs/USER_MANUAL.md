@@ -1,11 +1,11 @@
 ---
-last_updated: 2026-11-28
-version: 6.0.1
+last_updated: 2026-12-11
+version: 6.2.0
 product_versions:
-  windows: "1.0.0"
-  ios: "1.3.1"
-  android: "1.3.0"
-  mac_os: "1.0.0"
+  windows: "1.1.0"
+  ios: "1.4.0"
+  android: "1.4.0"
+  mac_os: "1.1.0"
 generated_from: "dev-docs/specs/USER_MANUAL_SPEC.instructions.md"
 ---
 
@@ -13,9 +13,9 @@ generated_from: "dev-docs/specs/USER_MANUAL_SPEC.instructions.md"
 
 ## Overview
 
-Plain Todo is for people who want a graphical task list they can also read and
+PlainTodo is for people who want a graphical task list they can also read and
 edit as UTF-8 plain text. Each task occupies one line of a todo.txt file. Every
-Plain Todo app adds, edits, completes, deletes, sorts, groups, archives, and
+PlainTodo app adds, edits, completes, deletes, sorts, groups, archives, and
 exports tasks through a graphical interface. There is no command-line
 interface.
 <!-- Verified from: platform/android/app/src/main/kotlin/com/plaintxtoffice/plaintodo/ui/TodoAppScreen.kt; platform/windows/plain_todo/ui/gui/views/menu_bar/main_menu.py; platform/ios/plain_todo/ContentView.swift; platform/mac_os/plain_todo/Views/MainWindow.swift -->
@@ -50,13 +50,13 @@ ordinary task file.
 | Windows (in development) | A writable data location. A minimum Windows version has not been set. |
 | iPhone | iOS 18.5 or later. The app target is configured for iPhone. |
 | Mac | macOS 26.0 or later. |
-| Direct Dropbox on any platform | Internet access, a Dropbox account, and an existing task file in Dropbox. Plain Todo includes its app identity. |
+| Direct Dropbox on any platform | Internet access, a Dropbox account, and an existing task file in Dropbox. PlainTodo includes its app identity. |
 <!-- Verified from: platform/android/app/build.gradle.kts [minSdk]; platform/windows/plain_todo/config/path_handler.py; platform/ios/plain_todo.xcodeproj/project.pbxproj; platform/mac_os/plain_todo.xcodeproj/project.xcproj [MACOSX_DEPLOYMENT_TARGET]; docs/DROPBOX.md -->
 
 ### Install on Android
 
 1. Open
-   [Plain Todo on Google Play](https://play.google.com/store/apps/details?id=com.plaintxtoffice.plaintodo)
+   [PlainTodo on Google Play](https://play.google.com/store/apps/details?id=com.plaintxtoffice.plaintodo)
    on your Android device.
 1. Tap **Install**.
 1. Open the app and choose how to start, as described under
@@ -69,7 +69,7 @@ internet access, which is used only for an optional Dropbox connection.
 ### Install on iPhone
 
 1. Open
-   [Plain Todo on the App Store](https://apps.apple.com/app/id6837185055) on
+   [PlainTodo on the App Store](https://apps.apple.com/app/id6837185055) on
    your iPhone. The App Store lists it as **Plain Todo Text**.
 1. Tap **Get**.
 1. Open the app and choose how to start, as described under
@@ -81,7 +81,7 @@ The app asks for no account.
 ### Install on Mac
 
 1. Open
-   [Plain Todo on the App Store](https://apps.apple.com/app/id6837185055) on
+   [PlainTodo on the App Store](https://apps.apple.com/app/id6837185055) on
    your Mac. The App Store lists it as **Plain Todo Text**. If you already have
    the iPhone app, the Mac app is the same App Store item.
 1. Click **Get**.
@@ -122,7 +122,7 @@ stored in the app.
 1. Open **Edit > Settings...**.
 1. Use **Browse...** beside **Todo file** to select an existing text file.
 1. Click **Save**.
-1. Restart Plain Todo when prompted.
+1. Restart PlainTodo when prompted.
 
 Create an empty UTF-8 `todo.txt` in your chosen folder first if you want to
 start a new list. The default location is `data/todo.txt` under the app's data
@@ -179,16 +179,20 @@ disconnecting in detail.
 1. The app checks the task file and opens it immediately.
 
 To change the paths later, edit them and tap **Save File Paths**. To go back,
-tap **Disconnect and use previous file**. This removes the saved connection,
-asks Dropbox to revoke its access, and restores your previous file without
-deleting anything in Dropbox.
-<!-- Verified from: platform/android/app/src/main/kotlin/com/plaintxtoffice/plaintodo/ui/sheets/DropboxConnectionDialog.kt; platform/android/app/src/main/kotlin/com/plaintxtoffice/plaintodo/api/dropbox/DropboxError.kt; platform/android/app/src/main/kotlin/com/plaintxtoffice/plaintodo/storage/TodoStorage.kt [connectDropbox, disconnectDropbox] -->
+tap **Disconnect and use previous file**. This removes the saved connection from
+the device first, then asks Dropbox to revoke its access, and restores your
+previous file without deleting anything in Dropbox. If PlainTodo cannot reach
+Dropbox to remove its access, it says so and offers **Open Dropbox**, which
+opens Dropbox's
+[Connected apps](https://www.dropbox.com/account/connected_apps) page, where you
+can remove PlainTodo yourself.
+<!-- Verified from: platform/android/app/src/main/kotlin/com/plaintxtoffice/plaintodo/ui/sheets/DropboxConnectionDialog.kt; platform/android/app/src/main/kotlin/com/plaintxtoffice/plaintodo/api/dropbox/DropboxError.kt; platform/android/app/src/main/kotlin/com/plaintxtoffice/plaintodo/storage/TodoStorage.kt [connectDropbox, disconnectDropbox, takeRevokeFailure, DROPBOX_CONNECTED_APPS_URL]; platform/android/app/src/main/res/values/strings.xml [revoke_notice_message, revoke_notice_action] -->
 
 The connection is encrypted with an Android Keystore key and kept in the app's
 private storage. It is not written into task files or exports. There is no
 offline queue or local copy of the Dropbox task file, so an internet
 connection is required while connected.
-<!-- Verified from: platform/android/app/src/main/kotlin/com/plaintxtoffice/plaintodo/storage/dropbox/DropboxCredentials.kt; platform/android/app/src/main/kotlin/com/plaintxtoffice/plaintodo/ui/sheets/PrivacyPolicyDialog.kt; platform/android/app/src/main/kotlin/com/plaintxtoffice/plaintodo/storage/dropbox/DropboxTaskStore.kt -->
+<!-- Verified from: platform/android/app/src/main/kotlin/com/plaintxtoffice/plaintodo/storage/dropbox/DropboxCredentials.kt; platform/android/app/src/main/kotlin/com/plaintxtoffice/plaintodo/storage/dropbox/DropboxTaskStore.kt -->
 
 #### Connect Windows to Dropbox (in development)
 
@@ -199,8 +203,8 @@ connection is required while connected.
 1. Enter the **Dropbox todo file** and **Dropbox archive file**.
    Use Dropbox paths, not a local synced-folder path or sharing URL.
 1. Click **Connect Dropbox…** and approve access in your browser. It returns
-   automatically and Plain Todo verifies and saves the connection.
-1. Restart Plain Todo. If a path needs correction, edit it and click **Save**
+   automatically and PlainTodo verifies and saves the connection.
+1. Restart PlainTodo. If a path needs correction, edit it and click **Save**
    before restarting; sign-in is retained while the dialog stays open.
 
 No API key or copied authorization code is needed. Connecting validates the
@@ -213,6 +217,14 @@ Dropbox credentials are stored in Windows Credential Manager. Settings contain
 a credential reference, not the refresh token. A portable copy moved to another
 computer needs to connect again.
 <!-- Verified from: docs/DROPBOX.md -->
+
+To go back, choose **Disconnect and use local file** in the same dialog. This
+removes the connection from the PC first, then asks Dropbox to revoke the app's
+access. If PlainTodo cannot reach Dropbox to do that, it says so and offers
+**Open Connected Apps Page**, which opens Dropbox's
+[Connected apps](https://www.dropbox.com/account/connected_apps) page, where you
+can remove PlainTodo yourself.
+<!-- Verified from: platform/windows/plain_todo/application/dropbox_connection.py [disconnect_dropbox, REVOKE_FAILED_MESSAGE, CONNECTED_APPS_URL]; platform/windows/plain_todo/api/dropbox/client.py [revoke_access]; platform/windows/plain_todo/ui/gui/views/settings/dropbox_dialog.py [_offer_connected_apps_page] -->
 
 #### Connect iPhone to Dropbox
 
@@ -235,12 +247,15 @@ file.
 
 Local-file and iCloud selection controls are disabled while directly connected.
 To return, choose **Disconnect and use previous file** in the connection screen.
-This removes the saved connection, asks Dropbox to revoke its authorization,
-and restores the previous file selection without deleting Dropbox files. The
-connection is removed even if revocation fails offline. Keychain credentials
-can survive app removal; disconnect before uninstalling to remove the saved
-connection.
-<!-- Verified from: platform/ios/plain_todo/Views/DropboxConnectionSheet.swift; platform/ios/plain_todo/Storage/TodoStorage.swift; platform/ios/plain_todo/PrivacyPolicyView.swift -->
+This removes the saved connection from the device first, then asks Dropbox to
+revoke its authorization, and restores the previous file selection without
+deleting Dropbox files. If PlainTodo cannot reach Dropbox to remove its access,
+the connection is still removed, and an alert titled **Dropbox Access Not
+Removed** says so and offers **Open Dropbox Connected Apps**, which opens
+Dropbox's [Connected apps](https://www.dropbox.com/account/connected_apps) page.
+Keychain credentials can survive app removal; disconnect before uninstalling to
+remove the saved connection.
+<!-- Verified from: platform/ios/plain_todo/Views/DropboxConnectionSheet.swift; platform/ios/plain_todo/Storage/TodoStorage.swift; platform/ios/plain_todo/Storage/Dropbox/DropboxRevokeNotice.swift -->
 
 #### Connect Mac to Dropbox
 
@@ -258,10 +273,13 @@ The connection is saved in this Mac's Keychain. There is no offline queue: a
 direct connection needs internet access, and if another device changed the
 file, a save stops and the list reloads so you can review it. While connected,
 the file commands for this Mac and iCloud Drive are unavailable. To go back,
-click **Disconnect and Use Previous File**. This removes the saved connection,
-asks Dropbox to revoke its access, and returns to your previous file without
-deleting anything in Dropbox.
-<!-- Verified from: platform/mac_os/plain_todo/Views/DropboxSettings.swift; platform/mac_os/plain_todo/Views/TaskCommands.swift; platform/mac_os/plain_todo/Views/SettingsView.swift [StorageSettings]; platform/mac_os/plain_todo/Dropbox/DropboxClient.swift; docs/DROPBOX.md -->
+click **Disconnect and Use Previous File**. This removes the saved connection
+from the Mac first, then asks Dropbox to revoke its access, and returns to your
+previous file without deleting anything in Dropbox. If PlainTodo cannot reach
+Dropbox to remove its access, the settings say so and show **Open Dropbox
+Connected Apps**, which opens Dropbox's
+[Connected apps](https://www.dropbox.com/account/connected_apps) page.
+<!-- Verified from: platform/mac_os/plain_todo/Views/DropboxSettings.swift; platform/mac_os/plain_todo/Storage/StorageController.swift [disconnectDropbox]; platform/mac_os/plain_todo/Views/TaskCommands.swift; platform/mac_os/plain_todo/Views/SettingsView.swift [StorageSettings]; platform/mac_os/plain_todo/Dropbox/DropboxClient.swift; docs/DROPBOX.md -->
 
 ### Select iCloud storage on iPhone
 
@@ -292,7 +310,7 @@ keeps the file you were using.
 
 ### Open the Android app
 
-Tap the **Plain Todo** icon. The **Tasks** screen loads your list, and the list
+Tap the **PlainTodo** icon. The **Tasks** screen loads your list, and the list
 reloads each time you return to the app. Every action saves as it occurs, so
 there is nothing to save before leaving. Leave the app with the system Home or
 Back gesture.
@@ -316,11 +334,11 @@ Task actions save as they occur; the edit sheet uses **Save** and **Cancel**.
 
 ### Open and quit the Mac app
 
-Open **Plain Todo** from the Applications folder or with Spotlight. The app
+Open **PlainTodo** from the Applications folder or with Spotlight. The app
 reopens the task file you used last. The list reloads when another app saves the
-file and each time you return to Plain Todo. Every action saves as it occurs;
+file and each time you return to PlainTodo. Every action saves as it occurs;
 the edit sheet uses **Save** and **Cancel**. Choose
-**Plain Todo > Quit Plain Todo** to quit.
+**PlainTodo > Quit PlainTodo** to quit.
 <!-- Verified from: platform/mac_os/plain_todo/PlainTodoApp.swift; platform/mac_os/plain_todo/ViewModels/TodoListModel.swift [start, fileChangedElsewhere]; platform/mac_os/plain_todo/Views/MainWindow.swift -->
 
 ## Getting Around
@@ -331,29 +349,32 @@ the edit sheet uses **Save** and **Cancel**. Choose
 | Add tasks | Type into the box at the bottom and tap the plus button. | **+ Add Task** or **Edit > Add Task...** opens a separate dialog. | Type into the bottom input and tap the plus button. |
 | Organization | **Sort** and **Group** buttons above the list. | **View > Sort By** and **View > Group By**. | **Sort** and **Group** menus above the list. |
 | File location | The line under the add box shows the file name and task counts; **Settings** shows the file name and its location. | The editor shows **File Path**; the window title identifies Dropbox mode. | The footer shows the file name and task counts; **Settings** shows the full path and location. |
-| Help | **Settings > User Guide** explains task syntax; **Privacy** opens the privacy policy; **Report a bug** or **Request a feature** drafts an email to the developer; **Open contact form** opens the website contact form. | **Help > Send Feedback...** drafts a bug report or feature request email, or opens the website contact form; **Help > About** identifies the app. | **Settings > User Guide** explains task syntax; **Privacy** opens the privacy policy; **Send Feedback** drafts a bug report or feature request email, or opens the website contact form. |
-<!-- Verified from: platform/android/app/src/main/kotlin/com/plaintxtoffice/plaintodo/ui/TodoAppScreen.kt; platform/android/app/src/main/kotlin/com/plaintxtoffice/plaintodo/ui/components/TaskRow.kt; platform/android/app/src/main/kotlin/com/plaintxtoffice/plaintodo/ui/sheets/SettingsDialog.kt; platform/windows/plain_todo/ui/gui/views/menu_bar/main_menu.py; platform/windows/plain_todo/ui/gui/feedback.py; platform/windows/plain_todo/ui/gui/views/menu_bar/view_menu.py; platform/windows/plain_todo/ui/gui/views/root_window/panes/task_editor.py; platform/ios/plain_todo/ContentView.swift; platform/ios/plain_todo/Views/TaskRowView.swift; platform/ios/plain_todo/Views/SettingsSheet.swift; platform/ios/plain_todo/Views/TodoTxtGuideSheet.swift -->
+| Help | **Settings > User Guide** explains task syntax. **Send Feedback** is under the add box and in **Settings**. **About**, the last row of **Settings**, shows the app icon, name, and version, and links to **Website**, **Privacy Policy**, **Terms of Service**, **User Manual**, and **Send Feedback**. | **Send Feedback** is beside **+ Add Task** and in **Help** and **Edit > Settings...**. **Help > Privacy Policy** opens the privacy policy page. **Help > About** and **About** in **Edit > Settings...** open the About window with the app icon, name, and version, and links to **Website**, **Privacy Policy**, **Terms of Service**, **User Manual**, and **Send Feedback**. | **Settings > User Guide** explains task syntax and links to this manual. **Send Feedback** is under the file line and in **Settings**. **About**, the last row of **Settings**, shows the app icon, name, and version, and links to **Website**, **Privacy Policy**, **Terms of Service**, **User Manual**, and **Send Feedback**. |
+<!-- Verified from: platform/android/app/src/main/kotlin/com/plaintxtoffice/plaintodo/ui/TodoAppScreen.kt; platform/android/app/src/main/kotlin/com/plaintxtoffice/plaintodo/ui/components/TaskRow.kt; platform/android/app/src/main/kotlin/com/plaintxtoffice/plaintodo/ui/sheets/SettingsDialog.kt; platform/windows/plain_todo/ui/gui/views/menu_bar/main_menu.py; platform/windows/plain_todo/ui/gui/feedback.py; platform/windows/plain_todo/ui/gui/views/menu_bar/view_menu.py; platform/windows/plain_todo/ui/gui/views/root_window/panes/task_editor.py; platform/windows/plain_todo/ui/gui/views/root_window/panes/task_view.py; platform/windows/plain_todo/ui/gui/views/settings/settings_dialog.py; platform/windows/plain_todo/ui/gui/views/about/dialog.py; platform/android/app/src/main/kotlin/com/plaintxtoffice/plaintodo/ui/sheets/About.kt; platform/android/app/src/main/kotlin/com/plaintxtoffice/plaintodo/ui/sheets/AppLinks.kt; platform/ios/plain_todo/ContentView.swift; platform/ios/plain_todo/Views/TaskRowView.swift; platform/ios/plain_todo/Views/SettingsSheet.swift; platform/ios/plain_todo/Views/TodoTxtGuideSheet.swift; platform/ios/plain_todo/About.swift -->
 
 On Android, open the gear button at the top right for **Settings**. Each row
 shows the task exactly as it is written in the file, with color as a reading
 aid: priorities and `key:value` tags in orange, projects in blue, contexts in
 purple, and creation dates in gray. A due date of today or earlier is red and
-bold with an exclamation mark, so it does not depend on color alone. Completed
-tasks are gray and struck through. TalkBack reads each task's priority, words,
+bold with an exclamation mark, so it does not depend on color alone.
+**Settings > Mark Overdue Tasks with a Symbol** turns the exclamation mark off;
+overdue dates then stay red and bold. Completed tasks are gray and struck
+through. TalkBack reads each task's priority, words,
 projects, contexts, and due date instead of its todo.txt symbols, and offers
 **Complete** or **Uncomplete**, **Edit**, and **Delete** as actions on the
 task. When saving or loading takes more than a moment, a progress message
 appears over the list.
-<!-- Verified from: platform/android/app/src/main/kotlin/com/plaintxtoffice/plaintodo/ui/TodoAppScreen.kt [BUSY_INDICATOR_DELAY_MILLIS]; platform/android/app/src/main/kotlin/com/plaintxtoffice/plaintodo/ui/components/TaskRow.kt [buildColoredTaskAnnotatedString]; platform/android/app/src/main/kotlin/com/plaintxtoffice/plaintodo/ui/components/TaskAccessibility.kt -->
+<!-- Verified from: platform/android/app/src/main/kotlin/com/plaintxtoffice/plaintodo/ui/TodoAppScreen.kt [BUSY_INDICATOR_DELAY_MILLIS]; platform/android/app/src/main/kotlin/com/plaintxtoffice/plaintodo/ui/components/TaskRow.kt [buildColoredTaskAnnotatedString]; platform/android/app/src/main/kotlin/com/plaintxtoffice/plaintodo/ui/components/TaskAccessibility.kt; platform/android/app/src/main/kotlin/com/plaintxtoffice/plaintodo/ui/sheets/SettingsDialog.kt; platform/android/app/src/main/res/values/strings.xml [settings_overdue_symbol] -->
 
 On iPhone, each row also shows the task as written in the file, with a checkbox
 before it. Priorities and `key:value` tags are orange, projects blue, contexts
 purple, and creation dates gray. A due date of today or earlier is red and bold
-with an exclamation mark, so it does not depend on color alone. Completed tasks
-are gray. VoiceOver reads each task's priority, words, projects, contexts, and
-due date instead of its todo.txt symbols. When saving or loading takes more than
-a moment, a progress message appears over the list.
-<!-- Verified from: platform/ios/plain_todo/Views/TaskRowView.swift; platform/ios/plain_todo/ContentView.swift -->
+with an exclamation mark, so it does not depend on color alone.
+**Settings > Mark Overdue Tasks with a Symbol** turns the exclamation mark off.
+Completed tasks are gray. VoiceOver reads each task's priority, words, projects,
+contexts, and due date instead of its todo.txt symbols. When saving or loading
+takes more than a moment, a progress message appears over the list.
+<!-- Verified from: platform/ios/plain_todo/Views/TaskRowView.swift; platform/ios/plain_todo/Views/SettingsSheet.swift; platform/ios/plain_todo/ContentView.swift -->
 
 The Mac app has one main window:
 
@@ -363,10 +384,10 @@ The Mac app has one main window:
 | Task list | Click a row to select it; use its checkbox to complete or reopen the task. Double-click a row to edit it. Control-click for **Complete** or **Reopen**, **Edit Task…**, **Copy**, and **Delete…**. |
 | Add field | Type a task line in the field under the list and press Return. |
 | Status line | Shows the file name and how many tasks are listed out of the total. |
-| Toolbar | **New Task**, **View Options** for sorting and grouping, **Archive Completed**, **Task Details**, and the **Search Tasks** field, which matches any part of a task line. |
+| Toolbar | **New Task**, **View Options** for sorting and grouping, **Archive Completed**, **Send Feedback**, **Task Details**, and the **Search Tasks** field, which matches any part of a task line. |
 | Title | The window title is the file name; the subtitle reads **On This Mac**, **iCloud Drive**, or **Dropbox**. |
-| Help | **Help > todo.txt Format Guide** explains task syntax and lists the shortcuts; **Help > Send Feedback…** drafts a bug report or feature request email, or opens the website contact form; **Help > Privacy Policy** opens the privacy policy. |
-<!-- Verified from: platform/mac_os/plain_todo/Views/MainWindow.swift; platform/mac_os/plain_todo/Views/SidebarView.swift; platform/mac_os/plain_todo/Views/TaskListView.swift; platform/mac_os/plain_todo/Views/TaskCommands.swift; platform/mac_os/plain_todo/Views/HelpViews.swift; platform/mac_os/plain_todo/Storage/StorageController.swift [locationLabel]; platform/mac_os/plain_todo/Domain/TaskArrangement.swift [visibleTasks] -->
+| Help | **Help > todo.txt Format Guide** explains task syntax and lists the shortcuts. **Help > Send Feedback…** opens the feedback window. **Help > Privacy Policy** opens the privacy policy page in your browser. **PlainTodo > About PlainTodo**, and **About** in **Settings**, open the About window with the app icon, name, and version, and links to **Website**, **Privacy Policy**, **Terms of Service**, **User Manual**, and **Send Feedback**. |
+<!-- Verified from: platform/mac_os/plain_todo/Views/MainWindow.swift; platform/mac_os/plain_todo/Views/SidebarView.swift; platform/mac_os/plain_todo/Views/TaskListView.swift; platform/mac_os/plain_todo/Views/TaskCommands.swift; platform/mac_os/plain_todo/Views/HelpViews.swift; platform/mac_os/plain_todo/Views/AboutView.swift; platform/mac_os/plain_todo/Views/SettingsView.swift; platform/mac_os/plain_todo/PlainTodoApp.swift; platform/mac_os/plain_todo/Storage/StorageController.swift [locationLabel]; platform/mac_os/plain_todo/Domain/TaskArrangement.swift [visibleTasks] -->
 
 On Mac, each row shows the task as written in the file. Priorities and
 `key:value` tags are orange, projects blue, contexts purple, and creation dates
@@ -710,7 +731,7 @@ action archives all tasks that are completed at that moment.
 The list reloads each time you return to the app. To reload at any other time,
 open **Settings** and tap **Reload Tasks**.
 
-If another app or device changed the file while you were editing, Plain Todo
+If another app or device changed the file while you were editing, PlainTodo
 does not save your change. It reloads the list and tells you so. Review the
 current task before making the edit again. The same applies to a direct
 Dropbox connection when Dropbox reports a newer version or does not confirm a
@@ -728,7 +749,7 @@ revision before writes; it does not continuously poll for changes.
 #### Reload on iPhone
 
 When using Files or app storage, return to the app to reload the file. When
-an edit conflicts with another app's change, Plain Todo reports the failed save
+an edit conflicts with another app's change, PlainTodo reports the failed save
 and reloads the list. Review the current task before trying the edit again.
 <!-- Verified from: platform/ios/plain_todo/ContentView.swift; platform/ios/plain_todo/ViewModels/TodoListViewModel.swift [save] -->
 
@@ -741,11 +762,11 @@ also requests a reload when no storage operation is running.
 #### Reload on Mac
 
 The list reloads by itself when another app saves the file and each time you
-return to Plain Todo. To reload at any other time, choose **File > Reload
+return to PlainTodo. To reload at any other time, choose **File > Reload
 Tasks** or press **Command-R**. A direct Dropbox connection is checked only
 when you return to the app, reload, or save.
 
-If another app changed the same task while you were editing it, Plain Todo
+If another app changed the same task while you were editing it, PlainTodo
 does not save your change. It reloads the list and tells you so. Review the
 current task before making the edit again.
 <!-- Verified from: platform/mac_os/plain_todo/ViewModels/TodoListModel.swift [reload, fileChangedElsewhere, commit]; platform/mac_os/plain_todo/Views/MainWindow.swift; platform/mac_os/plain_todo/Views/TaskCommands.swift; platform/mac_os/plain_todo/Storage/TaskStore.swift [TaskStoreError] -->
@@ -796,7 +817,15 @@ the **Tasks** screen and are not kept.
 | **Archive Completed to done.txt** | On | Shows the archive controls below it. |
 | **Auto Archive on Complete** | Off | Archives all completed tasks each time you complete a task. |
 | **Dropbox Connection…** | Disconnected | Browser sign-in and two different Dropbox paths. Takes effect as soon as the task file has been checked. |
-<!-- Verified from: platform/android/app/src/main/kotlin/com/plaintxtoffice/plaintodo/ui/sheets/SettingsDialog.kt; platform/android/app/src/main/kotlin/com/plaintxtoffice/plaintodo/data/TodoPreferences.kt [TodoSettingsState]; platform/android/app/src/main/kotlin/com/plaintxtoffice/plaintodo/viewmodel/TodoListViewModel.kt [applyDefaultPriorityIfNeeded, applyCreationDateIfNeeded] -->
+| **Mark Overdue Tasks with a Symbol** (under **Accessibility**) | On | Shows an exclamation mark before a due date of today or earlier. When off, overdue dates are still red and bold. |
+| **Send Feedback** | Not applicable | Opens the feedback screen described under [Send feedback on Android](#send-feedback-on-android). |
+| **About** | Not applicable | The last row. Opens the About screen with the app icon, name, version and build, and links to **Website**, **Privacy Policy**, **Terms of Service**, **User Manual**, and **Send Feedback**. |
+<!-- Verified from: platform/android/app/src/main/kotlin/com/plaintxtoffice/plaintodo/ui/sheets/About.kt; platform/android/app/src/main/res/values/strings.xml; platform/android/app/src/main/kotlin/com/plaintxtoffice/plaintodo/ui/sheets/SettingsDialog.kt; platform/android/app/src/main/kotlin/com/plaintxtoffice/plaintodo/data/TodoPreferences.kt [TodoSettingsState]; platform/android/app/src/main/kotlin/com/plaintxtoffice/plaintodo/viewmodel/TodoListViewModel.kt [applyDefaultPriorityIfNeeded, applyCreationDateIfNeeded] -->
+
+The **Privacy Policy** link in **About** opens the app's privacy policy page on
+plaintxtoffice.com in your browser; the app no longer shows the policy text
+itself.
+<!-- Verified from: platform/android/app/src/main/kotlin/com/plaintxtoffice/plaintodo/ui/sheets/AppLinks.kt [AppLinks.PRIVACY_POLICY]; platform/android/app/src/main/kotlin/com/plaintxtoffice/plaintodo/ui/sheets/About.kt -->
 
 The **File** section of **Settings** shows the working file's name, or its
 Dropbox path, and its **Location**: **App Storage**, **External File**, or
@@ -808,7 +837,9 @@ buttons are described under [Importing and Exporting](#importing-and-exporting).
 
 Open **Edit > Settings...**, make changes, then choose **Save**.
 **Cancel** abandons changes. Preferences are persisted in `settings.json`
-under the app's data root.
+under the app's data root. The dialog also has **Send Feedback**, which opens
+the feedback dialog, and **About**, the last entry, which opens the About
+window.
 <!-- Verified from: platform/windows/plain_todo/ui/gui/views/settings/settings_dialog.py; platform/windows/plain_todo/config/settings.py -->
 
 | Setting | Default | Values and effect |
@@ -867,17 +898,20 @@ launches; sort and group choices are separate session controls.
 | **Sync with iCloud Drive** | Off | Selects the app's iCloud file; disabling returns to local app storage. |
 | **Dropbox Connection…** | Disconnected | Browser sign-in and two distinct Dropbox paths; authorization is saved in Keychain. Takes effect immediately after validation and persists between launches. |
 | **Notifications** | Not enabled | **Enable App Badge** asks for permission to show a badge on the app icon only. The status then reads **Badge enabled** or **Turned off in Settings**, and **Open Notification Settings** opens the system controls. |
-| **Send Feedback** | Not applicable | Opens the feedback screen described under [Send feedback on iPhone](#send-feedback-on-iphone). |
-<!-- Verified from: platform/ios/plain_todo/Views/SettingsSheet.swift; platform/ios/plain_todo/ContentView.swift; platform/ios/plain_todo/Views/DropboxConnectionSheet.swift; platform/ios/plain_todo/Storage/Dropbox/DropboxCredentials.swift -->
+| **Send Feedback** | Not applicable | Above **About**. Opens the feedback screen described under [Send feedback on iPhone](#send-feedback-on-iphone). |
+| **About** | Not applicable | The last row. Opens the About screen with the app icon, name, version and build, and links to **Website**, **Privacy Policy**, **Terms of Service**, **User Manual**, and **Send Feedback**. |
+<!-- Verified from: platform/ios/plain_todo/About.swift; platform/ios/plain_todo/Views/SettingsSheet.swift; platform/ios/plain_todo/ContentView.swift; platform/ios/plain_todo/Views/DropboxConnectionSheet.swift; platform/ios/plain_todo/Storage/Dropbox/DropboxCredentials.swift -->
 
 The app icon badge shows the number of incomplete tasks due today or earlier.
 It updates when you open the app, not in the background. The app asks only for
-badge permission and shows no notification alerts or reminders.
-<!-- Verified from: platform/ios/plain_todo/ViewModels/TodoListViewModel+Presentation.swift [updateBadgeCount]; platform/ios/plain_todo/Views/SettingsSheet.swift -->
+badge permission and shows no notification alerts or reminders. The Android app
+has no app-icon badge, because Android launchers show badges only through
+notifications, which PlainTodo does not use.
+<!-- Verified from: platform/ios/plain_todo/ViewModels/TodoListViewModel+Presentation.swift [updateBadgeCount]; platform/ios/plain_todo/Views/SettingsSheet.swift; platform/android/app/src/main/kotlin/com/plaintxtoffice/plaintodo/data/TodoPreferences.kt -->
 
 ### Adjust Mac preferences
 
-Choose **Plain Todo > Settings…** or press **Command-Comma**. Each change takes
+Choose **PlainTodo > Settings…** or press **Command-Comma**. Each change takes
 effect immediately and is kept between launches. Sort and group choices are
 in the **View** menu and are also kept.
 <!-- Verified from: platform/mac_os/plain_todo/PlainTodoApp.swift; platform/mac_os/plain_todo/Views/SettingsView.swift; platform/mac_os/plain_todo/ViewModels/TodoListModel.swift -->
@@ -890,7 +924,9 @@ in the **View** menu and are also kept.
 | **General > Archive automatically when a task is completed** | Off | Archives all completed tasks each time you complete a task. |
 | **General > Show the number of tasks due today or earlier on the Dock icon** | On | Shows a count on the Dock icon. It needs no permission. |
 | **Dropbox** | Disconnected | Browser sign-in and two different Dropbox paths. Takes effect as soon as the task file has been checked. |
-<!-- Verified from: platform/mac_os/plain_todo/Views/SettingsView.swift [GeneralSettings]; platform/mac_os/plain_todo/Views/DropboxSettings.swift; platform/mac_os/plain_todo/Views/MainWindow.swift [DockBadge]; platform/mac_os/plain_todo/Domain/TaskEditing.swift [applyingDefaults] -->
+| **Send Feedback** | Not applicable | A button in **Settings**, above **About**. Opens the feedback window described under [Send feedback on Mac](#send-feedback-on-mac). |
+| **About** | Not applicable | The last button in **Settings**. Opens the About window. |
+<!-- Verified from: platform/mac_os/plain_todo/Views/AboutView.swift; platform/mac_os/plain_todo/Views/SettingsView.swift [GeneralSettings]; platform/mac_os/plain_todo/Views/DropboxSettings.swift; platform/mac_os/plain_todo/Views/MainWindow.swift [DockBadge]; platform/mac_os/plain_todo/Domain/TaskEditing.swift [applyingDefaults] -->
 
 **Settings > Storage** shows the **Location** (**On This Mac**, **iCloud
 Drive**, or **Dropbox**), the **Task file**, and the **Archive**. Its buttons
@@ -917,7 +953,7 @@ file. On Android and iPhone, **Create New TODO.txt File** returns to the app's
 own file; the list already stored there is kept, and on Android the file you
 imported earlier is not deleted. Both buttons are unavailable on Android while
 a direct Dropbox connection is active.
-<!-- Verified from: platform/android/app/src/main/kotlin/com/plaintxtoffice/plaintodo/ui/sheets/SettingsDialog.kt; platform/android/app/src/main/kotlin/com/plaintxtoffice/plaintodo/viewmodel/TodoListViewModel.kt [setExternalUri, clearExternalUri]; platform/android/app/src/main/kotlin/com/plaintxtoffice/plaintodo/ui/sheets/PrivacyPolicyDialog.kt; platform/ios/plain_todo/Views/SettingsSheet.swift; platform/ios/plain_todo/Storage/TodoFileStore.swift [setExternalURL, ensureFileExists] -->
+<!-- Verified from: platform/android/app/src/main/kotlin/com/plaintxtoffice/plaintodo/ui/sheets/SettingsDialog.kt; platform/android/app/src/main/kotlin/com/plaintxtoffice/plaintodo/viewmodel/TodoListViewModel.kt [setExternalUri, clearExternalUri]; platform/ios/plain_todo/Views/SettingsSheet.swift; platform/ios/plain_todo/Storage/TodoFileStore.swift [setExternalURL, ensureFileExists] -->
 
 On Mac, opening another file leaves your current list in its own file, and the
 app asks again about linking a `done.txt`. Both commands are unavailable while
@@ -993,7 +1029,7 @@ Uninstalling the app removes the files in **App Storage** from the device,
 along with its settings and any saved Dropbox connection. Files you imported
 and files in Dropbox are not removed. Use **Export TODO.txt Copy** first if
 your list is in **App Storage** and you want to keep it.
-<!-- Verified from: platform/android/app/src/main/kotlin/com/plaintxtoffice/plaintodo/ui/sheets/PrivacyPolicyDialog.kt -->
+<!-- Verified from: platform/android/app/src/main/AndroidManifest.xml; platform/android/app/src/main/kotlin/com/plaintxtoffice/plaintodo/storage/TodoFileStore.kt -->
 
 The app allows Android's backup and device-to-device transfer to copy the
 **App Storage** files and the app's settings. Android, not the app, decides
@@ -1116,6 +1152,13 @@ offline write queue or local copy of the tasks. Other editors and devices may
 still generate Dropbox conflicted copies.
 <!-- Verified from: docs/DROPBOX.md; platform/android/app/src/main/kotlin/com/plaintxtoffice/plaintodo/storage/TodoFileStore.kt; platform/android/app/src/main/kotlin/com/plaintxtoffice/plaintodo/storage/dropbox/DropboxTaskStore.kt -->
 
+On Windows (in development), archiving to a local `done.txt` re-reads the file
+just before saving. If another program, such as Dropbox sync or a text editor,
+changed it in the meantime, the new lines are added to its current text, so
+that change is kept. If the file keeps changing, the app stops with a message
+and you can try again.
+<!-- Verified from: platform/windows/plain_todo/adapters/storage/done_text.py [_APPEND_ATTEMPTS, append] -->
+
 If a remote save detects a changed revision, reload and review the latest
 tasks before editing again. A network failure can leave the result uncertain:
 the server may have accepted the write even if confirmation was lost. Reload
@@ -1156,8 +1199,9 @@ title. Renaming a task outside the app can leave an old note without its task.
 | Android asks for two different Dropbox file paths starting with `/` | Enter separate task and archive paths, each beginning with `/`. |
 | Android cannot contact Dropbox | Check the internet connection and try again. A direct connection does not work offline. |
 | Android cannot read or save the Dropbox connection | Unlock the device and try again. |
-| Android says no email app is available for feedback | Tap **Open contact form** in **Settings**, or write to `feedback@plaintxtoffice.com` from any email account. |
-| Android says no browser is available for the contact form | Tap **Report a bug** or **Request a feature** to use email, or write to `feedback@plaintxtoffice.com` from any email account. |
+| Android says no email app is available for feedback | Tap **Use the Web Form** on the feedback screen, or write to `feedback@plaintxtoffice.com` from any email account. |
+| Android says no browser is available for the web form | Tap **Report a Bug** or **Request a Feature** to use email, or write to `feedback@plaintxtoffice.com` from any email account. |
+| Android, iPhone, Mac, or Windows says it could not reach Dropbox to remove its access when you disconnected | The connection is already removed from the device. Open Dropbox's [Connected apps](https://www.dropbox.com/account/connected_apps) page, using the button in the message, and remove PlainTodo there. |
 | A Dropbox file changed since loading | Reload, review the current list, and repeat only the edits still needed. |
 | A Dropbox write has an uncertain result | Reload before retrying; check whether the intended change is already present. |
 | Archiving reports a partial or uncertain result | Review both task and archive files before restarting and retrying to avoid duplicate archive entries. |
@@ -1173,12 +1217,13 @@ title. Renaming a task outside the app can leave an old note without its task.
 | Mac says iCloud Drive is not available | Sign in to iCloud and turn on iCloud Drive in System Settings, then choose **File > Use iCloud Drive** again. |
 | Mac archive is not beside the task file | Choose **File > Link done.txt…** and pick or create `done.txt` in that folder. |
 | Mac says the Dropbox file was not found | Check both paths in **Settings > Dropbox**. The task file must already exist in Dropbox. |
-| Mac says no email app is set up for feedback | Click **Open Contact Form**, or write to `feedback@plaintxtoffice.com` from any email account. |
-<!-- Verified from: platform/android/app/src/main/kotlin/com/plaintxtoffice/plaintodo/storage/TodoFileStore.kt [StoreException]; platform/android/app/src/main/kotlin/com/plaintxtoffice/plaintodo/api/dropbox/DropboxError.kt; platform/android/app/src/main/res/values/strings.xml; platform/windows/plain_todo/ui/gui/app.py; platform/windows/plain_todo/ui/gui/views/root_window/window.py; platform/windows/plain_todo/config/settings.py; docs/DROPBOX.md; platform/ios/plain_todo/Storage/TodoFileStore.swift; platform/mac_os/plain_todo/Storage/TaskStore.swift [TaskStoreError]; platform/mac_os/plain_todo/Dropbox/DropboxModels.swift [DropboxError]; platform/mac_os/plain_todo/Views/FeedbackView.swift -->
+| Mac says no email app is set up for feedback | Click **Use the Web Form**, or write to `feedback@plaintxtoffice.com` from any email account. |
+| Windows (in development) says no email app is set up for feedback | Click **Use the Web Form**, or write to `feedback@plaintxtoffice.com` from any email account. |
+<!-- Verified from: platform/android/app/src/main/kotlin/com/plaintxtoffice/plaintodo/storage/TodoFileStore.kt [StoreException]; platform/android/app/src/main/kotlin/com/plaintxtoffice/plaintodo/api/dropbox/DropboxError.kt; platform/android/app/src/main/res/values/strings.xml; platform/windows/plain_todo/ui/gui/app.py; platform/windows/plain_todo/ui/gui/views/root_window/window.py; platform/windows/plain_todo/config/settings.py; docs/DROPBOX.md; platform/ios/plain_todo/Storage/TodoFileStore.swift; platform/mac_os/plain_todo/Storage/TaskStore.swift [TaskStoreError]; platform/mac_os/plain_todo/Dropbox/DropboxModels.swift [DropboxError]; platform/mac_os/plain_todo/Views/FeedbackView.swift; platform/windows/plain_todo/ui/gui/feedback.py; platform/ios/plain_todo/Storage/Dropbox/DropboxRevokeNotice.swift; platform/windows/plain_todo/application/dropbox_connection.py -->
 
 ## FAQ
 
-### Which Plain Todo apps can I download today?
+### Which PlainTodo apps can I download today?
 
 The Android app, from Google Play, and the iPhone and Mac apps, from the App
 Store, where they are listed as **Plain Todo Text**. The Windows app is still
@@ -1195,9 +1240,9 @@ Dropbox and iCloud are optional file-location choices.
 
 ### Do I need an account?
 
-No. Plain Todo has no account of its own. A Dropbox account is needed only if
+No. PlainTodo has no account of its own. A Dropbox account is needed only if
 you choose a direct Dropbox connection.
-<!-- Verified from: platform/android/app/src/main/kotlin/com/plaintxtoffice/plaintodo/ui/sheets/PrivacyPolicyDialog.kt; docs/DROPBOX.md -->
+<!-- Verified from: docs/DROPBOX.md -->
 
 ### Will I lose my tasks if I uninstall the Android app?
 
@@ -1205,7 +1250,7 @@ Tasks kept in **App Storage** are removed from the device with the app. Export
 a copy first. An Android backup, if one was made, may also hold them and
 restore them when you reinstall, but do not rely on it. A file you imported
 and files in Dropbox are not removed.
-<!-- Verified from: platform/android/app/src/main/kotlin/com/plaintxtoffice/plaintodo/ui/sheets/PrivacyPolicyDialog.kt; platform/android/app/src/main/AndroidManifest.xml [allowBackup]; platform/android/app/src/main/res/xml/backup_rules.xml; platform/android/app/src/main/res/xml/data_extraction_rules.xml -->
+<!-- Verified from: platform/android/app/src/main/AndroidManifest.xml [allowBackup]; platform/android/app/src/main/res/xml/backup_rules.xml; platform/android/app/src/main/res/xml/data_extraction_rules.xml -->
 
 ### Does opening a Dropbox connection upload my local tasks?
 
@@ -1239,7 +1284,7 @@ file if needed. Export your current list first if you need a separate copy.
 ### Do iPhone and Mac share one list?
 
 Yes, if both use iCloud Drive or the same Dropbox paths. With iCloud Drive
-selected on each, both apps open the same `todo.txt` in the app's Plain Todo
+selected on each, both apps open the same `todo.txt` in the app's PlainTodo
 folder, and Apple keeps it in step between your devices.
 <!-- Verified from: platform/mac_os/plain_todo/Storage/StorageController.swift [ICloudContainer]; platform/ios/plain_todo/Storage/TodoFileStore.swift [configureICloudTodoFile] -->
 
@@ -1254,82 +1299,87 @@ settings are retained.
 
 Send bug reports and feature requests to
 [feedback@plaintxtoffice.com](mailto:feedback@plaintxtoffice.com) or through the
-[contact page](https://plaintxtoffice.com/contact/). The Android, iPhone, and
-Mac apps, and the Windows app (in development), also have a feedback screen
-that drafts the email for you.
+[feedback web form](https://plaintxtoffice.com/feedback/). The Android, iPhone,
+and Mac apps, and the Windows app (in development), also have a feedback screen
+with three actions: **Report a Bug** and **Request a Feature** draft the email
+for you, and **Use the Web Form** opens the feedback web form in your browser
+for people without an email app.
 
 | Platform | How to open feedback |
 | --- | --- |
-| Android | Open **Settings** and scroll to **Feedback**. |
-| Windows (in development) | Choose **Help > Send Feedback...**. |
-| iPhone | Open **Settings** and tap **Send Feedback** in the **Feedback** section. |
-| Mac | Choose **Help > Send Feedback…**. |
-<!-- Verified from: platform/android/app/src/main/kotlin/com/plaintxtoffice/plaintodo/ui/sheets/Feedback.kt; platform/android/app/src/main/kotlin/com/plaintxtoffice/plaintodo/ui/sheets/SettingsDialog.kt; platform/windows/plain_todo/ui/gui/feedback.py [add_feedback_action]; platform/windows/plain_todo/ui/gui/views/menu_bar/main_menu.py [_build_help_menu]; platform/ios/plain_todo/Feedback.swift; platform/ios/plain_todo/Views/SettingsSheet.swift [SettingsSheet]; platform/mac_os/plain_todo/Views/FeedbackView.swift; platform/mac_os/plain_todo/Views/TaskCommands.swift -->
+| Android | Tap **Send Feedback** under the add box on the home screen, in **Settings** above **About**, or on the **About** screen. |
+| Windows (in development) | Click **Send Feedback** beside **+ Add Task**, choose **Help > Send Feedback...**, or use **Send Feedback** in **Edit > Settings...** or the About window. |
+| iPhone | Tap **Send Feedback** under the file line on the home screen, in **Settings** above **About**, or on the **About** screen. |
+| Mac | Click **Send Feedback** in the toolbar, choose **Help > Send Feedback…**, or use **Send Feedback** in **Settings** or the About window. |
+<!-- Verified from: platform/android/app/src/main/kotlin/com/plaintxtoffice/plaintodo/ui/sheets/Feedback.kt; platform/android/app/src/main/kotlin/com/plaintxtoffice/plaintodo/ui/sheets/About.kt; platform/android/app/src/main/kotlin/com/plaintxtoffice/plaintodo/ui/sheets/SettingsDialog.kt; platform/android/app/src/main/kotlin/com/plaintxtoffice/plaintodo/ui/TodoAppScreen.kt; platform/windows/plain_todo/ui/gui/feedback.py; platform/windows/plain_todo/ui/gui/views/menu_bar/main_menu.py [_build_help_menu]; platform/windows/plain_todo/ui/gui/views/root_window/panes/task_view.py; platform/windows/plain_todo/ui/gui/views/settings/settings_dialog.py; platform/windows/plain_todo/ui/gui/views/about/dialog.py; platform/ios/plain_todo/Feedback.swift; platform/ios/plain_todo/About.swift; platform/ios/plain_todo/ContentView.swift; platform/ios/plain_todo/Views/SettingsSheet.swift; platform/mac_os/plain_todo/Views/FeedbackView.swift; platform/mac_os/plain_todo/Views/MainWindow.swift; platform/mac_os/plain_todo/Views/AboutView.swift; platform/mac_os/plain_todo/Views/SettingsView.swift; platform/mac_os/plain_todo/Views/TaskCommands.swift -->
 
 ### Send feedback on Android
 
-1. On Android, open **Settings** and scroll to **Feedback**.
-1. Tap **Report a bug** or **Request a feature**. Your email app opens a draft
+1. Tap **Send Feedback** on the home screen, in **Settings**, or on the
+   **About** screen.
+1. Tap **Report a Bug** or **Request a Feature**. Your email app opens a draft
    addressed to `feedback@plaintxtoffice.com` that already contains the app
    version, the Android version, and the device model. Your tasks are not
    included. Versions 1.0.2 and 1.0.3 have a single **Send feedback** button
    and address the draft to `support@plaintxtoffice.com`.
 1. Describe what happened or what you would like, review the draft, and send
    it. Nothing is sent until you send the email.
-1. To use the website instead, tap **Open contact form**. Your browser opens
-   the contact form at
-   [plaintxtoffice.com/contact](https://plaintxtoffice.com/contact/).
+1. To use the website instead, tap **Use the Web Form**. Your browser opens the
+   feedback form at
+   [plaintxtoffice.com/feedback](https://plaintxtoffice.com/feedback/). The
+   screen also has a **Privacy Policy** button.
 
-If no email app is installed, write to that address directly or use the
-contact form. If no browser is installed, the app says so; use the email draft
-or write to that address. On any platform you can also open the contact form
-in a browser yourself.
-<!-- Verified from: platform/android/app/src/main/kotlin/com/plaintxtoffice/plaintodo/ui/sheets/Feedback.kt; platform/android/app/src/main/res/values/strings.xml; platform/android/app/src/main/kotlin/com/plaintxtoffice/plaintodo/ui/sheets/PrivacyPolicyDialog.kt -->
+If no email app is installed, the app says so; use the web form or write to
+that address directly. If no browser is installed, the app says so; use the
+email draft or write to that address.
+<!-- Verified from: platform/android/app/src/main/kotlin/com/plaintxtoffice/plaintodo/ui/sheets/Feedback.kt; platform/android/app/src/main/res/values/strings.xml; platform/android/app/src/main/kotlin/com/plaintxtoffice/plaintodo/ui/sheets/AppLinks.kt -->
 
 ### Send feedback on Windows (in development)
 
-1. Choose **Help > Send Feedback...**.
+1. Click **Send Feedback** beside **+ Add Task**, or choose
+   **Help > Send Feedback...**.
 1. Click **Report a Bug** or **Request a Feature**. Your email app opens a
    draft addressed to `feedback@plaintxtoffice.com` that already contains the
    app version and the Windows version. Your tasks are not included.
 1. Describe what happened or what you would like, review the draft, and send
    it. Nothing is sent until you send the email.
-1. To use the website instead, click **Open Contact Form**.
+1. To use the website instead, click **Use the Web Form**.
 
-If no email app is set up, the dialog says so; use **Open Contact Form** or
+If no email app is set up, the dialog says so; use **Use the Web Form** or
 write to `feedback@plaintxtoffice.com` from any email account.
-<!-- Verified from: platform/windows/plain_todo/ui/gui/feedback.py -->
+<!-- Verified from: platform/windows/plain_todo/ui/gui/feedback.py; platform/windows/plain_todo/ui/gui/views/root_window/panes/task_view.py -->
 
 ### Send feedback on iPhone
 
-1. Open **Settings** and tap **Send Feedback** in the **Feedback** section.
-1. Tap **Report a bug** or **Request a feature**. Your email app opens a draft
+1. Tap **Send Feedback** under the file line on the home screen, in
+   **Settings**, or on the **About** screen.
+1. Tap **Report a Bug** or **Request a Feature**. Your email app opens a draft
    addressed to `feedback@plaintxtoffice.com` that already contains the app
    version, the iOS version, and the device model. Version 1.3.0 addresses it to
    `support@plaintxtoffice.com`. Your tasks are not included.
 1. Describe what happened or what you would like, review the draft, and send
    it. Nothing is sent until you send the email.
-1. To use the website instead, tap **Open contact form**.
+1. To use the website instead, tap **Use the Web Form**.
 1. Tap **Done** to close the screen.
 
-If no email app is set up, the screen says so; use **Open contact form** or
+If no email app is set up, the screen says so; use **Use the Web Form** or
 write to `feedback@plaintxtoffice.com` from any email account.
-<!-- Verified from: platform/ios/plain_todo/Feedback.swift; platform/ios/plain_todo/Views/SettingsSheet.swift [SettingsSheet] -->
+<!-- Verified from: platform/ios/plain_todo/Feedback.swift; platform/ios/plain_todo/ContentView.swift; platform/ios/plain_todo/Views/SettingsSheet.swift [SettingsSheet]; platform/ios/plain_todo/About.swift -->
 
 ### Send feedback on Mac
 
-1. Choose **Help > Send Feedback…**.
+1. Click **Send Feedback** in the toolbar, or choose **Help > Send Feedback…**.
 1. Click **Report a Bug** or **Request a Feature**. Your email app opens a
    draft addressed to `feedback@plaintxtoffice.com` that already contains the
    app version and build number, the macOS version, and the Mac model. Your
    tasks are not included.
 1. Describe what happened or what you would like, review the draft, and send
    it. Nothing is sent until you send the email.
-1. To use the website instead, click **Open Contact Form**.
+1. To use the website instead, click **Use the Web Form**.
 
-If no email app is set up, the window says so; use **Open Contact Form** or
+If no email app is set up, the window says so; use **Use the Web Form** or
 write to `feedback@plaintxtoffice.com` from any email account.
-<!-- Verified from: platform/mac_os/plain_todo/Views/FeedbackView.swift -->
+<!-- Verified from: platform/mac_os/plain_todo/Views/FeedbackView.swift; platform/mac_os/plain_todo/Views/MainWindow.swift -->
 
 ## Glossary
 
