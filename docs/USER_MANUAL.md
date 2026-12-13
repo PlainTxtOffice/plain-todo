@@ -1,6 +1,6 @@
 ---
-last_updated: 2026-12-11
-version: 6.2.0
+last_updated: 2026-12-13
+version: 6.2.1
 product_versions:
   windows: "1.1.0"
   ios: "1.4.0"
@@ -22,10 +22,10 @@ interface.
 
 | Platform | Status |
 | --- | --- |
-| Android | Released on Google Play. |
+| Android | Released on Google Play, version 1.4.0. |
 | Windows (in development) | In development. No public download yet. |
-| iPhone | Released on the App Store as **Plain Todo Text**, version 1.3.1. |
-| Mac | Released on the App Store as **Plain Todo Text**, version 1.0.0. |
+| iPhone | Released on the App Store as **PlainTodoText**, version 1.4.0. |
+| Mac | Released on the App Store as **PlainTodoText**, version 1.0.0. |
 <!-- Verified from: platform/android/app/build.gradle.kts; https://play.google.com/store/apps/details?id=com.plaintxtoffice.plaintodo; https://apps.apple.com/app/id6837185055; platform/mac_os/plain_todo.xcodeproj/project.xcproj -->
 
 The Windows instructions in this manual describe that app as it is being
@@ -70,7 +70,7 @@ internet access, which is used only for an optional Dropbox connection.
 
 1. Open
    [PlainTodo on the App Store](https://apps.apple.com/app/id6837185055) on
-   your iPhone. The App Store lists it as **Plain Todo Text**.
+   your iPhone. The App Store lists it as **PlainTodoText**.
 1. Tap **Get**.
 1. Open the app and choose how to start, as described under
    [Choose a file on iPhone](#choose-a-file-on-iphone).
@@ -82,7 +82,7 @@ The app asks for no account.
 
 1. Open
    [PlainTodo on the App Store](https://apps.apple.com/app/id6837185055) on
-   your Mac. The App Store lists it as **Plain Todo Text**. If you already have
+   your Mac. The App Store lists it as **PlainTodoText**. If you already have
    the iPhone app, the Mac app is the same App Store item.
 1. Click **Get**.
 1. Open the app and choose a task file, as described under
@@ -319,7 +319,7 @@ Back gesture.
 ### Open and close Windows (in development)
 
 Development builds start from `PlainTodo.exe`.
-<!-- Verified from: platform/windows/scripts/nuitka/onefile.ps1 -->
+<!-- Verified from: platform/windows/scripts/nuitka/standalone.ps1 -->
 
 Choose **File > Exit** or close the window to quit. Unsaved editor changes
 trigger **Save**, **Discard**, and **Cancel** choices. **Cancel** leaves the
@@ -1226,7 +1226,7 @@ title. Renaming a task outside the app can leave an old note without its task.
 ### Which PlainTodo apps can I download today?
 
 The Android app, from Google Play, and the iPhone and Mac apps, from the App
-Store, where they are listed as **Plain Todo Text**. The Windows app is still
+Store, where they are listed as **PlainTodoText**. The Windows app is still
 in development.
 <!-- Verified from: https://play.google.com/store/apps/details?id=com.plaintxtoffice.plaintodo; https://apps.apple.com/app/id6837185055; README.md -->
 

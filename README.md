@@ -76,9 +76,9 @@ readable task format.
 
 | Platform | Download | Notes |
 | --- | --- | --- |
-| Android | [Google Play](https://play.google.com/store/apps/details?id=com.plaintxtoffice.plaintodo) | Requires Android 8.0 or later. |
-| iPhone | [App Store](https://apps.apple.com/app/id6837185055) | Listed as **Plain Todo Text**. Version 1.3.1. Requires iOS 18.5 or later. |
-| Mac | [App Store](https://apps.apple.com/app/id6837185055) | Listed as **Plain Todo Text**. Version 1.0.0. Requires macOS 26.0 or later. |
+| Android | [Google Play](https://play.google.com/store/apps/details?id=com.plaintxtoffice.plaintodo) | Version 1.4.0. Requires Android 8.0 or later. |
+| iPhone | [App Store](https://apps.apple.com/app/id6837185055) | Listed as **PlainTodoText**. Version 1.4.0. Requires iOS 18.5 or later. |
+| Mac | [App Store](https://apps.apple.com/app/id6837185055) | Listed as **PlainTodoText**. Version 1.0.0. Requires macOS 26.0 or later. |
 
 ## User Manual
 
