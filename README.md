@@ -3,9 +3,9 @@
 <!-- Authoring guidance: dev-docs/specs/README_SPEC.instructions.md -->
 <!-- rumdl-disable MD033 MD041 -->
 <p align="center">
-  <img src="assets/icons/icon-github-readme.svg" alt="PlainTodo icon" width="96">
+  <img src="assets/icons/icon-github-readme.svg" alt="PlainTodoText icon" width="96">
 </p>
-<h1 align="center">PlainTodo</h1>
+<h1 align="center">PlainTodoText</h1>
 <p align="center">
   Manage everyday tasks in readable todo.txt files.
 </p>
@@ -21,9 +21,9 @@
 
 ## About
 
-PlainTodo keeps your tasks in plain text that you can read and edit with other
-todo.txt applications. Add priorities, projects, contexts, and due dates, then
-complete tasks or move them into a separate archive.
+PlainTodoText keeps your tasks in plain text that you can read and edit with
+other todo.txt applications. Add priorities, projects, contexts, and due dates,
+then complete tasks or move them into a separate archive.
 
 <!-- rumdl-disable MD033 -->
 <p align="center">
@@ -67,7 +67,7 @@ readable task format.
 <!-- rumdl-disable MD033 -->
 <p align="center">
   <a href="platform/android/assets/screenshots/android-task-list.png">
-    <img src="platform/android/assets/screenshots/android-task-list.png" alt="PlainTodo on Android showing sample tasks sorted by priority" width="280">
+    <img src="platform/android/assets/screenshots/android-task-list.png" alt="PlainTodoText on Android showing sample tasks sorted by priority" width="280">
   </a>
 </p>
 <!-- rumdl-enable MD033 -->
@@ -77,8 +77,8 @@ readable task format.
 | Platform | Download | Notes |
 | --- | --- | --- |
 | Android | [Google Play](https://play.google.com/store/apps/details?id=com.plaintxtoffice.plaintodo) | Version 1.4.0. Requires Android 8.0 or later. |
-| iPhone | [App Store](https://apps.apple.com/app/id6837185055) | Listed as **PlainTodoText**. Version 1.4.0. Requires iOS 18.5 or later. |
-| Mac | [App Store](https://apps.apple.com/app/id6837185055) | Listed as **PlainTodoText**. Version 1.0.0. Requires macOS 26.0 or later. |
+| iPhone | [App Store](https://apps.apple.com/app/id6837185055) | Version 1.4.0. Requires iOS 18.5 or later. |
+| Mac | [App Store](https://apps.apple.com/app/id6837185055) | Version 1.0.0. Requires macOS 26.0 or later. |
 
 ## User Manual
 
@@ -97,6 +97,6 @@ click **Send Feedback** on the main screen, in **Settings**, or on the
 
 ## Source and License
 
-PlainTodo is proprietary software owned by Plain Text Office LLC. Source
+PlainTodoText is proprietary software owned by Plain Text Office LLC. Source
 code is maintained privately and is not published. See [LICENSE](LICENSE) for
 the applicable terms. Third-party components retain their own licenses.

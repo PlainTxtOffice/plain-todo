@@ -1,15 +1,15 @@
 ---
-last_updated: 2026-11-11
+last_updated: 2026-12-13
 version: 2.0.0
 ---
 
 # The todo.txt format
 
-PlainTodo stores your tasks in the todo.txt format: an ordinary UTF-8 text
+PlainTodoText stores your tasks in the todo.txt format: an ordinary UTF-8 text
 file with one task on each line. Any text editor can open it, and other
 todo.txt applications can read and change the same file.
 
-This page summarizes the parts of the format that PlainTodo uses. The format
+This page summarizes the parts of the format that PlainTodoText uses. The format
 itself is maintained by the todo.txt community; see the
 [todo.txt format reference](https://github.com/todotxt/todo.txt) for the
 original description.
@@ -63,7 +63,7 @@ x 2026-11-12 2026-11-01 Call dentist +Health @phone
 An uppercase `X`, or an `x` that is not at the start of the line, does not
 mark a task as completed.
 
-## Keys PlainTodo understands
+## Keys PlainTodoText understands
 
 | Key | Meaning | Example |
 | --- | --- | --- |
@@ -79,5 +79,5 @@ Because the priority and dates come first, sorting the lines of the file
 alphabetically in any text editor also sorts your tasks sensibly: prioritized
 tasks first, in priority order and then by date.
 
-Return to the [User Manual](USER_MANUAL.md) for how each PlainTodo app adds,
+Return to the [User Manual](USER_MANUAL.md) for how each PlainTodoText app adds,
 edits, and archives tasks.

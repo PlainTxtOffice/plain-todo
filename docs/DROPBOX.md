@@ -1,11 +1,11 @@
 ---
-last_updated: 2026-11-24
+last_updated: 2026-12-13
 version: 1.4.1
 ---
 
-# Connect PlainTodo to Dropbox
+# Connect PlainTodoText to Dropbox
 
-PlainTodo can keep using a file on your device, or connect directly to
+PlainTodoText can keep using a file on your device, or connect directly to
 Dropbox. Direct Dropbox access checks the server's file revision when saving,
 so competing edits are rejected instead of silently overwritten. This is
 separate from opening a Dropbox file through your device's file picker or a
@@ -22,7 +22,7 @@ The Windows section describes that app as it is being built.
 ## Before connecting
 
 You need a Dropbox account, internet access, and an existing UTF-8 task file
-in Dropbox. PlainTodo includes its public app identity: users do not create
+in Dropbox. PlainTodoText includes its public app identity: users do not create
 API keys, enter secrets, or copy authorization codes. Each user signs in to
 their own Dropbox account and approves access. Sign-in uses OAuth with PKCE
 and an automatic return to the app.
@@ -38,7 +38,7 @@ archive file can be created on first use; create its folder in Dropbox first.
    must start with `/` and they must be different files. The todo file must
    already exist in Dropbox.
 1. Tap **Connect Dropbox…**, sign in, and approve access in your browser.
-1. The browser returns to PlainTodo automatically. The app checks the task
+1. The browser returns to PlainTodoText automatically. The app checks the task
    file and opens it straight away without uploading or moving the list you
    were using before.
 
@@ -89,14 +89,14 @@ from the connected-apps page of your Dropbox account.
 
 ## Connect on Windows
 
-1. Open **File > Dropbox Connection** in PlainTodo.
+1. Open **File > Dropbox Connection** in PlainTodoText.
 1. Enter the Dropbox paths for your existing todo file and archive, for example
    `/documents/todo/todo.txt` and `/documents/todo/done.txt`. These are Dropbox
    paths, not Windows paths or shared links. The two files must be different.
 1. Choose **Connect Dropbox…** and approve access in your browser. The browser
-   returns automatically. PlainTodo verifies the task file and saves the
+   returns automatically. PlainTodoText verifies the task file and saves the
    connection without uploading, merging, or moving your local tasks.
-1. Restart PlainTodo. The window title and file label identify Dropbox mode.
+1. Restart PlainTodoText. The window title and file label identify Dropbox mode.
 
 If a path needs correcting after sign-in, edit it and choose **Save**; you do
 not need to authorize again while the dialog stays open. **Cancel** leaves the
@@ -154,20 +154,21 @@ connected-app settings.
 ## Save and reload on Windows
 
 Internet access is required to load and save Dropbox tasks. There is no local
-task mirror or queue of offline writes. While a request is pending, PlainTodo
-shows a progress window and prevents another task command from starting.
+task mirror or queue of offline writes. While a request is pending,
+PlainTodoText shows a progress window and prevents another task command from
+starting.
 
 Choose **File > Reload Tasks** or press `Ctrl+R` to fetch other devices'
 changes. This version does not automatically poll Dropbox. Saving checks the
 revision even if you have not explicitly reloaded.
 
-If someone changed the file, the save is rejected and PlainTodo offers to
+If someone changed the file, the save is rejected and PlainTodoText offers to
 reload. Declining keeps your editor changes visible. Accepting discards those
 unsaved changes and loads the server version. There is no automatic merge or
 force-overwrite option.
 
 If the connection fails during a save, the upload may already have reached
-Dropbox. PlainTodo requires a reload before another save attempt. Review the
+Dropbox. PlainTodoText requires a reload before another save attempt. Review the
 reloaded tasks before repeating an action. A failed reload leaves the current
 list and editor visible.
 
@@ -180,7 +181,7 @@ startup. A missing remote todo file is reported rather than recreated.
 **Archive Completed** appends to the configured Dropbox archive before removing
 completed tasks from the todo file. Both writes check server revisions, but
 they are separate operations. An interrupted archive can leave tasks in both
-files. PlainTodo reports this and blocks another archive attempt for that
+files. PlainTodoText reports this and blocks another archive attempt for that
 session. Review both files, then restart before archiving again.
 
 Task notes continue to use this Windows installation's existing notes storage.
@@ -195,4 +196,4 @@ different tasks if it is not synchronized with the same Dropbox file.
 
 Other apps can still edit synchronized copies of todo.txt. Unsynchronized edits
 from those apps can still cause Dropbox conflicted copies; using direct access
-in PlainTodo does not change how those other apps save.
+in PlainTodoText does not change how those other apps save.

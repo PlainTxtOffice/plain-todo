@@ -1,6 +1,6 @@
 ---
 last_updated: 2026-12-13
-version: 6.2.1
+version: 6.3.0
 product_versions:
   windows: "1.1.0"
   ios: "1.4.0"
@@ -13,11 +13,11 @@ generated_from: "dev-docs/specs/USER_MANUAL_SPEC.instructions.md"
 
 ## Overview
 
-PlainTodo is for people who want a graphical task list they can also read and
-edit as UTF-8 plain text. Each task occupies one line of a todo.txt file. Every
-PlainTodo app adds, edits, completes, deletes, sorts, groups, archives, and
-exports tasks through a graphical interface. There is no command-line
-interface.
+PlainTodoText is for people who want a graphical task list they can also read
+and edit as UTF-8 plain text. Each task occupies one line of a todo.txt file.
+Every PlainTodoText app adds, edits, completes, deletes, sorts, groups,
+archives, and exports tasks through a graphical interface. There is no
+command-line interface.
 <!-- Verified from: platform/android/app/src/main/kotlin/com/plaintxtoffice/plaintodo/ui/TodoAppScreen.kt; platform/windows/plain_todo/ui/gui/views/menu_bar/main_menu.py; platform/ios/plain_todo/ContentView.swift; platform/mac_os/plain_todo/Views/MainWindow.swift -->
 
 | Platform | Status |
@@ -50,13 +50,13 @@ ordinary task file.
 | Windows (in development) | A writable data location. A minimum Windows version has not been set. |
 | iPhone | iOS 18.5 or later. The app target is configured for iPhone. |
 | Mac | macOS 26.0 or later. |
-| Direct Dropbox on any platform | Internet access, a Dropbox account, and an existing task file in Dropbox. PlainTodo includes its app identity. |
+| Direct Dropbox on any platform | Internet access, a Dropbox account, and an existing task file in Dropbox. PlainTodoText includes its app identity. |
 <!-- Verified from: platform/android/app/build.gradle.kts [minSdk]; platform/windows/plain_todo/config/path_handler.py; platform/ios/plain_todo.xcodeproj/project.pbxproj; platform/mac_os/plain_todo.xcodeproj/project.xcproj [MACOSX_DEPLOYMENT_TARGET]; docs/DROPBOX.md -->
 
 ### Install on Android
 
 1. Open
-   [PlainTodo on Google Play](https://play.google.com/store/apps/details?id=com.plaintxtoffice.plaintodo)
+   [PlainTodoText on Google Play](https://play.google.com/store/apps/details?id=com.plaintxtoffice.plaintodo)
    on your Android device.
 1. Tap **Install**.
 1. Open the app and choose how to start, as described under
@@ -69,7 +69,7 @@ internet access, which is used only for an optional Dropbox connection.
 ### Install on iPhone
 
 1. Open
-   [PlainTodo on the App Store](https://apps.apple.com/app/id6837185055) on
+   [PlainTodoText on the App Store](https://apps.apple.com/app/id6837185055) on
    your iPhone. The App Store lists it as **PlainTodoText**.
 1. Tap **Get**.
 1. Open the app and choose how to start, as described under
@@ -81,7 +81,7 @@ The app asks for no account.
 ### Install on Mac
 
 1. Open
-   [PlainTodo on the App Store](https://apps.apple.com/app/id6837185055) on
+   [PlainTodoText on the App Store](https://apps.apple.com/app/id6837185055) on
    your Mac. The App Store lists it as **PlainTodoText**. If you already have
    the iPhone app, the Mac app is the same App Store item.
 1. Click **Get**.
@@ -122,7 +122,7 @@ stored in the app.
 1. Open **Edit > Settings...**.
 1. Use **Browse...** beside **Todo file** to select an existing text file.
 1. Click **Save**.
-1. Restart PlainTodo when prompted.
+1. Restart PlainTodoText when prompted.
 
 Create an empty UTF-8 `todo.txt` in your chosen folder first if you want to
 start a new list. The default location is `data/todo.txt` under the app's data
@@ -181,11 +181,11 @@ disconnecting in detail.
 To change the paths later, edit them and tap **Save File Paths**. To go back,
 tap **Disconnect and use previous file**. This removes the saved connection from
 the device first, then asks Dropbox to revoke its access, and restores your
-previous file without deleting anything in Dropbox. If PlainTodo cannot reach
-Dropbox to remove its access, it says so and offers **Open Dropbox**, which
-opens Dropbox's
+previous file without deleting anything in Dropbox. If PlainTodoText cannot
+reach Dropbox to remove its access, it says so and offers **Open Dropbox**,
+which opens Dropbox's
 [Connected apps](https://www.dropbox.com/account/connected_apps) page, where you
-can remove PlainTodo yourself.
+can remove PlainTodoText yourself.
 <!-- Verified from: platform/android/app/src/main/kotlin/com/plaintxtoffice/plaintodo/ui/sheets/DropboxConnectionDialog.kt; platform/android/app/src/main/kotlin/com/plaintxtoffice/plaintodo/api/dropbox/DropboxError.kt; platform/android/app/src/main/kotlin/com/plaintxtoffice/plaintodo/storage/TodoStorage.kt [connectDropbox, disconnectDropbox, takeRevokeFailure, DROPBOX_CONNECTED_APPS_URL]; platform/android/app/src/main/res/values/strings.xml [revoke_notice_message, revoke_notice_action] -->
 
 The connection is encrypted with an Android Keystore key and kept in the app's
@@ -203,8 +203,8 @@ connection is required while connected.
 1. Enter the **Dropbox todo file** and **Dropbox archive file**.
    Use Dropbox paths, not a local synced-folder path or sharing URL.
 1. Click **Connect Dropbox…** and approve access in your browser. It returns
-   automatically and PlainTodo verifies and saves the connection.
-1. Restart PlainTodo. If a path needs correction, edit it and click **Save**
+   automatically and PlainTodoText verifies and saves the connection.
+1. Restart PlainTodoText. If a path needs correction, edit it and click **Save**
    before restarting; sign-in is retained while the dialog stays open.
 
 No API key or copied authorization code is needed. Connecting validates the
@@ -220,10 +220,10 @@ computer needs to connect again.
 
 To go back, choose **Disconnect and use local file** in the same dialog. This
 removes the connection from the PC first, then asks Dropbox to revoke the app's
-access. If PlainTodo cannot reach Dropbox to do that, it says so and offers
+access. If PlainTodoText cannot reach Dropbox to do that, it says so and offers
 **Open Connected Apps Page**, which opens Dropbox's
 [Connected apps](https://www.dropbox.com/account/connected_apps) page, where you
-can remove PlainTodo yourself.
+can remove PlainTodoText yourself.
 <!-- Verified from: platform/windows/plain_todo/application/dropbox_connection.py [disconnect_dropbox, REVOKE_FAILED_MESSAGE, CONNECTED_APPS_URL]; platform/windows/plain_todo/api/dropbox/client.py [revoke_access]; platform/windows/plain_todo/ui/gui/views/settings/dropbox_dialog.py [_offer_connected_apps_page] -->
 
 #### Connect iPhone to Dropbox
@@ -249,12 +249,13 @@ Local-file and iCloud selection controls are disabled while directly connected.
 To return, choose **Disconnect and use previous file** in the connection screen.
 This removes the saved connection from the device first, then asks Dropbox to
 revoke its authorization, and restores the previous file selection without
-deleting Dropbox files. If PlainTodo cannot reach Dropbox to remove its access,
-the connection is still removed, and an alert titled **Dropbox Access Not
-Removed** says so and offers **Open Dropbox Connected Apps**, which opens
-Dropbox's [Connected apps](https://www.dropbox.com/account/connected_apps) page.
-Keychain credentials can survive app removal; disconnect before uninstalling to
-remove the saved connection.
+deleting Dropbox files. If PlainTodoText cannot reach Dropbox to remove its
+access, the connection is still removed, and an alert titled
+**Dropbox Access Not Removed** says so and offers
+**Open Dropbox Connected Apps**, which opens Dropbox's
+[Connected apps](https://www.dropbox.com/account/connected_apps) page. Keychain
+credentials can survive app removal; disconnect before uninstalling to remove
+the saved connection.
 <!-- Verified from: platform/ios/plain_todo/Views/DropboxConnectionSheet.swift; platform/ios/plain_todo/Storage/TodoStorage.swift; platform/ios/plain_todo/Storage/Dropbox/DropboxRevokeNotice.swift -->
 
 #### Connect Mac to Dropbox
@@ -270,14 +271,14 @@ remove the saved connection.
 1. To correct or change the paths after signing in, click **Save File Paths**.
 
 The connection is saved in this Mac's Keychain. There is no offline queue: a
-direct connection needs internet access, and if another device changed the
-file, a save stops and the list reloads so you can review it. While connected,
-the file commands for this Mac and iCloud Drive are unavailable. To go back,
-click **Disconnect and Use Previous File**. This removes the saved connection
-from the Mac first, then asks Dropbox to revoke its access, and returns to your
-previous file without deleting anything in Dropbox. If PlainTodo cannot reach
-Dropbox to remove its access, the settings say so and show **Open Dropbox
-Connected Apps**, which opens Dropbox's
+direct connection needs internet access, and if another device changed the file,
+a save stops and the list reloads so you can review it. While connected, the
+file commands for this Mac and iCloud Drive are unavailable. To go back, click
+**Disconnect and Use Previous File**. This removes the saved connection from the
+Mac first, then asks Dropbox to revoke its access, and returns to your previous
+file without deleting anything in Dropbox. If PlainTodoText cannot reach Dropbox
+to remove its access, the settings say so and show
+**Open Dropbox Connected Apps**, which opens Dropbox's
 [Connected apps](https://www.dropbox.com/account/connected_apps) page.
 <!-- Verified from: platform/mac_os/plain_todo/Views/DropboxSettings.swift; platform/mac_os/plain_todo/Storage/StorageController.swift [disconnectDropbox]; platform/mac_os/plain_todo/Views/TaskCommands.swift; platform/mac_os/plain_todo/Views/SettingsView.swift [StorageSettings]; platform/mac_os/plain_todo/Dropbox/DropboxClient.swift; docs/DROPBOX.md -->
 
@@ -310,10 +311,10 @@ keeps the file you were using.
 
 ### Open the Android app
 
-Tap the **PlainTodo** icon. The **Tasks** screen loads your list, and the list
-reloads each time you return to the app. Every action saves as it occurs, so
-there is nothing to save before leaving. Leave the app with the system Home or
-Back gesture.
+Tap the **PlainTodoText** icon. The **Tasks** screen loads your list, and the
+list reloads each time you return to the app. Every action saves as it occurs,
+so there is nothing to save before leaving. Leave the app with the system Home
+or Back gesture.
 <!-- Verified from: platform/android/app/src/main/kotlin/com/plaintxtoffice/plaintodo/ui/TodoAppScreen.kt; platform/android/app/src/main/kotlin/com/plaintxtoffice/plaintodo/viewmodel/TodoListViewModel.kt [commit, requestReload]; platform/android/app/src/main/res/values/strings.xml -->
 
 ### Open and close Windows (in development)
@@ -334,11 +335,11 @@ Task actions save as they occur; the edit sheet uses **Save** and **Cancel**.
 
 ### Open and quit the Mac app
 
-Open **PlainTodo** from the Applications folder or with Spotlight. The app
+Open **PlainTodoText** from the Applications folder or with Spotlight. The app
 reopens the task file you used last. The list reloads when another app saves the
-file and each time you return to PlainTodo. Every action saves as it occurs;
+file and each time you return to PlainTodoText. Every action saves as it occurs;
 the edit sheet uses **Save** and **Cancel**. Choose
-**PlainTodo > Quit PlainTodo** to quit.
+**PlainTodoText > Quit PlainTodoText** to quit.
 <!-- Verified from: platform/mac_os/plain_todo/PlainTodoApp.swift; platform/mac_os/plain_todo/ViewModels/TodoListModel.swift [start, fileChangedElsewhere]; platform/mac_os/plain_todo/Views/MainWindow.swift -->
 
 ## Getting Around
@@ -386,7 +387,7 @@ The Mac app has one main window:
 | Status line | Shows the file name and how many tasks are listed out of the total. |
 | Toolbar | **New Task**, **View Options** for sorting and grouping, **Archive Completed**, **Send Feedback**, **Task Details**, and the **Search Tasks** field, which matches any part of a task line. |
 | Title | The window title is the file name; the subtitle reads **On This Mac**, **iCloud Drive**, or **Dropbox**. |
-| Help | **Help > todo.txt Format Guide** explains task syntax and lists the shortcuts. **Help > Send Feedback…** opens the feedback window. **Help > Privacy Policy** opens the privacy policy page in your browser. **PlainTodo > About PlainTodo**, and **About** in **Settings**, open the About window with the app icon, name, and version, and links to **Website**, **Privacy Policy**, **Terms of Service**, **User Manual**, and **Send Feedback**. |
+| Help | **Help > todo.txt Format Guide** explains task syntax and lists the shortcuts. **Help > Send Feedback…** opens the feedback window. **Help > Privacy Policy** opens the privacy policy page in your browser. **PlainTodoText > About PlainTodoText**, and **About** in **Settings**, open the About window with the app icon, name, and version, and links to **Website**, **Privacy Policy**, **Terms of Service**, **User Manual**, and **Send Feedback**. |
 <!-- Verified from: platform/mac_os/plain_todo/Views/MainWindow.swift; platform/mac_os/plain_todo/Views/SidebarView.swift; platform/mac_os/plain_todo/Views/TaskListView.swift; platform/mac_os/plain_todo/Views/TaskCommands.swift; platform/mac_os/plain_todo/Views/HelpViews.swift; platform/mac_os/plain_todo/Views/AboutView.swift; platform/mac_os/plain_todo/Views/SettingsView.swift; platform/mac_os/plain_todo/PlainTodoApp.swift; platform/mac_os/plain_todo/Storage/StorageController.swift [locationLabel]; platform/mac_os/plain_todo/Domain/TaskArrangement.swift [visibleTasks] -->
 
 On Mac, each row shows the task as written in the file. Priorities and
@@ -731,7 +732,7 @@ action archives all tasks that are completed at that moment.
 The list reloads each time you return to the app. To reload at any other time,
 open **Settings** and tap **Reload Tasks**.
 
-If another app or device changed the file while you were editing, PlainTodo
+If another app or device changed the file while you were editing, PlainTodoText
 does not save your change. It reloads the list and tells you so. Review the
 current task before making the edit again. The same applies to a direct
 Dropbox connection when Dropbox reports a newer version or does not confirm a
@@ -748,8 +749,8 @@ revision before writes; it does not continuously poll for changes.
 
 #### Reload on iPhone
 
-When using Files or app storage, return to the app to reload the file. When
-an edit conflicts with another app's change, PlainTodo reports the failed save
+When using Files or app storage, return to the app to reload the file. When an
+edit conflicts with another app's change, PlainTodoText reports the failed save
 and reloads the list. Review the current task before trying the edit again.
 <!-- Verified from: platform/ios/plain_todo/ContentView.swift; platform/ios/plain_todo/ViewModels/TodoListViewModel.swift [save] -->
 
@@ -762,11 +763,11 @@ also requests a reload when no storage operation is running.
 #### Reload on Mac
 
 The list reloads by itself when another app saves the file and each time you
-return to PlainTodo. To reload at any other time, choose **File > Reload
+return to PlainTodoText. To reload at any other time, choose **File > Reload
 Tasks** or press **Command-R**. A direct Dropbox connection is checked only
 when you return to the app, reload, or save.
 
-If another app changed the same task while you were editing it, PlainTodo
+If another app changed the same task while you were editing it, PlainTodoText
 does not save your change. It reloads the list and tells you so. Review the
 current task before making the edit again.
 <!-- Verified from: platform/mac_os/plain_todo/ViewModels/TodoListModel.swift [reload, fileChangedElsewhere, commit]; platform/mac_os/plain_todo/Views/MainWindow.swift; platform/mac_os/plain_todo/Views/TaskCommands.swift; platform/mac_os/plain_todo/Storage/TaskStore.swift [TaskStoreError] -->
@@ -906,14 +907,14 @@ The app icon badge shows the number of incomplete tasks due today or earlier.
 It updates when you open the app, not in the background. The app asks only for
 badge permission and shows no notification alerts or reminders. The Android app
 has no app-icon badge, because Android launchers show badges only through
-notifications, which PlainTodo does not use.
+notifications, which PlainTodoText does not use.
 <!-- Verified from: platform/ios/plain_todo/ViewModels/TodoListViewModel+Presentation.swift [updateBadgeCount]; platform/ios/plain_todo/Views/SettingsSheet.swift; platform/android/app/src/main/kotlin/com/plaintxtoffice/plaintodo/data/TodoPreferences.kt -->
 
 ### Adjust Mac preferences
 
-Choose **PlainTodo > Settings…** or press **Command-Comma**. Each change takes
-effect immediately and is kept between launches. Sort and group choices are
-in the **View** menu and are also kept.
+Choose **PlainTodoText > Settings…** or press **Command-Comma**. Each change
+takes effect immediately and is kept between launches. Sort and group choices
+are in the **View** menu and are also kept.
 <!-- Verified from: platform/mac_os/plain_todo/PlainTodoApp.swift; platform/mac_os/plain_todo/Views/SettingsView.swift; platform/mac_os/plain_todo/ViewModels/TodoListModel.swift -->
 
 | Setting | Default | Effect |
@@ -1201,7 +1202,7 @@ title. Renaming a task outside the app can leave an old note without its task.
 | Android cannot read or save the Dropbox connection | Unlock the device and try again. |
 | Android says no email app is available for feedback | Tap **Use the Web Form** on the feedback screen, or write to `feedback@plaintxtoffice.com` from any email account. |
 | Android says no browser is available for the web form | Tap **Report a Bug** or **Request a Feature** to use email, or write to `feedback@plaintxtoffice.com` from any email account. |
-| Android, iPhone, Mac, or Windows says it could not reach Dropbox to remove its access when you disconnected | The connection is already removed from the device. Open Dropbox's [Connected apps](https://www.dropbox.com/account/connected_apps) page, using the button in the message, and remove PlainTodo there. |
+| Android, iPhone, Mac, or Windows says it could not reach Dropbox to remove its access when you disconnected | The connection is already removed from the device. Open Dropbox's [Connected apps](https://www.dropbox.com/account/connected_apps) page, using the button in the message, and remove PlainTodoText there. |
 | A Dropbox file changed since loading | Reload, review the current list, and repeat only the edits still needed. |
 | A Dropbox write has an uncertain result | Reload before retrying; check whether the intended change is already present. |
 | Archiving reports a partial or uncertain result | Review both task and archive files before restarting and retrying to avoid duplicate archive entries. |
@@ -1223,11 +1224,10 @@ title. Renaming a task outside the app can leave an old note without its task.
 
 ## FAQ
 
-### Which PlainTodo apps can I download today?
+### Which PlainTodoText apps can I download today?
 
 The Android app, from Google Play, and the iPhone and Mac apps, from the App
-Store, where they are listed as **PlainTodoText**. The Windows app is still
-in development.
+Store. The Windows app is still in development.
 <!-- Verified from: https://play.google.com/store/apps/details?id=com.plaintxtoffice.plaintodo; https://apps.apple.com/app/id6837185055; README.md -->
 
 ### Do I need Dropbox?
@@ -1240,7 +1240,7 @@ Dropbox and iCloud are optional file-location choices.
 
 ### Do I need an account?
 
-No. PlainTodo has no account of its own. A Dropbox account is needed only if
+No. PlainTodoText has no account of its own. A Dropbox account is needed only if
 you choose a direct Dropbox connection.
 <!-- Verified from: docs/DROPBOX.md -->
 
@@ -1284,7 +1284,7 @@ file if needed. Export your current list first if you need a separate copy.
 ### Do iPhone and Mac share one list?
 
 Yes, if both use iCloud Drive or the same Dropbox paths. With iCloud Drive
-selected on each, both apps open the same `todo.txt` in the app's PlainTodo
+selected on each, both apps open the same `todo.txt` in the app's Plain Todo
 folder, and Apple keeps it in step between your devices.
 <!-- Verified from: platform/mac_os/plain_todo/Storage/StorageController.swift [ICloudContainer]; platform/ios/plain_todo/Storage/TodoFileStore.swift [configureICloudTodoFile] -->
 
