@@ -1,10 +1,10 @@
 ---
-last_updated: 2026-12-13
-version: 6.3.0
+last_updated: 2026-12-14
+version: 6.5.0
 product_versions:
   windows: "1.1.0"
-  ios: "1.4.0"
-  android: "1.4.0"
+  ios: "1.4.1"
+  android: "1.4.1"
   mac_os: "1.1.0"
 generated_from: "dev-docs/specs/USER_MANUAL_SPEC.instructions.md"
 ---
@@ -387,7 +387,7 @@ The Mac app has one main window:
 | Status line | Shows the file name and how many tasks are listed out of the total. |
 | Toolbar | **New Task**, **View Options** for sorting and grouping, **Archive Completed**, **Send Feedback**, **Task Details**, and the **Search Tasks** field, which matches any part of a task line. |
 | Title | The window title is the file name; the subtitle reads **On This Mac**, **iCloud Drive**, or **Dropbox**. |
-| Help | **Help > todo.txt Format Guide** explains task syntax and lists the shortcuts. **Help > Send Feedback…** opens the feedback window. **Help > Privacy Policy** opens the privacy policy page in your browser. **PlainTodoText > About PlainTodoText**, and **About** in **Settings**, open the About window with the app icon, name, and version, and links to **Website**, **Privacy Policy**, **Terms of Service**, **User Manual**, and **Send Feedback**. |
+| Help | **Help > todo.txt Format Guide** explains task syntax. **Help > Keyboard Shortcuts** lists every shortcut in the menus. **Help > Send Feedback…** opens the feedback window. **Help > Privacy Policy** opens the privacy policy page in your browser. **PlainTodoText > About PlainTodoText**, and **About** in **Settings**, open the About window with the app icon, name, and version, and links to **Website**, **Privacy Policy**, **Terms of Service**, **User Manual**, and **Send Feedback**. |
 <!-- Verified from: platform/mac_os/plain_todo/Views/MainWindow.swift; platform/mac_os/plain_todo/Views/SidebarView.swift; platform/mac_os/plain_todo/Views/TaskListView.swift; platform/mac_os/plain_todo/Views/TaskCommands.swift; platform/mac_os/plain_todo/Views/HelpViews.swift; platform/mac_os/plain_todo/Views/AboutView.swift; platform/mac_os/plain_todo/Views/SettingsView.swift; platform/mac_os/plain_todo/PlainTodoApp.swift; platform/mac_os/plain_todo/Storage/StorageController.swift [locationLabel]; platform/mac_os/plain_todo/Domain/TaskArrangement.swift [visibleTasks] -->
 
 On Mac, each row shows the task as written in the file. Priorities and
@@ -772,36 +772,6 @@ does not save your change. It reloads the list and tells you so. Review the
 current task before making the edit again.
 <!-- Verified from: platform/mac_os/plain_todo/ViewModels/TodoListModel.swift [reload, fileChangedElsewhere, commit]; platform/mac_os/plain_todo/Views/MainWindow.swift; platform/mac_os/plain_todo/Views/TaskCommands.swift; platform/mac_os/plain_todo/Storage/TaskStore.swift [TaskStoreError] -->
 
-### Recurring tasks on Windows (premium, in development)
-
-Recurring tasks are being developed for a premium Windows edition.
-Paid-subscription activation is not currently available. The
-[Premium Recurring Tasks guide](RECURRING_TASKS.md) explains the feature, its
-limits, and setup for an edition with access enabled. Without Premium, the
-Windows app (in development) manages ordinary todo.txt tasks; Premium adds
-weekly, monthly, and quarterly recurring templates and completion tracking for
-each period.
-<!-- Verified from: docs/RECURRING_TASKS.md; platform/windows/plain_todo/domains/premium/access.py; platform/windows/plain_todo/application/recurring.py; platform/windows/plain_todo/bootstrap.py -->
-
-The feature provides weekly, monthly, and quarterly Markdown templates,
-completion tracking for each period, and a separate current-work list. Ordinary
-todo.txt files, exports, and archives remain separate from recurring tasks.
-<!-- Verified from: docs/RECURRING_TASKS.md -->
-
-When recurring-task access is enabled:
-
-1. Prepare a folder containing `weekly.md`, `monthly.md`, and/or `quarterly.md`.
-1. Open **Edit > Recurring Tasks...** and choose that folder.
-1. Select **Enable recurring tasks**, then choose **Apply**.
-1. Check tasks to complete them for the current period, and use **Refresh**
-   after editing templates.
-<!-- Verified from: docs/RECURRING_TASKS.md -->
-
-Recurring completion records stay on the Windows installation. They do not
-travel with todo.txt or merge across devices. Turning the feature off preserves
-saved records; it stops generation and completion changes.
-<!-- Verified from: docs/RECURRING_TASKS.md -->
-
 ## Settings and Preferences
 
 ### Adjust Android preferences
@@ -841,10 +811,11 @@ Open **Edit > Settings...**, make changes, then choose **Save**.
 under the app's data root. The dialog also has **Send Feedback**, which opens
 the feedback dialog, and **About**, the last entry, which opens the About
 window.
-<!-- Verified from: platform/windows/plain_todo/ui/gui/views/settings/settings_dialog.py; platform/windows/plain_todo/config/settings.py -->
+<!-- Verified from: platform/windows/plain_todo/ui/gui/views/settings/settings_dialog.py; platform/windows/plain_todo/config/settings.py; platform/windows/plain_todo/ui/gui/appearance.py -->
 
 | Setting | Default | Values and effect |
 | --- | --- | --- |
+| **Appearance** | System | **System**, **Light**, or **Dark**, in one row at the top of the dialog. **System** follows the Windows app mode. A choice previews at once; **Save** keeps it and **Cancel** returns to the saved one. |
 | **Minimum priority** / **Maximum priority** | A / E | Each accepts A–Z; minimum must precede or equal maximum. Defines the allowed range in the editor. |
 | **Date display** | `2026-01-14` | ISO or a weekday form such as `Wed, Jan 14, 2026`; changes display, not task-file date syntax. |
 | **Todo file** | `data/todo.txt` under the data root | Choose an existing local file; changing it requires a restart. Disabled in direct Dropbox mode. |
@@ -919,6 +890,7 @@ are in the **View** menu and are also kept.
 
 | Setting | Default | Effect |
 | --- | --- | --- |
+| **General > Appearance** | System | **System**, **Light**, or **Dark**, in one row. **System** follows macOS. The choice applies at once to every window. |
 | **General > Default priority** | None | **None** or A to E. Added to new tasks that do not already have a priority. |
 | **General > Add creation date automatically** | On | Adds today's date to new tasks that do not already have a creation date. |
 | **General > Archive completed tasks to done.txt** | On | Makes **Archive Now** and automatic archiving in this pane available. |
@@ -927,7 +899,7 @@ are in the **View** menu and are also kept.
 | **Dropbox** | Disconnected | Browser sign-in and two different Dropbox paths. Takes effect as soon as the task file has been checked. |
 | **Send Feedback** | Not applicable | A button in **Settings**, above **About**. Opens the feedback window described under [Send feedback on Mac](#send-feedback-on-mac). |
 | **About** | Not applicable | The last button in **Settings**. Opens the About window. |
-<!-- Verified from: platform/mac_os/plain_todo/Views/AboutView.swift; platform/mac_os/plain_todo/Views/SettingsView.swift [GeneralSettings]; platform/mac_os/plain_todo/Views/DropboxSettings.swift; platform/mac_os/plain_todo/Views/MainWindow.swift [DockBadge]; platform/mac_os/plain_todo/Domain/TaskEditing.swift [applyingDefaults] -->
+<!-- Verified from: platform/mac_os/plain_todo/Views/AboutView.swift; platform/mac_os/plain_todo/Views/SettingsView.swift [GeneralSettings]; platform/mac_os/plain_todo/Views/Appearance.swift; platform/mac_os/plain_todo/Views/DropboxSettings.swift; platform/mac_os/plain_todo/Views/MainWindow.swift [DockBadge]; platform/mac_os/plain_todo/Domain/TaskEditing.swift [applyingDefaults] -->
 
 **Settings > Storage** shows the **Location** (**On This Mac**, **iCloud
 Drive**, or **Dropbox**), the **Task file**, and the **Archive**. Its buttons
@@ -977,6 +949,10 @@ filename to keep an existing export.
 
 ## Commands and Shortcuts
 
+On Windows and Mac, choose **Help > Keyboard Shortcuts** to see every
+shortcut in a **Keyboard Shortcuts** window. The window reads its list from
+the app's menus each time it opens, so it always matches them.
+
 | Windows action (in development) | Shortcut |
 | --- | --- |
 | Add task | Ctrl+N |
@@ -986,8 +962,9 @@ filename to keep an existing export.
 | Export | Ctrl+E |
 | Archive completed | Ctrl+Shift+A |
 | Settings | Ctrl+, |
+| Keyboard Shortcuts | Ctrl+/ |
 | Exit | Ctrl+Q |
-<!-- Verified from: platform/windows/plain_todo/ui/gui/views/menu_bar/main_menu.py -->
+<!-- Verified from: platform/windows/plain_todo/ui/gui/views/menu_bar/main_menu.py; platform/windows/plain_todo/ui/gui/shortcuts.py -->
 
 | Mac action | Shortcut |
 | --- | --- |
@@ -1004,7 +981,8 @@ filename to keep an existing export.
 | Search tasks | Command-F |
 | Show or hide task details | Option-Command-I |
 | Settings | Command-Comma |
-<!-- Verified from: platform/mac_os/plain_todo/Views/TaskCommands.swift; platform/mac_os/plain_todo/Views/TaskListView.swift; platform/mac_os/plain_todo/Views/HelpViews.swift [FormatGuideView]; platform/mac_os/plain_todo/Views/MainWindow.swift -->
+| Keyboard Shortcuts | Command-Slash |
+<!-- Verified from: platform/mac_os/plain_todo/Views/KeyboardShortcutsView.swift; platform/mac_os/plain_todo/Views/TaskCommands.swift; platform/mac_os/plain_todo/Views/TaskListView.swift; platform/mac_os/plain_todo/Views/MainWindow.swift -->
 
 Android and iPhone have no keyboard shortcuts. On both, submit the add box
 with the keyboard's done or submit key, or tap the plus button. On Android,
