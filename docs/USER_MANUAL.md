@@ -1,6 +1,6 @@
 ---
-last_updated: 2026-12-14
-version: 6.6.0
+last_updated: 2026-12-15
+version: 6.6.1
 product_versions:
   windows: "1.1.0"
   ios: "1.4.1"
@@ -22,7 +22,7 @@ command-line interface.
 
 | Platform | Status |
 | --- | --- |
-| Android | Released on Google Play, version 1.4.0. |
+| Android | Released on Google Play, version 1.4.1. |
 | Windows | Released on GitHub, version 1.1.0. |
 | iPhone | Released on the App Store as **PlainTodoText**, version 1.4.1. |
 | Mac | Released on the App Store as **PlainTodoText**, version 1.0.0. |
