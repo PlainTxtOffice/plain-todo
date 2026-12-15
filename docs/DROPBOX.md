@@ -1,5 +1,5 @@
 ---
-last_updated: 2026-12-13
+last_updated: 2026-12-14
 version: 1.4.1
 ---
 
@@ -14,10 +14,8 @@ synced local folder.
 | Platform | Status |
 | --- | --- |
 | Android | Released on Google Play. |
-| Windows | In development; no public download yet. |
-| iPhone | Released on the App Store as Plain Todo Text. |
-
-The Windows section describes that app as it is being built.
+| Windows | Released on GitHub. |
+| iPhone | Released on the App Store as PlainTodoText. |
 
 ## Before connecting
 
@@ -103,8 +101,8 @@ not need to authorize again while the dialog stays open. **Cancel** leaves the
 saved connection unchanged. Browser sign-in times out after three minutes.
 
 The refresh token is stored in Windows Credential Manager. Settings contain
-the app key, file paths, and a credential reference, not the token. A portable
-copy moved to another Windows account or computer needs a new sign-in.
+the app key, file paths, and a credential reference, not the token. Each
+Windows account and computer needs its own sign-in.
 
 ## Connect on iPhone
 

@@ -1,6 +1,6 @@
 ---
 last_updated: 2026-12-14
-version: 6.5.0
+version: 6.6.0
 product_versions:
   windows: "1.1.0"
   ios: "1.4.1"
@@ -23,21 +23,17 @@ command-line interface.
 | Platform | Status |
 | --- | --- |
 | Android | Released on Google Play, version 1.4.0. |
-| Windows (in development) | In development. No public download yet. |
-| iPhone | Released on the App Store as **PlainTodoText**, version 1.4.0. |
+| Windows | Released on GitHub, version 1.1.0. |
+| iPhone | Released on the App Store as **PlainTodoText**, version 1.4.1. |
 | Mac | Released on the App Store as **PlainTodoText**, version 1.0.0. |
 <!-- Verified from: platform/android/app/build.gradle.kts; https://play.google.com/store/apps/details?id=com.plaintxtoffice.plaintodo; https://apps.apple.com/app/id6837185055; platform/mac_os/plain_todo.xcodeproj/project.xcproj -->
 
-The Windows instructions in this manual describe that app as it is being
-built. Details can change before it is released.
-
 Every app can keep its tasks on the device or connect directly to Dropbox.
 Android also opens a file you choose with the system file picker. The Windows
-app (in development) works with a local file. iPhone supports app storage, a
-file imported through Files, or the app's iCloud Drive location. The Mac app
-opens a file you choose or the same iCloud Drive file as iPhone. Windows (in
-development) notes are separate local data; they do not travel with your
-ordinary task file.
+app works with a local file. iPhone supports app storage, a file imported
+through Files, or the app's iCloud Drive location. The Mac app opens a file you
+choose or the same iCloud Drive file as iPhone. Windows notes are separate local
+data; they do not travel with your ordinary task file.
 <!-- Verified from: platform/android/app/src/main/kotlin/com/plaintxtoffice/plaintodo/storage/TodoStorage.kt; platform/android/app/src/main/kotlin/com/plaintxtoffice/plaintodo/storage/TodoFileStore.kt; platform/windows/plain_todo/bootstrap.py; platform/windows/plain_todo/config/path_handler.py; platform/ios/plain_todo/Storage/TodoFileStore.swift; platform/ios/plain_todo/Storage/TodoStorage.swift; platform/mac_os/plain_todo/Storage/StorageController.swift -->
 
 ## Installation and Setup
@@ -47,7 +43,7 @@ ordinary task file.
 | Platform | Verified requirements |
 | --- | --- |
 | Android | Android 8.0 or later. |
-| Windows (in development) | A writable data location. A minimum Windows version has not been set. |
+| Windows | 64-bit Windows 10 version 1809 or later, or Windows 11. Administrator approval to install. |
 | iPhone | iOS 18.5 or later. The app target is configured for iPhone. |
 | Mac | macOS 26.0 or later. |
 | Direct Dropbox on any platform | Internet access, a Dropbox account, and an existing task file in Dropbox. PlainTodoText includes its app identity. |
@@ -92,11 +88,27 @@ The app asks for no account. It can open only the files you choose and its own
 folder in iCloud Drive.
 <!-- Verified from: https://apps.apple.com/app/id6837185055; dev-docs/store_listings/mac_app_store.md; platform/mac_os/plain_todo.entitlements -->
 
-### Check Windows availability (in development)
+### Install on Windows
 
-The Windows app is in development. There is no public installer yet, so there
-are no installation steps for it.
-<!-- Verified from: README.md -->
+1. Open the
+   [latest PlainTodoText release on GitHub](https://github.com/PlainTxtOffice/plain-todo/releases/latest)
+   on your PC.
+1. Under **Assets**, click `plain-todo-setup.exe` to download it.
+1. Open the downloaded file and follow the steps: **Next**, **Next**, then
+   **Install**.
+1. When Windows asks for permission, check that the publisher is **Plain Text
+   Office LLC**, then click **Yes**.
+1. Open **PlainTodoText** from the Start menu. An empty task list opens, ready
+   for your first task.
+
+The installer adds the app for everyone who uses the PC. The app asks for no
+account. To use a task file you already have, see
+[Choose a file on Windows](#choose-a-file-on-windows).
+
+To remove the app, open **Settings > Apps > Installed apps** in Windows, find
+**PlainTodoText**, and choose **Uninstall**. Your tasks and settings stay on the
+PC.
+<!-- Verified from: platform/windows/dev-docs/packaging/advanced_installer/plain-todo.aip; dev-docs/release_notes/windows-v1.1.0.md -->
 
 ### Choose your first task file
 
@@ -117,16 +129,16 @@ saved directly to it. If you skip linking an archive, archived tasks are
 stored in the app.
 <!-- Verified from: platform/android/app/src/main/kotlin/com/plaintxtoffice/plaintodo/ui/sheets/FirstLaunchDialog.kt; platform/android/app/src/main/kotlin/com/plaintxtoffice/plaintodo/ui/TodoAppScreen.kt; platform/android/app/src/main/kotlin/com/plaintxtoffice/plaintodo/viewmodel/TodoListViewModel.kt [seedStarterTasksIfNeeded]; platform/android/app/src/main/kotlin/com/plaintxtoffice/plaintodo/storage/TodoFileStore.kt -->
 
-#### Choose a file on Windows (in development)
+#### Choose a file on Windows
 
 1. Open **Edit > Settings...**.
 1. Use **Browse...** beside **Todo file** to select an existing text file.
 1. Click **Save**.
 1. Restart PlainTodoText when prompted.
 
-Create an empty UTF-8 `todo.txt` in your chosen folder first if you want to
-start a new list. The default location is `data/todo.txt` under the app's data
-root. A missing local file triggers a prompt to locate it.
+You do not need to choose a file to start: the app creates an empty `todo.txt`
+in its own data folder the first time it opens. If a file you chose is later
+missing, the app asks you to locate it.
 <!-- Verified from: platform/windows/plain_todo/ui/gui/views/settings/settings_dialog.py; platform/windows/plain_todo/config/settings.py; platform/windows/plain_todo/ui/gui/views/root_window/window.py -->
 
 #### Choose a file on iPhone
@@ -194,7 +206,7 @@ offline queue or local copy of the Dropbox task file, so an internet
 connection is required while connected.
 <!-- Verified from: platform/android/app/src/main/kotlin/com/plaintxtoffice/plaintodo/storage/dropbox/DropboxCredentials.kt; platform/android/app/src/main/kotlin/com/plaintxtoffice/plaintodo/storage/dropbox/DropboxTaskStore.kt -->
 
-#### Connect Windows to Dropbox (in development)
+#### Connect Windows to Dropbox
 
 1. Prepare an existing UTF-8 task file in Dropbox and choose a different archive
    path. For example, use `/documents/todo/todo.txt` and
@@ -214,8 +226,8 @@ folder must exist.
 <!-- Verified from: docs/DROPBOX.md; platform/windows/plain_todo/ui/gui/views/settings/dropbox_dialog.py -->
 
 Dropbox credentials are stored in Windows Credential Manager. Settings contain
-a credential reference, not the refresh token. A portable copy moved to another
-computer needs to connect again.
+a credential reference, not the refresh token. Connect
+again on each PC you use.
 <!-- Verified from: docs/DROPBOX.md -->
 
 To go back, choose **Disconnect and use local file** in the same dialog. This
@@ -317,10 +329,10 @@ so there is nothing to save before leaving. Leave the app with the system Home
 or Back gesture.
 <!-- Verified from: platform/android/app/src/main/kotlin/com/plaintxtoffice/plaintodo/ui/TodoAppScreen.kt; platform/android/app/src/main/kotlin/com/plaintxtoffice/plaintodo/viewmodel/TodoListViewModel.kt [commit, requestReload]; platform/android/app/src/main/res/values/strings.xml -->
 
-### Open and close Windows (in development)
+### Open and close Windows
 
-Development builds start from `PlainTodo.exe`.
-<!-- Verified from: platform/windows/scripts/nuitka/standalone.ps1 -->
+Open **PlainTodoText** from the Start menu.
+<!-- Verified from: platform/windows/dev-docs/packaging/advanced_installer/plain-todo.aip -->
 
 Choose **File > Exit** or close the window to quit. Unsaved editor changes
 trigger **Save**, **Discard**, and **Cancel** choices. **Cancel** leaves the
@@ -344,7 +356,7 @@ the edit sheet uses **Save** and **Cancel**. Choose
 
 ## Getting Around
 
-| Area | Android | Windows (in development) | iPhone |
+| Area | Android | Windows | iPhone |
 | --- | --- | --- | --- |
 | Task list | Tap a row to view the task; use its checkbox to toggle completion. The three-dot button, or a long press, opens **Complete** or **Uncomplete**, **View**, **Edit**, and **Delete**. | Select a row to edit; use its checkbox to toggle completion. | Tap a row to view the task; use its checkbox to toggle completion. A long press opens **Complete** or **Uncomplete**, **View**, **Edit**, and **Delete**. |
 | Add tasks | Type into the box at the bottom and tap the plus button. | **+ Add Task** or **Edit > Add Task...** opens a separate dialog. | Type into the bottom input and tap the plus button. |
@@ -415,7 +427,7 @@ task is being saved, pressing the done key again does nothing, and anything you
 type meanwhile stays in the box.
 <!-- Verified from: platform/android/app/src/main/kotlin/com/plaintxtoffice/plaintodo/ui/TodoAppScreen.kt [AddTaskBar]; platform/android/app/src/main/kotlin/com/plaintxtoffice/plaintodo/ui/components/SuggestionBar.kt; platform/android/app/src/main/kotlin/com/plaintxtoffice/plaintodo/viewmodel/TodoListViewModel.kt [addWithSettings] -->
 
-#### Add a task on Windows (in development)
+#### Add a task on Windows
 
 1. Choose **+ Add Task**.
 1. Enter the task title.
@@ -476,15 +488,15 @@ save fails, the reason appears at the bottom of the screen and your changes
 stay in place.
 <!-- Verified from: platform/android/app/src/main/kotlin/com/plaintxtoffice/plaintodo/ui/sheets/EditTaskDialog.kt; platform/android/app/src/main/kotlin/com/plaintxtoffice/plaintodo/ui/components/TaskRow.kt -->
 
-#### Edit a task on Windows (in development) and iPhone
+#### Edit a task on Windows and iPhone
 
 | Platform | Procedure |
 | --- | --- |
-| Windows (in development) | Select a task, change its fields, then click **Save Changes**. Leaving unsaved edits prompts you to save, discard, or cancel. |
+| Windows | Select a task, change its fields, then click **Save Changes**. Leaving unsaved edits prompts you to save, discard, or cancel. |
 | iPhone | Swipe from the leading edge and choose **Edit**, or long-press and choose **Edit**. Update the text, priority, projects, contexts, due date, or threshold date, then tap **Save**. Tap a project or context chip to add or remove it. **Cancel** abandons the edit. |
 <!-- Verified from: platform/windows/plain_todo/ui/gui/views/root_window/panes/task_view.py; platform/windows/plain_todo/ui/gui/views/root_window/panes/task_editor.py; platform/ios/plain_todo/ContentView.swift; platform/ios/plain_todo/Views/EditTaskSheet.swift -->
 
-In the Windows (in development) due-date calendar, **Today** sets the due date
+In the Windows due-date calendar, **Today** sets the due date
 to today and closes the calendar, the same as clicking today's date. On iPhone,
 **Today** shows the current month and selects today's date, **Done** accepts the
 selection, **Clear** removes a date, and **Cancel** leaves it unchanged.
@@ -538,7 +550,7 @@ click one to select it.
 | Platform | Procedure |
 | --- | --- |
 | Android | Tap the task's checkbox, or open the task's menu and choose **Complete** or **Uncomplete**. |
-| Windows (in development) | Click the task checkbox, or select the task and choose **Edit > Toggle Complete**. |
+| Windows | Click the task checkbox, or select the task and choose **Edit > Toggle Complete**. |
 | iPhone | Tap the task's checkbox, or long-press the task and choose **Complete** or **Uncomplete**. VoiceOver offers both as actions on the task. |
 | Mac | Click the task's checkbox, or select one or more tasks and press **Command-Return** or choose **Task > Complete Task** or **Reopen Task**. |
 <!-- Verified from: platform/android/app/src/main/kotlin/com/plaintxtoffice/plaintodo/ui/components/TaskRow.kt; platform/windows/plain_todo/ui/gui/views/menu_bar/main_menu.py; platform/windows/plain_todo/ui/gui/views/root_window/panes/task_view.py; platform/ios/plain_todo/Views/TaskRowView.swift -->
@@ -572,21 +584,20 @@ are already completed, they are reopened.
 
 ### Delete a task
 
-1. On Android, open the task's menu and choose **Delete**. On Windows (in
-   development), select the task and choose **Edit > Delete Task**. On iPhone,
+1. On Android, open the task's menu and choose **Delete**. On Windows,
+   select the task and choose **Edit > Delete Task**. On iPhone,
    swipe left on the row and choose **Delete**. On Mac, select one or more
    tasks and press Delete or **Command-Delete**, or choose
    **Task > Delete Task…**.
 1. Review the confirmation.
 1. Confirm deletion, or choose **Cancel** to keep the task.
 
-Android, iPhone, and Mac show the task text in the confirmation. Windows (in
-development) defaults the confirmation to **Cancel**. Deleting removes the task
-from the working file; use completion and archiving if you want to keep it in
-`done.txt`.
+Android, iPhone, and Mac show the task text in the confirmation. Windows
+defaults the confirmation to **Cancel**. Deleting removes the task from the
+working file; use completion and archiving if you want to keep it in `done.txt`.
 <!-- Verified from: platform/android/app/src/main/kotlin/com/plaintxtoffice/plaintodo/ui/TodoAppScreen.kt; platform/windows/plain_todo/ui/gui/views/root_window/panes/task_view.py [delete_selected]; platform/ios/plain_todo/ContentView.swift; platform/mac_os/plain_todo/Views/MainWindow.swift; platform/mac_os/plain_todo/Views/TaskCommands.swift; platform/mac_os/plain_todo/Views/TaskListView.swift -->
 
-### Recover earlier task text on Windows (in development)
+### Recover earlier task text on Windows
 
 In **Edit > Settings**, select **Keep task text history on this PC** and save.
 Recording starts off. Once enabled, editing, deleting, completing or reopening
@@ -607,13 +618,13 @@ recover previously recorded text.
 | Platform | Sort choices | Group choices |
 | --- | --- | --- |
 | Android | Priority; Due; Priority, then Due; Due, then Priority | None, Priority, Due, Project, Context |
-| Windows (in development) | Completion, Due Date, Priority, Created Date, Alphabetical, Project, Context | None, Completion, Due Date, Priority, Project, Context |
+| Windows | Completion, Due Date, Priority, Created Date, Alphabetical, Project, Context | None, Completion, Due Date, Priority, Project, Context |
 | iPhone | Priority, Due, Priority then Due, Due then Priority | None, Priority, Due, Project, Context |
 | Mac | Priority; Due Date; Priority, Then Due Date; Due Date, Then Priority; Creation Date; File Order | None, Priority, Due Date, Project, Context |
 <!-- Verified from: platform/android/app/src/main/kotlin/com/plaintxtoffice/plaintodo/viewmodel/TodoListViewModel.kt [Sort, Grouping]; platform/windows/plain_todo/ui/gui/views/menu_bar/view_menu.py; platform/ios/plain_todo/Views/TaskListView.swift [TaskListControls] -->
 
 Android and iPhone start with **Priority** sorting and no grouping; their sort
-and group choices last until the app is closed. Windows (in development) starts
+and group choices last until the app is closed. Windows starts
 with **Completion** sorting, no grouping, and **Show todo.txt Lines** enabled;
 these choices are saved.
 <!-- Verified from: platform/android/app/src/main/kotlin/com/plaintxtoffice/plaintodo/viewmodel/TodoListViewModel.kt [TodoListUiState]; platform/windows/plain_todo/config/settings.py; platform/windows/plain_todo/ui/gui/views/root_window/panes/task_view.py; platform/ios/plain_todo/ViewModels/TodoListViewModel.swift -->
@@ -636,7 +647,7 @@ several projects or contexts appears under each of them. The sidebar and the
 search field narrow the list before it is sorted and grouped.
 <!-- Verified from: platform/mac_os/plain_todo/Views/MainWindow.swift [SortPicker, GroupPicker]; platform/mac_os/plain_todo/Domain/TaskArrangement.swift; platform/mac_os/plain_todo/ViewModels/TodoListModel.swift -->
 
-On Windows (in development), task rows highlight priorities in gold, `+projects`
+On Windows, task rows highlight priorities in gold, `+projects`
 in green, `@contexts` in blue, and due dates in coral. Other dates use gray.
 Colors adapt to light and dark themes. Selected rows use the theme's selection
 text color for readability, and completed tasks use strikethrough. Highlighting
@@ -673,7 +684,7 @@ the app reports that archiving may be partly complete, review both files, then
 close and reopen the app before archiving again.
 <!-- Verified from: platform/android/app/src/main/kotlin/com/plaintxtoffice/plaintodo/storage/dropbox/DropboxTaskStore.kt [archive]; platform/android/app/src/main/kotlin/com/plaintxtoffice/plaintodo/api/dropbox/DropboxError.kt -->
 
-#### Archive tasks on Windows (in development)
+#### Archive tasks on Windows
 
 1. Choose **File > Archive Completed**.
 1. Review the completed-task count and destination.
@@ -739,7 +750,7 @@ Dropbox connection when Dropbox reports a newer version or does not confirm a
 save.
 <!-- Verified from: platform/android/app/src/main/kotlin/com/plaintxtoffice/plaintodo/ui/TodoAppScreen.kt; platform/android/app/src/main/kotlin/com/plaintxtoffice/plaintodo/ui/sheets/SettingsDialog.kt; platform/android/app/src/main/kotlin/com/plaintxtoffice/plaintodo/storage/TodoFileStore.kt [save]; platform/android/app/src/main/kotlin/com/plaintxtoffice/plaintodo/viewmodel/TodoListViewModel.kt [saveInternal] -->
 
-#### Reload on Windows (in development)
+#### Reload on Windows
 
 Choose **File > Reload Tasks**. Resolve any unsaved edits first.
 Local-file changes can also trigger a reload prompt. Accepting that prompt
@@ -804,7 +815,7 @@ Dropbox path, and its **Location**: **App Storage**, **External File**, or
 buttons are described under [Importing and Exporting](#importing-and-exporting).
 <!-- Verified from: platform/android/app/src/main/kotlin/com/plaintxtoffice/plaintodo/ui/sheets/SettingsDialog.kt; platform/android/app/src/main/kotlin/com/plaintxtoffice/plaintodo/storage/TodoFileStore.kt [storageTypeLabel]; platform/android/app/src/main/kotlin/com/plaintxtoffice/plaintodo/storage/TodoStorage.kt [storageTypeLabel] -->
 
-### Adjust Windows preferences (in development)
+### Adjust Windows preferences
 
 Open **Edit > Settings...**, make changes, then choose **Save**.
 **Cancel** abandons changes. Preferences are persisted in `settings.json`
@@ -915,7 +926,7 @@ direct Dropbox connection is active.
 | Platform | Procedure |
 | --- | --- |
 | Android | Open **Settings** and tap **Import a TODO.txt File**, then select a text file in the system file picker. |
-| Windows (in development) | Select the file through **Edit > Settings...** and restart. |
+| Windows | Select the file through **Edit > Settings...** and restart. |
 | iPhone | Use **Settings > Import a TODO.txt File**. |
 | Mac | Choose **File > Open todo.txt…** (**Command-O**) to open an existing file, or **File > New todo.txt File…** (**Shift-Command-N**) to create one. |
 <!-- Verified from: platform/android/app/src/main/kotlin/com/plaintxtoffice/plaintodo/ui/sheets/SettingsDialog.kt; platform/android/app/src/main/kotlin/com/plaintxtoffice/plaintodo/ui/TodoAppScreen.kt; platform/windows/plain_todo/ui/gui/views/settings/settings_dialog.py; platform/ios/plain_todo/Views/SettingsSheet.swift -->
@@ -936,13 +947,13 @@ a direct Dropbox connection is active.
 ### Export a plain-text copy
 
 1. On Android or iPhone, choose **Settings > Export TODO.txt Copy**. On
-   Windows (in development), choose **File > Export...**. On Mac, choose
+   Windows, choose **File > Export...**. On Mac, choose
    **File > Export Copy…** or press **Shift-Command-E**.
 1. Choose the destination and file name. Android suggests `todo.txt`.
 1. Finish the save dialog.
 
 Export produces a plain-text copy of the working task file. It does not change
-the working file. Windows (in development) local notes are not included. On
+the working file. Windows local notes are not included. On
 Windows, the selected output file is replaced rather than merged; choose a new
 filename to keep an existing export.
 <!-- Verified from: platform/android/app/src/main/kotlin/com/plaintxtoffice/plaintodo/ui/TodoAppScreen.kt [exportTodoLauncher]; platform/android/app/src/main/kotlin/com/plaintxtoffice/plaintodo/storage/TodoFileStore.kt [exportText]; platform/windows/plain_todo/ui/gui/views/root_window/panes/task_view.py [export_tasks]; platform/ios/plain_todo/ContentView.swift [exportCurrentFile]; platform/mac_os/plain_todo/Views/FilePanels.swift [export]; platform/mac_os/plain_todo/Views/TaskCommands.swift -->
@@ -953,7 +964,7 @@ On Windows and Mac, choose **Help > Keyboard Shortcuts** to see every
 shortcut in a **Keyboard Shortcuts** window. The window reads its list from
 the app's menus each time it opens, so it always matches them.
 
-| Windows action (in development) | Shortcut |
+| Windows action | Shortcut |
 | --- | --- |
 | Add task | Ctrl+N |
 | Toggle selected task completion | Ctrl+Enter |
@@ -1026,18 +1037,10 @@ the line you changed was also changed elsewhere, your change is not saved and
 the list reloads.
 <!-- Verified from: platform/android/app/src/main/kotlin/com/plaintxtoffice/plaintodo/storage/TodoFileStore.kt [load, save]; platform/android/app/src/main/kotlin/com/plaintxtoffice/plaintodo/viewmodel/TodoListViewModel.kt [saveInternal] -->
 
-#### Locate your data on Windows (in development)
+#### Locate your data on Windows
 
-| Windows distribution | App data root |
-| --- | --- |
-| Installed app | `%LOCALAPPDATA%/todo-txt/` |
-| Portable app | `todo-txt-data/` beside the executable |
-| Portable location is not writable | Falls back to `%LOCALAPPDATA%/todo-txt/` |
-<!-- Verified from: platform/windows/plain_todo/config/path_handler.py -->
-
-Builds before 2026-10-28 used `Todo Txt/` and `Todo Txt-data/`. The app renames
-an old folder to the new name on first launch when the new folder does not
-exist yet.
+The app keeps its data in `%LOCALAPPDATA%/todo-txt/`, called the data root
+below.
 <!-- Verified from: platform/windows/plain_todo/config/path_handler.py -->
 
 The data root contains `settings.json` and local notes at `data/notes.json`.
@@ -1106,7 +1109,7 @@ This diagram shows where each part sits in a task line. The
 
 Keep a meaningful title. Android, iPhone, and Mac offer None and A–E in their
 priority controls; other uppercase priority letters can be typed in a task line.
-Priority selection on Windows (in development) follows the configured range.
+Priority selection on Windows follows the configured range.
 Formatting features in the file do not necessarily have dedicated controls on
 every platform.
 <!-- Verified from: platform/android/app/src/main/kotlin/com/plaintxtoffice/plaintodo/ui/sheets/EditTaskDialog.kt; platform/android/app/src/main/kotlin/com/plaintxtoffice/plaintodo/ui/sheets/SettingsDialog.kt; platform/windows/plain_todo/ui/gui/views/root_window/task_fields.py; platform/ios/plain_todo/Views/SettingsSheet.swift; platform/ios/plain_todo/Views/EditTaskSheet.swift; platform/ios/plain_todo/Domain/TodoParser.swift -->
@@ -1124,14 +1127,14 @@ them in the file.
 ### Understand synchronization and conflicts
 
 A task file opened through the Android file picker, the iPhone Files picker, or
-a Dropbox-synced folder on Windows (in development) is an ordinary file to Plain
-Todo; its provider decides when and how it synchronizes. Direct Dropbox mode
-instead reads and writes through Dropbox and requires connectivity; it has no
-offline write queue or local copy of the tasks. Other editors and devices may
-still generate Dropbox conflicted copies.
+a Dropbox-synced folder on Windows is an ordinary file to PlainTodoText; its
+provider decides when and how it synchronizes. Direct Dropbox mode instead reads
+and writes through Dropbox and requires connectivity; it has no offline write
+queue or local copy of the tasks. Other editors and devices may still generate
+Dropbox conflicted copies.
 <!-- Verified from: docs/DROPBOX.md; platform/android/app/src/main/kotlin/com/plaintxtoffice/plaintodo/storage/TodoFileStore.kt; platform/android/app/src/main/kotlin/com/plaintxtoffice/plaintodo/storage/dropbox/DropboxTaskStore.kt -->
 
-On Windows (in development), archiving to a local `done.txt` re-reads the file
+On Windows, archiving to a local `done.txt` re-reads the file
 just before saving. If another program, such as Dropbox sync or a text editor,
 changed it in the meantime, the new lines are added to its current text, so
 that change is kept. If the file keeps changing, the app stops with a message
@@ -1164,7 +1167,7 @@ not saved and the list reloads. On Mac, any line with text is listed as a
 task, and a line you do not edit is written back unchanged.
 <!-- Verified from: platform/mac_os/plain_todo/Domain/TodoDocument.swift; platform/mac_os/plain_todo/Storage/LocalTaskStore.swift; platform/mac_os/plain_todo/Storage/FileCoordination.swift; platform/mac_os/plain_todo/Domain/TodoParser.swift; platform/mac_os/plain_todo/ViewModels/TodoListModel.swift [commit] -->
 
-Windows (in development) notes are associated with the task's creation date and
+Windows notes are associated with the task's creation date and
 title. Renaming a task outside the app can leave an old note without its task.
 <!-- Verified from: platform/windows/plain_todo/adapters/storage/notes.py -->
 
@@ -1184,10 +1187,10 @@ title. Renaming a task outside the app can leave an old note without its task.
 | A Dropbox file changed since loading | Reload, review the current list, and repeat only the edits still needed. |
 | A Dropbox write has an uncertain result | Reload before retrying; check whether the intended change is already present. |
 | Archiving reports a partial or uncertain result | Review both task and archive files before restarting and retrying to avoid duplicate archive entries. |
-| Windows (in development) says the todo file is missing | Select an existing file in **Settings**, save, and restart. |
-| Windows (in development) cannot load Dropbox tasks | Check connectivity and the connection paths; use **Retry** or **Dropbox Connection…** in the startup error dialog. |
-| Windows (in development) warns about conflicted copies | Compare the named files and preserve any needed tasks before deleting copies yourself. |
-| Windows (in development) rejects priority settings | Use single uppercase letters A–Z with the minimum alphabetically before or equal to the maximum. |
+| Windows says the todo file is missing | Select an existing file in **Settings**, save, and restart. |
+| Windows cannot load Dropbox tasks | Check connectivity and the connection paths; use **Retry** or **Dropbox Connection…** in the startup error dialog. |
+| Windows warns about conflicted copies | Compare the named files and preserve any needed tasks before deleting copies yourself. |
+| Windows rejects priority settings | Use single uppercase letters A–Z with the minimum alphabetically before or equal to the maximum. |
 | iPhone says access to the selected file was lost | Re-import the intended file in **Settings** to grant access again. |
 | iCloud cannot be enabled | Keep using the previous location; availability depends on the account and the app's iCloud configuration. |
 | iPhone archive is not beside an imported task file | Link the intended `done.txt`; without separate permission the archive uses app storage. |
@@ -1197,22 +1200,22 @@ title. Renaming a task outside the app can leave an old note without its task.
 | Mac archive is not beside the task file | Choose **File > Link done.txt…** and pick or create `done.txt` in that folder. |
 | Mac says the Dropbox file was not found | Check both paths in **Settings > Dropbox**. The task file must already exist in Dropbox. |
 | Mac says no email app is set up for feedback | Click **Use the Web Form**, or write to `feedback@plaintxtoffice.com` from any email account. |
-| Windows (in development) says no email app is set up for feedback | Click **Use the Web Form**, or write to `feedback@plaintxtoffice.com` from any email account. |
+| Windows says no email app is set up for feedback | Click **Use the Web Form**, or write to `feedback@plaintxtoffice.com` from any email account. |
 <!-- Verified from: platform/android/app/src/main/kotlin/com/plaintxtoffice/plaintodo/storage/TodoFileStore.kt [StoreException]; platform/android/app/src/main/kotlin/com/plaintxtoffice/plaintodo/api/dropbox/DropboxError.kt; platform/android/app/src/main/res/values/strings.xml; platform/windows/plain_todo/ui/gui/app.py; platform/windows/plain_todo/ui/gui/views/root_window/window.py; platform/windows/plain_todo/config/settings.py; docs/DROPBOX.md; platform/ios/plain_todo/Storage/TodoFileStore.swift; platform/mac_os/plain_todo/Storage/TaskStore.swift [TaskStoreError]; platform/mac_os/plain_todo/Dropbox/DropboxModels.swift [DropboxError]; platform/mac_os/plain_todo/Views/FeedbackView.swift; platform/windows/plain_todo/ui/gui/feedback.py; platform/ios/plain_todo/Storage/Dropbox/DropboxRevokeNotice.swift; platform/windows/plain_todo/application/dropbox_connection.py -->
 
 ## FAQ
 
 ### Which PlainTodoText apps can I download today?
 
-The Android app, from Google Play, and the iPhone and Mac apps, from the App
-Store. The Windows app is still in development.
+All of them: the Android app from Google Play, the iPhone and Mac apps from the
+App Store, and the Windows app from GitHub.
 <!-- Verified from: https://play.google.com/store/apps/details?id=com.plaintxtoffice.plaintodo; https://apps.apple.com/app/id6837185055; README.md -->
 
 ### Do I need Dropbox?
 
 No. Android and iPhone can keep the list in app storage or in a file you choose.
-The Mac app opens a file you choose anywhere on your Mac. The Windows app (in
-development) accepts a readable and writable local file.
+The Mac app opens a file you choose anywhere on your Mac. The Windows app
+accepts a readable and writable local file.
 Dropbox and iCloud are optional file-location choices.
 <!-- Verified from: platform/android/app/src/main/kotlin/com/plaintxtoffice/plaintodo/storage/TodoFileStore.kt; platform/windows/plain_todo/config/settings.py; platform/ios/plain_todo/Storage/TodoFileStore.swift; platform/mac_os/plain_todo/Storage/StorageController.swift -->
 
@@ -1248,7 +1251,7 @@ create them.
 
 ### Why are my Windows notes missing on my phone?
 
-The Windows app is in development. Its notes live in the local
+The Windows app keeps its notes in the local
 `data/notes.json`, not in `todo.txt`.
 Ordinary exports and the direct Dropbox connection do not sync those notes.
 <!-- Verified from: platform/windows/plain_todo/config/path_handler.py; docs/DROPBOX.md -->
@@ -1268,7 +1271,7 @@ folder, and Apple keeps it in step between your devices.
 
 ### How do I return Windows to a local file?
 
-In the Windows app (in development), open **File > Dropbox Connection...**,
+In the Windows app, open **File > Dropbox Connection...**,
 choose **Disconnect and use local file**, and restart. Your previous local-file
 settings are retained.
 <!-- Verified from: docs/DROPBOX.md; platform/windows/plain_todo/ui/gui/views/settings/dropbox_dialog.py -->
@@ -1278,7 +1281,7 @@ settings are retained.
 Send bug reports and feature requests to
 [feedback@plaintxtoffice.com](mailto:feedback@plaintxtoffice.com) or through the
 [feedback web form](https://plaintxtoffice.com/feedback/). The Android, iPhone,
-and Mac apps, and the Windows app (in development), also have a feedback screen
+Mac, and Windows apps also have a feedback screen
 with three actions: **Report a Bug** and **Request a Feature** draft the email
 for you, and **Use the Web Form** opens the feedback web form in your browser
 for people without an email app.
@@ -1286,7 +1289,7 @@ for people without an email app.
 | Platform | How to open feedback |
 | --- | --- |
 | Android | Tap **Send Feedback** under the add box on the home screen, in **Settings** above **About**, or on the **About** screen. |
-| Windows (in development) | Click **Send Feedback** beside **+ Add Task**, choose **Help > Send Feedback...**, or use **Send Feedback** in **Edit > Settings...** or the About window. |
+| Windows | Click **Send Feedback** beside **+ Add Task**, choose **Help > Send Feedback...**, or use **Send Feedback** in **Edit > Settings...** or the About window. |
 | iPhone | Tap **Send Feedback** under the file line on the home screen, in **Settings** above **About**, or on the **About** screen. |
 | Mac | Click **Send Feedback** in the toolbar, choose **Help > Send Feedback…**, or use **Send Feedback** in **Settings** or the About window. |
 <!-- Verified from: platform/android/app/src/main/kotlin/com/plaintxtoffice/plaintodo/ui/sheets/Feedback.kt; platform/android/app/src/main/kotlin/com/plaintxtoffice/plaintodo/ui/sheets/About.kt; platform/android/app/src/main/kotlin/com/plaintxtoffice/plaintodo/ui/sheets/SettingsDialog.kt; platform/android/app/src/main/kotlin/com/plaintxtoffice/plaintodo/ui/TodoAppScreen.kt; platform/windows/plain_todo/ui/gui/feedback.py; platform/windows/plain_todo/ui/gui/views/menu_bar/main_menu.py [_build_help_menu]; platform/windows/plain_todo/ui/gui/views/root_window/panes/task_view.py; platform/windows/plain_todo/ui/gui/views/settings/settings_dialog.py; platform/windows/plain_todo/ui/gui/views/about/dialog.py; platform/ios/plain_todo/Feedback.swift; platform/ios/plain_todo/About.swift; platform/ios/plain_todo/ContentView.swift; platform/ios/plain_todo/Views/SettingsSheet.swift; platform/mac_os/plain_todo/Views/FeedbackView.swift; platform/mac_os/plain_todo/Views/MainWindow.swift; platform/mac_os/plain_todo/Views/AboutView.swift; platform/mac_os/plain_todo/Views/SettingsView.swift; platform/mac_os/plain_todo/Views/TaskCommands.swift -->
@@ -1312,7 +1315,7 @@ that address directly. If no browser is installed, the app says so; use the
 email draft or write to that address.
 <!-- Verified from: platform/android/app/src/main/kotlin/com/plaintxtoffice/plaintodo/ui/sheets/Feedback.kt; platform/android/app/src/main/res/values/strings.xml; platform/android/app/src/main/kotlin/com/plaintxtoffice/plaintodo/ui/sheets/AppLinks.kt -->
 
-### Send feedback on Windows (in development)
+### Send feedback on Windows
 
 1. Click **Send Feedback** beside **+ Add Task**, or choose
    **Help > Send Feedback...**.
