@@ -91,7 +91,7 @@ folder in iCloud Drive.
 ### Install on Windows
 
 1. Open the
-   [latest PlainTodoText release on GitHub](https://github.com/PlainTxtOffice/plain-todo/releases/latest)
+   [latest PlainTodoText release on GitHub](https://github.com/PlainTxtOffice/plain-todo-text/releases/latest)
    on your PC.
 1. Under **Assets**, click `plain-todo-setup.exe` to download it.
 1. Open the downloaded file and follow the steps: **Next**, **Next**, then

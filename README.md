@@ -14,7 +14,7 @@
   <a href="https://play.google.com/store/apps/details?id=com.plaintxtoffice.plaintodo"><img src="https://img.shields.io/badge/platform-Android-3DDC84" alt="Platform: Android"></a>
   <a href="https://apps.apple.com/app/id6837185055"><img src="https://img.shields.io/badge/platform-iOS-555555" alt="Platform: iOS"></a>
   <a href="https://apps.apple.com/app/id6837185055"><img src="https://img.shields.io/badge/platform-macOS-555555" alt="Platform: macOS"></a>
-  <a href="https://github.com/PlainTxtOffice/plain-todo/releases/latest"><img src="https://img.shields.io/badge/platform-Windows-0078D4" alt="Platform: Windows"></a>
+  <a href="https://github.com/PlainTxtOffice/plain-todo-text/releases/latest"><img src="https://img.shields.io/badge/platform-Windows-0078D4" alt="Platform: Windows"></a>
 </p>
 <!-- rumdl-enable MD033 MD041 -->
 
@@ -83,7 +83,7 @@ readable task format.
 | Android | [Google Play](https://play.google.com/store/apps/details?id=com.plaintxtoffice.plaintodo) | Version 1.4.0. Requires Android 8.0 or later. |
 | iPhone | [App Store](https://apps.apple.com/app/id6837185055) | Version 1.4.1. Requires iOS 18.5 or later. |
 | Mac | [App Store](https://apps.apple.com/app/id6837185055) | Version 1.0.0. Requires macOS 26.0 or later. |
-| Windows | [Installer on GitHub](https://github.com/PlainTxtOffice/plain-todo/releases/latest) | Version 1.1.0. Requires 64-bit Windows 10 version 1809 or later, or Windows 11. |
+| Windows | [Installer on GitHub](https://github.com/PlainTxtOffice/plain-todo-text/releases/latest) | Version 1.1.0. Requires 64-bit Windows 10 version 1809 or later, or Windows 11. |
 
 ## User Manual
 
