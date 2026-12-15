@@ -29,7 +29,7 @@ then complete tasks or move them into a separate archive.
 <!-- rumdl-disable MD033 -->
 <p align="center">
   <a href="assets/description.svg">
-    <img src="assets/description.svg" alt="A todo.txt task line with its completion mark, priority, dates, description, and tags labeled" width="480">
+    <img src="assets/description.svg" alt="A todo.txt task line with its completion mark, priority, dates, description, and tags labeled" width="100%">
   </a>
 </p>
 <!-- rumdl-enable MD033 -->

@@ -1,12 +1,12 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 200" role="img" aria-labelledby="title desc">
+<svg xmlns="http://www.w3.org/2000/svg" width="1440" height="312" viewBox="0 22 720 156" role="img" aria-labelledby="title desc">
   <title id="title">Parts of a todo.txt task line</title>
   <desc id="desc">A completed task line with its completion mark, priority, completion date, creation date, description, project tag, context tag, and key:value tag labeled.</desc>
   <style>
     .line { font-family: Consolas, Menlo, "DejaVu Sans Mono", monospace; font-size: 15px; fill: #111111; }
-    .label { font-family: "Segoe UI", Roboto, Helvetica, Arial, sans-serif; font-size: 12px; fill: #111111; text-anchor: middle; }
+    .label { font-family: "Segoe UI", Roboto, Helvetica, Arial, sans-serif; font-size: 14px; fill: #111111; text-anchor: middle; }
     .mark { fill: none; stroke: #444444; stroke-width: 1.2; }
   </style>
-  <rect width="720" height="200" fill="#ffffff"/>
+  <rect y="22" width="720" height="156" fill="#ffffff"/>
   <text class="line" x="45" y="105" textLength="630" lengthAdjust="spacingAndGlyphs" xml:space="preserve">x (A) 2026-11-12 2026-11-01 Call dentist +Health @phone due:2026-11-20</text>
 
   <!-- Brackets above the line -->
