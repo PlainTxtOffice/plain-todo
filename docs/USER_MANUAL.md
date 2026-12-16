@@ -1,6 +1,6 @@
 ---
-last_updated: 2026-12-15
-version: 6.6.1
+last_updated: 2026-12-16
+version: 6.7.0
 product_versions:
   windows: "1.1.0"
   ios: "1.4.1"
@@ -23,7 +23,7 @@ command-line interface.
 | Platform | Status |
 | --- | --- |
 | Android | Released on Google Play, version 1.4.1. |
-| Windows | Released on GitHub, version 1.1.0. |
+| Windows | Released on the Microsoft Store and GitHub, version 1.1.0. |
 | iPhone | Released on the App Store as **PlainTodoText**, version 1.4.1. |
 | Mac | Released on the App Store as **PlainTodoText**, version 1.0.0. |
 <!-- Verified from: platform/android/app/build.gradle.kts; https://play.google.com/store/apps/details?id=com.plaintxtoffice.plaintodo; https://apps.apple.com/app/id6837185055; platform/mac_os/plain_todo.xcodeproj/project.xcproj -->
@@ -90,6 +90,23 @@ folder in iCloud Drive.
 
 ### Install on Windows
 
+You can get the same app from the Microsoft Store or as an installer from
+GitHub. The Microsoft Store version is a paid download that helps support our
+open source projects, and it updates automatically. The installer is available
+at no cost.
+
+#### Install from the Microsoft Store
+
+1. Open
+   [PlainTodoText on the Microsoft Store](https://apps.microsoft.com/detail/9N09CJ6V9JWB)
+   on your PC.
+1. Buy and install the app. Windows may ask you to sign in with your Microsoft
+   account.
+1. Open **PlainTodoText** from the Start menu. An empty task list opens, ready
+   for your first task.
+
+#### Install from GitHub
+
 1. Open the
    [latest PlainTodoText release on GitHub](https://github.com/PlainTxtOffice/plain-todo-text/releases/latest)
    on your PC.
@@ -101,13 +118,21 @@ folder in iCloud Drive.
 1. Open **PlainTodoText** from the Start menu. An empty task list opens, ready
    for your first task.
 
-The installer adds the app for everyone who uses the PC. The app asks for no
-account. To use a task file you already have, see
-[Choose a file on Windows](#choose-a-file-on-windows).
+The installer adds the app for everyone who uses the PC.
+
+#### Use or remove the app
+
+PlainTodoText itself asks for no account. To use a task file you already have,
+see [Choose a file on Windows](#choose-a-file-on-windows).
+
+If you installed from the Microsoft Store, copy your task file to a folder of
+your own, such as Documents, before you remove the app. Windows deletes the
+app's data folder with it, including the default task file, notes, and settings.
+Task files you keep in your own folders stay. If you used the installer, your
+tasks and settings stay on the PC.
 
 To remove the app, open **Settings > Apps > Installed apps** in Windows, find
-**PlainTodoText**, and choose **Uninstall**. Your tasks and settings stay on the
-PC.
+**PlainTodoText**, and choose **Uninstall**.
 <!-- Verified from: platform/windows/dev-docs/packaging/advanced_installer/plain-todo.aip; dev-docs/release_notes/windows-v1.1.0.md -->
 
 ### Choose your first task file
@@ -1039,8 +1064,12 @@ the list reloads.
 
 #### Locate your data on Windows
 
-The app keeps its data in `%LOCALAPPDATA%/todo-txt/`, called the data root
-below.
+The app keeps its data in one folder, called the data root below:
+
+| Setup | Data root |
+| --- | --- |
+| Installer from GitHub | `%LOCALAPPDATA%/todo-txt/` |
+| Microsoft Store | `%LOCALAPPDATA%/Packages/<the app's package folder>/LocalCache/Local/todo-txt/` |
 <!-- Verified from: platform/windows/plain_todo/config/path_handler.py -->
 
 The data root contains `settings.json` and local notes at `data/notes.json`.

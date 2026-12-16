@@ -1,4 +1,4 @@
-<!-- last_updated: 2026-12-15 -->
+<!-- last_updated: 2026-12-16 -->
 
 <!-- Authoring guidance: dev-docs/specs/README_SPEC.instructions.md -->
 <!-- rumdl-disable MD033 MD041 -->
@@ -83,6 +83,7 @@ readable task format.
 | Android | [Google Play](https://play.google.com/store/apps/details?id=com.plaintxtoffice.plaintodo) | Version 1.4.1. Requires Android 8.0 or later. |
 | iPhone | [App Store](https://apps.apple.com/app/id6837185055) | Version 1.4.1. Requires iOS 18.5 or later. |
 | Mac | [App Store](https://apps.apple.com/app/id6837185055) | Version 1.0.0. Requires macOS 26.0 or later. |
+| Windows | [Microsoft Store](https://apps.microsoft.com/detail/9N09CJ6V9JWB) | Version 1.1.0, with automatic updates. A paid download that helps support our open source projects. Requires 64-bit Windows 10 version 1809 or later, or Windows 11. |
 | Windows | [Installer on GitHub](https://github.com/PlainTxtOffice/plain-todo-text/releases/latest) | Version 1.1.0. Requires 64-bit Windows 10 version 1809 or later, or Windows 11. |
 
 ## User Manual
