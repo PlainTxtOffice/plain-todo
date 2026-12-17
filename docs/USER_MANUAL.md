@@ -1,8 +1,8 @@
 ---
-last_updated: 2026-12-16
-version: 6.7.0
+last_updated: 2026-12-17
+version: 6.8.0
 product_versions:
-  windows: "1.1.0"
+  windows: "1.1.1"
   ios: "1.4.1"
   android: "1.4.1"
   mac_os: "1.1.0"
@@ -23,7 +23,7 @@ command-line interface.
 | Platform | Status |
 | --- | --- |
 | Android | Released on Google Play, version 1.4.1. |
-| Windows | Released on the Microsoft Store and GitHub, version 1.1.0. |
+| Windows | Released on the Microsoft Store and GitHub, version 1.1.1. |
 | iPhone | Released on the App Store as **PlainTodoText**, version 1.4.1. |
 | Mac | Released on the App Store as **PlainTodoText**, version 1.0.0. |
 <!-- Verified from: platform/android/app/build.gradle.kts; https://play.google.com/store/apps/details?id=com.plaintxtoffice.plaintodo; https://apps.apple.com/app/id6837185055; platform/mac_os/plain_todo.xcodeproj/project.xcproj -->
@@ -581,7 +581,7 @@ click one to select it.
 <!-- Verified from: platform/android/app/src/main/kotlin/com/plaintxtoffice/plaintodo/ui/components/TaskRow.kt; platform/windows/plain_todo/ui/gui/views/menu_bar/main_menu.py; platform/windows/plain_todo/ui/gui/views/root_window/panes/task_view.py; platform/ios/plain_todo/Views/TaskRowView.swift -->
 
 Completed tasks remain in the task file until archived or deleted, except when
-automatic archiving is enabled on Android, iPhone, or Mac.
+automatic archiving is enabled.
 
 On Android, completing a task records today's date as its completion date and
 moves its priority letter into a `pri:` tag at the end of the line, as the
@@ -716,9 +716,14 @@ close and reopen the app before archiving again.
 1. Confirm to append the completed tasks to the archive and remove them from
    the working list.
 
+To archive automatically each time you complete a task, turn on **Archive
+automatically when a task is completed** in **Edit > Settings...**. That
+action archives all tasks that are completed at that moment, without asking.
+If the archive fails, the task stays completed and the app shows the error.
+
 The default archive is `done.txt` beside the selected local task file. Direct
 Dropbox mode uses the archive path in **Dropbox Connection...**.
-<!-- Verified from: platform/windows/plain_todo/ui/gui/views/root_window/panes/task_view.py [archive_completed]; platform/windows/plain_todo/config/settings.py; docs/DROPBOX.md -->
+<!-- Verified from: platform/windows/plain_todo/ui/gui/views/root_window/panes/task_view.py [archive_completed, _archive_after_completion]; platform/windows/plain_todo/ui/gui/views/settings/settings_dialog.py; platform/windows/plain_todo/config/settings.py; docs/DROPBOX.md -->
 
 #### Archive tasks on iPhone
 
@@ -855,6 +860,7 @@ window.
 | **Minimum priority** / **Maximum priority** | A / E | Each accepts A–Z; minimum must precede or equal maximum. Defines the allowed range in the editor. |
 | **Date display** | `2026-01-14` | ISO or a weekday form such as `Wed, Jan 14, 2026`; changes display, not task-file date syntax. |
 | **Todo file** | `data/todo.txt` under the data root | Choose an existing local file; changing it requires a restart. Disabled in direct Dropbox mode. |
+| **Completed tasks** | Off | **Archive automatically when a task is completed** moves every completed task to the archive as soon as you complete one. **File > Archive Completed** works either way. |
 | **View > Sort By** | Completion | Uses the sort choices listed above; saved immediately. |
 | **View > Group By** | None | Uses the group choices listed above; saved immediately. |
 | **Show todo.txt Lines** | On | Show task-file lines in the list. |
@@ -878,7 +884,8 @@ The following example chooses local task and archive files; paths are examples:
   "dateDisplayFormat": "iso",
   "sortOrder": "completion",
   "groupBy": "none",
-  "showFileLines": true
+  "showFileLines": true,
+  "archiveOnComplete": false
 }
 ```
 
@@ -887,6 +894,7 @@ The following example chooses local task and archive files; paths are examples:
 `sortOrder` accepts `completion`, `due_date`, `priority`, `created`,
 `alphabetical`, `project`, or `context`. `groupBy` accepts `none`,
 `completion`, `due_date`, `priority`, `project`, or `context`.
+`archiveOnComplete` is `true` or `false`.
 Configure the optional `dropbox` object through the connection dialog so its
 credentials remain associated correctly.
 <!-- Verified from: platform/windows/plain_todo/config/settings.py; platform/windows/plain_todo/domains/tasks/arrangement.py; platform/windows/plain_todo/config/dropbox.py -->
